@@ -1,0 +1,330 @@
+using System.Diagnostics;
+using System.Text;
+using System.Text.Json.Nodes;
+using AudioPilot.Cli;
+
+namespace AudioPilot.Tests.Cli;
+
+[Collection("CliHostProcess")]
+public sealed class CliHostProcessTests
+{
+    [Fact]
+    public async Task CliHost_InvalidUsage_ReturnsExitCodeTwo()
+    {
+        ProcessResult result = await RunCliAsync(["devices"]);
+
+        Assert.Equal(2, result.ExitCode);
+        Assert.Contains("[diag-code:invalid-usage] Missing devices arguments", result.StdErr, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("AudioPilot.Cli.exe help devices", result.StdErr, StringComparison.Ordinal);
+        Assert.DoesNotContain("Usage:", result.StdErr, StringComparison.Ordinal);
+        Assert.True(string.IsNullOrWhiteSpace(result.StdOut));
+    }
+
+    [Fact]
+    public async Task CliHost_HeadlessFailure_FlushesLogBeforeExitWithoutPollutingJsonStreams()
+    {
+        string logPath = Path.Combine(Path.GetDirectoryName(ResolveCliPath())!, "AudioPilot.log");
+        DateTime startedUtc = DateTime.UtcNow;
+        ProcessResult result = await RunCliAsync(["status", "--json"], new Dictionary<string, string>
+        {
+            ["AUDIOPILOT_TEST_FORCE_HEADLESS_FAILURE"] = "1",
+            ["AUDIOPILOT_DISABLE_CONSOLE_LOGGING"] = "0",
+        });
+
+        Assert.Equal(7, result.ExitCode);
+        Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+        JsonObject parsed = JsonNode.Parse(result.StdOut)!.AsObject();
+        Assert.False(parsed["ok"]?.GetValue<bool>());
+        Assert.Equal("headless-runtime-failed", parsed["error"]?["code"]?.GetValue<string>());
+        Assert.True(File.GetLastWriteTimeUtc(logPath) >= startedUtc);
+        Assert.Contains("headless-command-failed | action=Status", File.ReadAllText(logPath), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task CliHost_InvalidUsageSuggestion_IsSurfacedInTextMode()
+    {
+        ProcessResult result = await RunCliAsync(["help", "volum"]);
+
+        Assert.Equal(2, result.ExitCode);
+        Assert.Contains("Did you mean 'volume'", result.StdErr, StringComparison.OrdinalIgnoreCase);
+        Assert.True(string.IsNullOrWhiteSpace(result.StdOut));
+    }
+
+    [Fact]
+    public async Task CliHost_InvalidUsageJson_WritesJsonErrorEnvelope()
+    {
+        ProcessResult result = await RunCliAsync(["devices", "--json"]);
+
+        Assert.Equal(2, result.ExitCode);
+        Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+        Assert.DoesNotContain("Usage:", result.StdOut, StringComparison.Ordinal);
+
+        JsonObject parsed = JsonNode.Parse(result.StdOut)!.AsObject();
+        Assert.Equal(CliOutputFormatter.JsonSchemaVersion, parsed["schemaVersion"]?.GetValue<string>());
+        Assert.False(parsed["ok"]?.GetValue<bool>());
+        Assert.Null(parsed["data"]);
+        Assert.Equal("invalid-usage", parsed["error"]?["code"]?.GetValue<string>());
+        Assert.Contains("Missing devices arguments", parsed["error"]?["message"]?.GetValue<string>(), StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(2, parsed["error"]?["exitCode"]?.GetValue<int>());
+    }
+
+    [Fact]
+    public async Task CliHost_Help_WritesOverviewToStdOut()
+    {
+        ProcessResult result = await RunCliAsync(["help"]);
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.Contains("AudioPilot CLI", result.StdOut, StringComparison.Ordinal);
+        Assert.Contains("Usage:", result.StdOut, StringComparison.Ordinal);
+        Assert.Contains("Topics:", result.StdOut, StringComparison.Ordinal);
+        Assert.Contains("help all", result.StdOut, StringComparison.Ordinal);
+        Assert.DoesNotContain("AudioPilot.Cli.exe status [--json] [--redact]", result.StdOut, StringComparison.Ordinal);
+        Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+    }
+
+    [Fact]
+    public async Task CliHost_InternalDocsSyncCheck_WritesInSyncStatus()
+    {
+        ProcessResult result = await RunCliAsync(["internal-docs-sync", "--check"]);
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.Contains("docs\\CLI.md is in sync", result.StdOut, StringComparison.Ordinal);
+        Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+    }
+
+    [Fact]
+    public async Task CliHost_NativePipeForward_DeliversUnicodeJsonDirectlyViaCliArgv()
+    {
+        string session = Guid.NewGuid().ToString("N");
+        string qualified = SingleInstanceScope.Current.Qualify($"AudioPilot.Diagnostics.{session}");
+        string? observedPayload = null;
+        string expectedOutput = "{\"device\":\"Headphones — Café 🎧\",\"ok\":true}";
+
+        await using var peer = new SingleInstanceHelper(qualified, $"{qualified}.Activation");
+        peer.CommandRequested += (payload, _) =>
+        {
+            observedPayload = payload;
+            bool parsed = CliCommand.TryFromPipePayload(payload, out CliCommand command);
+            return Task.FromResult(parsed && command.Action == CliAction.Status && command.JsonOutput
+                ? new SingleInstanceCommandResult(0, expectedOutput)
+                : new SingleInstanceCommandResult(2, ErrorCode: "unexpected-command"));
+        };
+        Assert.True(peer.TryAcquire());
+        await peer.ActivationListenerReadyForTests.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+
+        ProcessResult result = await RunCliAsync(
+            ["status", "--json"],
+            new Dictionary<string, string> { [DiagnosticSession.EnvironmentVariable] = session });
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.Equal(expectedOutput, result.StdOut.Trim());
+        Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+        Assert.NotNull(observedPayload);
+        Assert.Contains("\"kind\":\"cli-argv\"", observedPayload, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task CliHost_NativePipeForward_FormatsStructuredErrorInJsonAndText(bool jsonMode)
+    {
+        string session = Guid.NewGuid().ToString("N");
+        string qualified = SingleInstanceScope.Current.Qualify($"AudioPilot.Diagnostics.{session}");
+
+        await using var peer = new SingleInstanceHelper(qualified, $"{qualified}.Activation");
+        peer.CommandRequested += (_, _) => Task.FromResult(new SingleInstanceCommandResult(
+            5,
+            ErrorCode: "device-not-found",
+            ErrorMessage: "Device \"Studio\" was not found."));
+        Assert.True(peer.TryAcquire());
+        await peer.ActivationListenerReadyForTests.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+
+        string[] args = jsonMode ? ["status", "--json"] : ["status"];
+        ProcessResult result = await RunCliAsync(
+            args,
+            new Dictionary<string, string> { [DiagnosticSession.EnvironmentVariable] = session });
+
+        Assert.Equal(5, result.ExitCode);
+        if (jsonMode)
+        {
+            Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+            JsonObject parsed = JsonNode.Parse(result.StdOut)!.AsObject();
+            Assert.False(parsed["ok"]?.GetValue<bool>());
+            Assert.Equal("device-not-found", parsed["error"]?["code"]?.GetValue<string>());
+            Assert.Equal("Device \"Studio\" was not found.", parsed["error"]?["message"]?.GetValue<string>());
+            Assert.Equal(5, parsed["error"]?["exitCode"]?.GetValue<int>());
+        }
+        else
+        {
+            Assert.True(string.IsNullOrWhiteSpace(result.StdOut));
+            Assert.Contains("[diag-code:device-not-found] Device \"Studio\" was not found.", result.StdErr, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public async Task CliHost_NativePipeForward_FallsBackToManagedCliOnFallbackOrLegacyV1ProtocolRejection()
+    {
+        string session = Guid.NewGuid().ToString("N");
+        string qualified = SingleInstanceScope.Current.Qualify($"AudioPilot.Diagnostics.{session}");
+        var payloads = new List<string>();
+
+        await using var peer = new SingleInstanceHelper(qualified, $"{qualified}.Activation");
+        peer.CommandRequested += (payload, _) =>
+        {
+            payloads.Add(payload);
+            if (payload.Contains("\"kind\":\"cli-argv\"", StringComparison.Ordinal))
+            {
+                return Task.FromResult(new SingleInstanceCommandResult(
+                    2,
+                    ErrorCode: "forwarded-protocol-mismatch",
+                    ErrorMessage: "Legacy v1 server only understands kind=cli.",
+                    ProtocolVersion: SingleInstanceHelper.ResponseProtocolVersion));
+            }
+
+            return Task.FromResult(new SingleInstanceCommandResult(0, "{\"fallback\":\"managed-cli-v1\"}"));
+        };
+        Assert.True(peer.TryAcquire());
+        await peer.ActivationListenerReadyForTests.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+
+        ProcessResult result = await RunCliAsync(
+            ["status", "--json"],
+            new Dictionary<string, string> { [DiagnosticSession.EnvironmentVariable] = session });
+
+        Assert.Equal(0, result.ExitCode);
+        Assert.Equal("{\"fallback\":\"managed-cli-v1\"}", result.StdOut.Trim());
+        Assert.Equal(2, payloads.Count);
+        Assert.Contains("\"kind\":\"cli-argv\"", payloads[0], StringComparison.Ordinal);
+        Assert.Contains("\"kind\":\"cli-command\"", payloads[1], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task CliHost_NativePipeForward_ProtocolVersionMismatch_ReturnsExitSix()
+    {
+        string session = Guid.NewGuid().ToString("N");
+        string qualified = SingleInstanceScope.Current.Qualify($"AudioPilot.Diagnostics.{session}");
+
+        await using var peer = new SingleInstanceHelper(qualified, $"{qualified}.Activation");
+        peer.CommandRequested += (_, _) => Task.FromResult(new SingleInstanceCommandResult(
+            0,
+            ErrorMessage: "Future protocol version 99.",
+            ProtocolVersion: 99));
+        Assert.True(peer.TryAcquire());
+        await peer.ActivationListenerReadyForTests.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+
+        ProcessResult result = await RunCliAsync(
+            ["status", "--json"],
+            new Dictionary<string, string> { [DiagnosticSession.EnvironmentVariable] = session });
+
+        Assert.Equal(6, result.ExitCode);
+        JsonObject parsed = JsonNode.Parse(result.StdOut)!.AsObject();
+        Assert.Equal("forwarded-protocol-mismatch", parsed["error"]?["code"]?.GetValue<string>());
+        Assert.Equal("Future protocol version 99.", parsed["error"]?["message"]?.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task CliHost_NativePipeForward_HeadlessOwnerBusy_ReturnsExitThreeDirectly(bool jsonMode)
+    {
+        string session = Guid.NewGuid().ToString("N");
+        string qualified = SingleInstanceScope.Current.Qualify($"AudioPilot.Diagnostics.{session}");
+
+        await using var headlessOwner = new SingleInstanceHelper(qualified, $"{qualified}.Activation", isHeadless: true);
+        Assert.True(headlessOwner.TryAcquire());
+        await headlessOwner.ActivationListenerReadyForTests.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
+
+        string[] args = jsonMode ? ["status", "--json"] : ["status"];
+        ProcessResult result = await RunCliAsync(
+            args,
+            new Dictionary<string, string> { [DiagnosticSession.EnvironmentVariable] = session });
+
+        Assert.Equal(3, result.ExitCode);
+        if (jsonMode)
+        {
+            Assert.True(string.IsNullOrWhiteSpace(result.StdErr));
+            JsonObject parsed = JsonNode.Parse(result.StdOut)!.AsObject();
+            Assert.False(parsed["ok"]?.GetValue<bool>());
+            Assert.Equal(SingleInstanceHelper.HeadlessBusyErrorCode, parsed["error"]?["code"]?.GetValue<string>());
+            Assert.Equal(3, parsed["error"]?["exitCode"]?.GetValue<int>());
+        }
+        else
+        {
+            Assert.True(string.IsNullOrWhiteSpace(result.StdOut));
+            Assert.Contains($"[diag-code:{SingleInstanceHelper.HeadlessBusyErrorCode}]", result.StdErr, StringComparison.Ordinal);
+        }
+    }
+
+    private static async Task<ProcessResult> RunCliAsync(string[] args, IReadOnlyDictionary<string, string>? environmentVariables = null)
+    {
+        string cliPath = ResolveCliPath();
+
+        var startInfo = new ProcessStartInfo
+        {
+            FileName = cliPath,
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8,
+            CreateNoWindow = true,
+        };
+
+        foreach (string arg in args)
+        {
+            startInfo.ArgumentList.Add(arg);
+        }
+
+        if (environmentVariables != null)
+        {
+            foreach ((string key, string value) in environmentVariables)
+            {
+                startInfo.Environment[key] = value;
+            }
+        }
+
+        using var process = new Process { StartInfo = startInfo };
+        bool started = process.Start();
+        Assert.True(started, "Failed to start CLI host process.");
+
+        Task<string> stdoutTask = process.StandardOutput.ReadToEndAsync();
+        Task<string> stderrTask = process.StandardError.ReadToEndAsync();
+
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        try
+        {
+            await process.WaitForExitAsync(timeout.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            try
+            {
+                process.Kill(entireProcessTree: true);
+            }
+            catch
+            {
+            }
+
+            throw;
+        }
+
+        string stdout = await stdoutTask;
+        string stderr = await stderrTask;
+
+        return new ProcessResult(process.ExitCode, stdout, stderr);
+    }
+
+    private static string ResolveCliPath()
+    {
+        string cliPath = Path.Combine(AppContext.BaseDirectory, "AudioPilot.Cli.exe");
+        Assert.True(File.Exists(cliPath), $"CLI executable not found: {cliPath}");
+
+        return cliPath;
+    }
+
+    private readonly record struct ProcessResult(int ExitCode, string StdOut, string StdErr);
+}
+
+[CollectionDefinition("CliHostProcess", DisableParallelization = true)]
+public sealed class CliHostProcessCollection
+{
+}

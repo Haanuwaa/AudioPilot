@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="es-ES">
+  <String Id="Language" Value="3082" />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] requiere una versión compatible de Windows de 64 bits." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] requiere Windows 10 versión 2004 (compilación 19041) o posterior." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] es un instalador por usuario y no admite la instalación por equipo (ALLUSERS)." />
+  <String Id="ExitLaunchAudioPilot" Value="Iniciar AudioPilot" />
+  <String Id="SetupDialogTitle" Value="Instalación de [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Características opcionales" />
+  <String Id="CliOptionsDescription" Value="Elige opciones adicionales para la instalación." />
+  <String Id="CliOptionsDesktopShortcut" Value="Crear acceso directo en el Escritorio" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Crear accesos directos en el menú Inicio" />
+  <String Id="CliOptionsAddToPath" Value="Agregar la CLI de AudioPilot a PATH (recomendado para automatización)" />
+  <String Id="CliOptionsInfo" Value="Agregar a PATH te permite ejecutar 'AudioPilot.Cli.exe' desde una nueva terminal tras la instalación. Estas opciones solo se aplican a tu cuenta de Windows. La configuración y los registros se conservan al desinstalar salvo que elijas eliminarlos." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}Quitar [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="Elige si deseas quitar tus datos guardados de AudioPilot." />
+  <String Id="CleanUninstallBody" Value="La desinstalación normal conserva la configuración, los registros, las copias de seguridad, las referencias de dispositivos y la posición de la ventana para que una instalación futura pueda reutilizarlos." />
+  <String Id="CleanUninstallDeleteData" Value="Eliminar también los datos guardados de AudioPilot" />
+  <String Id="CleanUninstallWarning" Value="Elimina la configuración guardada y las copias de seguridad, además de los registros locales, las referencias de dispositivos y la posición de la ventana del usuario actual de Windows. Esta acción no se puede deshacer." />
+  <String Id="CloseRunningDescription" Value="[ProductName] está en ejecución. Ciérralo antes de continuar con la instalación." />
+  <String Id="DowngradeErrorMessage" Value="Ya está instalada una versión más reciente de [ProductName]." />
+  <String Id="SameVersionErrorMessage" Value="Esta versión de [ProductName] ya está instalada. Desinstala la copia existente antes de instalar un paquete recompilado con la misma versión." />
+  <String Id="UninstallShortcutName" Value="Desinstalar AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="Desinstalar AudioPilot y eliminar configuración" />
+  <String Id="CleanUninstallShortcutDescription" Value="Desinstalar AudioPilot y eliminar configuración, registros y copias de seguridad" />
+  <String Id="CliPathFeatureTitle" Value="Agregar CLI a PATH" />
+  <String Id="CliPathFeatureDescription" Value="Agregar la CLI de AudioPilot a la variable de entorno PATH de tu usuario" />
+</WixLocalization>

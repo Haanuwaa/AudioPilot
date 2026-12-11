@@ -1,0 +1,384 @@
+using AudioPilot.Constants;
+using AudioPilot.Coordinators;
+using AudioPilot.Localization;
+using AudioPilot.Logging;
+using AudioPilot.Models;
+
+namespace AudioPilot.ViewModels;
+
+public sealed partial class SettingsEditorViewModel
+{
+    internal void RefreshHotkeyExpansionState()
+    {
+        SettingsAppShortcutsExpanded = !string.IsNullOrWhiteSpace(SettingsToggleAppVisibilityHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsShowAudioStatusHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsQuickDevicePickerHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsVolumeMixerHotkeyDraft);
+        SettingsMediaShortcutsExpanded = !string.IsNullOrWhiteSpace(SettingsShowCurrentTrackHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsPlayPauseHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsNextTrackHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsPreviousTrackHotkeyDraft);
+        SettingsMuteShortcutsExpanded = !string.IsNullOrWhiteSpace(SettingsMuteMicHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsMuteSoundHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsDeafenHotkeyDraft);
+        SettingsForegroundVolumeControlsExpanded = !string.IsNullOrWhiteSpace(SettingsForegroundVolumeUpHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsForegroundVolumeDownHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsForegroundMuteHotkeyDraft);
+        SettingsMicrophoneHoldControlsExpanded = !string.IsNullOrWhiteSpace(SettingsPushToTalkHotkeyDraft) || !string.IsNullOrWhiteSpace(SettingsHoldToMuteHotkeyDraft);
+        SettingsSeekControlsExpanded = !string.IsNullOrWhiteSpace(SettingsSeekForwardHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsSeekBackwardHotkeyDraft);
+        SettingsMasterVolumeControlsExpanded = !string.IsNullOrWhiteSpace(SettingsMasterVolumeUpHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsMasterVolumeDownHotkeyDraft);
+        SettingsMicVolumeControlsExpanded = !string.IsNullOrWhiteSpace(SettingsMicVolumeUpHotkeyDraft) ||
+            !string.IsNullOrWhiteSpace(SettingsMicVolumeDownHotkeyDraft);
+        SettingsTrayClicksExpanded = SettingsTrayLeftClickActionDraft != TrayLeftClickAction.ToggleWindow
+            || SettingsTrayDoubleClickActionDraft != TrayLeftClickAction.None
+            || SettingsTrayMiddleClickActionDraft != TrayLeftClickAction.None;
+        SettingsMidiVolumeControlsExpanded = _settingsMidiVolumeControlsDraft.Count > 0;
+        SettingsMidiPortFilterExpanded = !string.IsNullOrWhiteSpace(SettingsMidiIncludedPortsDraft)
+            || !string.IsNullOrWhiteSpace(SettingsMidiExcludedPortsDraft);
+    }
+
+    internal void SyncMirroredLiveState(bool? runAtStartup = null, AppTheme? theme = null)
+    {
+        using (_callbacks.SuppressAutoSave())
+        {
+            if (runAtStartup.HasValue && SettingsRunAtStartupDraft != runAtStartup.Value)
+            {
+                SettingsRunAtStartupDraft = runAtStartup.Value;
+            }
+
+            if (theme.HasValue && SettingsThemeDraft != theme.Value)
+            {
+                SettingsThemeDraft = theme.Value;
+            }
+        }
+    }
+
+    internal void SyncFromCurrentState(bool resetHotkeyExpansion, Settings? previous = null)
+    {
+        // Only clean fields follow a CLI write; raw invalid drafts and selections remain editable.
+        T Sync<T>(T current, T saved, T next, bool hotkey = false)
+        {
+            if (previous == null) return next;
+            bool clean = hotkey ? AreHotkeyStringsEquivalent(current as string, saved as string) : EqualityComparer<T>.Default.Equals(current, saved);
+            return !clean || EqualityComparer<T>.Default.Equals(saved, next) ? current : next;
+        }
+
+        Settings? cached = _callbacks.GetCachedSettings();
+        var live = _callbacks.GetLiveMirroredState();
+        _callbacks.NotifyPushToTalkModeChanged(cached?.Hotkeys.Mute.PushToTalkEnabled ?? false);
+        _callbacks.SetUpdatesEnabled(cached?.Updates.CheckAutomatically ?? false);
+        using (_callbacks.SuppressAutoSave())
+        {
+            SettingsAutoSaveEnabledDraft = Sync(SettingsAutoSaveEnabledDraft, previous?.App.AutoSaveEnabled ?? false, cached?.App.AutoSaveEnabled ?? false);
+            SettingsPlayAppSoundsDraft = Sync(SettingsPlayAppSoundsDraft, previous?.App.PlayAppSounds ?? true, cached?.App.PlayAppSounds ?? true);
+            SettingsRunAtStartupDraft = Sync(SettingsRunAtStartupDraft, previous?.Startup.Enabled ?? false, _callbacks.GetLiveRunAtStartup());
+            SettingsUseScheduledStartupDraft = Sync(SettingsUseScheduledStartupDraft, previous?.Startup.UseTaskScheduler ?? false, cached?.Startup.UseTaskScheduler ?? false);
+            SettingsStartInTrayDraft = Sync(SettingsStartInTrayDraft, previous?.Startup.StartInTray ?? StartupTrayBehavior.WindowsStartupOnly, cached?.Startup.StartInTray ?? StartupTrayBehavior.WindowsStartupOnly);
+            SettingsCheckForUpdatesDraft = Sync(SettingsCheckForUpdatesDraft, previous?.Updates.CheckAutomatically ?? false, cached?.Updates.CheckAutomatically ?? false);
+            SettingsThemeDraft = Sync(SettingsThemeDraft, previous?.App.Theme ?? AppTheme.System, _callbacks.GetLiveTheme());
+            SettingsPreserveAudioLevelsDraft = Sync(SettingsPreserveAudioLevelsDraft, previous?.DeviceSwitching.PreserveAudioLevels ?? true, live.PreserveAudioLevels);
+            SettingsKeepMuteStateWhenSwitchingDraft = Sync(SettingsKeepMuteStateWhenSwitchingDraft, previous?.DeviceSwitching.KeepMuteStateWhenSwitching ?? true, live.KeepMuteStateWhenSwitching);
+            SettingsAutoScrollToMixerOnRestoreDraft = Sync(SettingsAutoScrollToMixerOnRestoreDraft, previous?.App.AutoScrollToMixerOnRestore ?? true, cached?.App.AutoScrollToMixerOnRestore ?? true);
+            SettingsCloseButtonBehaviorDraft = Sync(SettingsCloseButtonBehaviorDraft, previous?.App.CloseButtonBehavior ?? CloseButtonBehavior.Exit, cached?.App.CloseButtonBehavior ?? CloseButtonBehavior.Exit);
+            SettingsMinimizeButtonBehaviorDraft = Sync(SettingsMinimizeButtonBehaviorDraft, previous?.App.MinimizeButtonBehavior ?? MinimizeButtonBehavior.HideToTray, cached?.App.MinimizeButtonBehavior ?? MinimizeButtonBehavior.HideToTray);
+            SettingsTrayLeftClickActionDraft = Sync(SettingsTrayLeftClickActionDraft, previous?.App.TrayLeftClickAction ?? TrayLeftClickAction.ToggleWindow, cached?.App.TrayLeftClickAction ?? TrayLeftClickAction.ToggleWindow);
+            SettingsTrayDoubleClickActionDraft = Sync(SettingsTrayDoubleClickActionDraft, previous?.App.TrayDoubleClickAction ?? TrayLeftClickAction.None, cached?.App.TrayDoubleClickAction ?? TrayLeftClickAction.None);
+            SettingsTrayMiddleClickActionDraft = Sync(SettingsTrayMiddleClickActionDraft, previous?.App.TrayMiddleClickAction ?? TrayLeftClickAction.None, cached?.App.TrayMiddleClickAction ?? TrayLeftClickAction.None);
+            SettingsSuppressDeviceStartupWarningsDraft = Sync(SettingsSuppressDeviceStartupWarningsDraft, previous?.Startup.SuppressDeviceWarnings ?? false, cached?.Startup.SuppressDeviceWarnings ?? false);
+            SettingsOverlayEnabledDraft = Sync(SettingsOverlayEnabledDraft, previous?.Overlay.Enabled ?? true, live.OverlayEnabled);
+            SettingsOverlayHotplugEnabledDraft = Sync(SettingsOverlayHotplugEnabledDraft, previous?.Overlay.ShowDeviceHotplugOverlays ?? true, cached?.Overlay.ShowDeviceHotplugOverlays ?? true);
+            SettingsOverlayMonitorModeDraft = Sync(SettingsOverlayMonitorModeDraft, previous?.Overlay.MonitorMode ?? OverlayMonitorMode.Cursor, cached?.Overlay.MonitorMode ?? OverlayMonitorMode.Cursor);
+            SettingsBluetoothReconnectEnabledDraft = Sync(SettingsBluetoothReconnectEnabledDraft, previous?.DeviceSwitching.BluetoothReconnectEnabled ?? true, cached?.DeviceSwitching.BluetoothReconnectEnabled ?? true);
+            SettingsDeviceReferenceFileModeDraft = Sync(SettingsDeviceReferenceFileModeDraft, previous?.Diagnostics.DeviceReferenceFileMode ?? DeviceReferenceFileMode.Off, cached?.Diagnostics.DeviceReferenceFileMode ?? DeviceReferenceFileMode.Off);
+            SettingsLogLevelDraft = Sync(SettingsLogLevelDraft, Logger.ParseLogLevel(previous?.Diagnostics.LogLevel), Logger.ParseLogLevel(cached?.Diagnostics.LogLevel));
+            SettingsRedactLogContentDraft = Sync(SettingsRedactLogContentDraft, previous?.Diagnostics.RedactLogContent ?? true, cached?.Diagnostics.RedactLogContent ?? true);
+            SettingsToggleAppVisibilityHotkeyDraft = Sync(SettingsToggleAppVisibilityHotkeyDraft, previous?.Hotkeys.App.ToggleAppVisibility ?? AppConstants.Hotkeys.DefaultToggleAppVisibility, cached?.Hotkeys.App.ToggleAppVisibility ?? AppConstants.Hotkeys.DefaultToggleAppVisibility, hotkey: true);
+            SettingsShowAudioStatusHotkeyDraft = Sync(SettingsShowAudioStatusHotkeyDraft, previous?.Hotkeys.App.ShowAudioStatus ?? string.Empty, cached?.Hotkeys.App.ShowAudioStatus ?? string.Empty, hotkey: true);
+            SettingsQuickDevicePickerHotkeyDraft = Sync(SettingsQuickDevicePickerHotkeyDraft, previous?.Hotkeys.App.QuickDevicePicker ?? string.Empty, cached?.Hotkeys.App.QuickDevicePicker ?? string.Empty, hotkey: true);
+            SettingsVolumeMixerHotkeyDraft = Sync(SettingsVolumeMixerHotkeyDraft, previous?.Hotkeys.App.VolumeMixer ?? string.Empty, cached?.Hotkeys.App.VolumeMixer ?? string.Empty, hotkey: true);
+            SettingsShowCurrentTrackHotkeyDraft = Sync(SettingsShowCurrentTrackHotkeyDraft, previous?.Hotkeys.Media.ShowCurrentTrack ?? string.Empty, cached?.Hotkeys.Media.ShowCurrentTrack ?? string.Empty, hotkey: true);
+            SettingsPlayPauseHotkeyDraft = Sync(SettingsPlayPauseHotkeyDraft, previous?.Hotkeys.Media.PlayPause ?? string.Empty, cached?.Hotkeys.Media.PlayPause ?? string.Empty, hotkey: true);
+            SettingsNextTrackHotkeyDraft = Sync(SettingsNextTrackHotkeyDraft, previous?.Hotkeys.Media.NextTrack ?? string.Empty, cached?.Hotkeys.Media.NextTrack ?? string.Empty, hotkey: true);
+            SettingsPreviousTrackHotkeyDraft = Sync(SettingsPreviousTrackHotkeyDraft, previous?.Hotkeys.Media.PreviousTrack ?? string.Empty, cached?.Hotkeys.Media.PreviousTrack ?? string.Empty, hotkey: true);
+            SettingsSeekForwardHotkeyDraft = Sync(SettingsSeekForwardHotkeyDraft, previous?.Hotkeys.Media.SeekForward ?? string.Empty, cached?.Hotkeys.Media.SeekForward ?? string.Empty, hotkey: true);
+            SettingsSeekBackwardHotkeyDraft = Sync(SettingsSeekBackwardHotkeyDraft, previous?.Hotkeys.Media.SeekBackward ?? string.Empty, cached?.Hotkeys.Media.SeekBackward ?? string.Empty, hotkey: true);
+            SettingsMuteMicHotkeyDraft = Sync(SettingsMuteMicHotkeyDraft, previous?.Hotkeys.Mute.Mic ?? string.Empty, cached?.Hotkeys.Mute.Mic ?? string.Empty, hotkey: true);
+            SettingsMuteSoundHotkeyDraft = Sync(SettingsMuteSoundHotkeyDraft, previous?.Hotkeys.Mute.Sound ?? string.Empty, cached?.Hotkeys.Mute.Sound ?? string.Empty, hotkey: true);
+            SettingsDeafenHotkeyDraft = Sync(SettingsDeafenHotkeyDraft, previous?.Hotkeys.Mute.Deafen ?? string.Empty, cached?.Hotkeys.Mute.Deafen ?? string.Empty, hotkey: true);
+            SettingsListenToInputHotkeyDraft = Sync(SettingsListenToInputHotkeyDraft, previous?.Hotkeys.Listen.ListenToInput ?? string.Empty, cached?.Hotkeys.Listen.ListenToInput ?? string.Empty, hotkey: true);
+            SettingsMasterVolumeUpHotkeyDraft = Sync(SettingsMasterVolumeUpHotkeyDraft, previous?.Hotkeys.Volume.MasterUp ?? string.Empty, cached?.Hotkeys.Volume.MasterUp ?? string.Empty, hotkey: true);
+            SettingsMasterVolumeDownHotkeyDraft = Sync(SettingsMasterVolumeDownHotkeyDraft, previous?.Hotkeys.Volume.MasterDown ?? string.Empty, cached?.Hotkeys.Volume.MasterDown ?? string.Empty, hotkey: true);
+            SettingsMicVolumeUpHotkeyDraft = Sync(SettingsMicVolumeUpHotkeyDraft, previous?.Hotkeys.Volume.MicUp ?? string.Empty, cached?.Hotkeys.Volume.MicUp ?? string.Empty, hotkey: true);
+            SettingsMicVolumeDownHotkeyDraft = Sync(SettingsMicVolumeDownHotkeyDraft, previous?.Hotkeys.Volume.MicDown ?? string.Empty, cached?.Hotkeys.Volume.MicDown ?? string.Empty, hotkey: true);
+            SettingsHoldToMuteHotkeyDraft = Sync(SettingsHoldToMuteHotkeyDraft, previous?.Hotkeys.Mute.HoldToMute ?? string.Empty, cached?.Hotkeys.Mute.HoldToMute ?? string.Empty, hotkey: true);
+            SettingsPushToTalkHotkeyDraft = Sync(SettingsPushToTalkHotkeyDraft, previous?.Hotkeys.Mute.PushToTalk ?? string.Empty, cached?.Hotkeys.Mute.PushToTalk ?? string.Empty, hotkey: true);
+            SettingsPushToTalkEnabledDraft = Sync(SettingsPushToTalkEnabledDraft, previous?.Hotkeys.Mute.PushToTalkEnabled ?? false, cached?.Hotkeys.Mute.PushToTalkEnabled ?? false);
+            SettingsForegroundMuteHotkeyDraft = Sync(SettingsForegroundMuteHotkeyDraft, previous?.Hotkeys.Volume.ForegroundMute ?? string.Empty, cached?.Hotkeys.Volume.ForegroundMute ?? string.Empty, hotkey: true);
+            SettingsForegroundVolumeDownHotkeyDraft = Sync(SettingsForegroundVolumeDownHotkeyDraft, previous?.Hotkeys.Volume.ForegroundDown ?? string.Empty, cached?.Hotkeys.Volume.ForegroundDown ?? string.Empty, hotkey: true);
+            SettingsForegroundVolumeUpHotkeyDraft = Sync(SettingsForegroundVolumeUpHotkeyDraft, previous?.Hotkeys.Volume.ForegroundUp ?? string.Empty, cached?.Hotkeys.Volume.ForegroundUp ?? string.Empty, hotkey: true);
+            SettingsSeekStepSecondsDraft = Sync(SettingsSeekStepSecondsDraft, MediaSeekStep.Format(previous?.Hotkeys.Media.SeekStepSeconds ?? MediaSeekStep.DefaultSeconds), MediaSeekStep.Format(cached?.Hotkeys.Media.SeekStepSeconds ?? MediaSeekStep.DefaultSeconds));
+            SettingsMasterVolumeStepPercentDraft = Sync(SettingsMasterVolumeStepPercentDraft, (previous?.Hotkeys.Volume.MasterVolumeStepPercent ?? VolumePercent.DefaultStep).ToString("0.#"), (cached?.Hotkeys.Volume.MasterVolumeStepPercent ?? VolumePercent.DefaultStep).ToString("0.#"));
+            SettingsMicVolumeStepPercentDraft = Sync(SettingsMicVolumeStepPercentDraft, (previous?.Hotkeys.Volume.MicVolumeStepPercent ?? VolumePercent.DefaultStep).ToString("0.#"), (cached?.Hotkeys.Volume.MicVolumeStepPercent ?? VolumePercent.DefaultStep).ToString("0.#"));
+            SettingsForegroundVolumeStepPercentDraft = Sync(SettingsForegroundVolumeStepPercentDraft, (previous?.Hotkeys.Volume.ForegroundVolumeStepPercent ?? VolumePercent.DefaultStep).ToString("0.#"), (cached?.Hotkeys.Volume.ForegroundVolumeStepPercent ?? VolumePercent.DefaultStep).ToString("0.#"));
+            List<MidiVolumeMapping> previousMidiControls = previous?.Hotkeys.Volume.MidiControls ?? [];
+            List<MidiVolumeMapping> cachedMidiControls = cached?.Hotkeys.Volume.MidiControls ?? [];
+            List<MidiVolumeMapping> currentMidiControls = BuildMidiVolumeMappingModels();
+            if (!MidiVolumeMappingDraftViewModel.AreEquivalent(currentMidiControls, cachedMidiControls)
+                && (previous == null || MidiVolumeMappingDraftViewModel.AreEquivalent(currentMidiControls, previousMidiControls)))
+            {
+                CancelMidiVolumeLearn();
+                _settingsMidiVolumeControlsDraft.Clear();
+                foreach (MidiVolumeMapping mapping in cachedMidiControls)
+                {
+                    if (mapping != null)
+                    {
+                        _settingsMidiVolumeControlsDraft.Add(CreateMidiVolumeDraft(mapping));
+                    }
+                }
+                OnPropertyChanged(nameof(SettingsMidiVolumeControlsDraft));
+            }
+            string cachedMidiIncluded = MidiPortFilter.FormatPatternList(cached?.Hotkeys.Midi?.IncludedPorts);
+            if (!MidiPortFilter.AreEquivalent(MidiPortFilter.ParsePatternList(SettingsMidiIncludedPortsDraft), cached?.Hotkeys.Midi?.IncludedPorts)
+                && (previous == null || MidiPortFilter.AreEquivalent(MidiPortFilter.ParsePatternList(SettingsMidiIncludedPortsDraft), previous.Hotkeys.Midi?.IncludedPorts)))
+            {
+                SettingsMidiIncludedPortsDraft = cachedMidiIncluded;
+            }
+            string cachedMidiExcluded = MidiPortFilter.FormatPatternList(cached?.Hotkeys.Midi?.ExcludedPorts);
+            if (!MidiPortFilter.AreEquivalent(MidiPortFilter.ParsePatternList(SettingsMidiExcludedPortsDraft), cached?.Hotkeys.Midi?.ExcludedPorts)
+                && (previous == null || MidiPortFilter.AreEquivalent(MidiPortFilter.ParsePatternList(SettingsMidiExcludedPortsDraft), previous.Hotkeys.Midi?.ExcludedPorts)))
+            {
+                SettingsMidiExcludedPortsDraft = cachedMidiExcluded;
+            }
+            SettingsDefaultScheduleTimeZoneIdDraft = Sync(
+                SettingsDefaultScheduleTimeZoneIdDraft,
+                SettingsEditorViewModel.NormalizeScheduleTimeZoneIdForUi(previous?.Routines.DefaultTimeZoneId),
+                SettingsEditorViewModel.NormalizeScheduleTimeZoneIdForUi(cached?.Routines.DefaultTimeZoneId));
+            if (resetHotkeyExpansion)
+            {
+                RefreshHotkeyExpansionState();
+            }
+
+            if (previous == null || (string.Equals(SettingsListenMonitorOutputDeviceIdDraft, previous.Hotkeys.Listen.MonitorOutputDeviceId ?? string.Empty, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(_settingsListenMonitorOutputDeviceNameDraft, previous.Hotkeys.Listen.MonitorOutputDeviceName ?? string.Empty, StringComparison.Ordinal)
+                && string.Equals(_settingsListenMonitorOutputDeviceStableIdDraft, previous.Hotkeys.Listen.MonitorOutputDeviceStableId, StringComparison.Ordinal)))
+            {
+                SetListenMonitorOutputDraft(
+                    cached?.Hotkeys.Listen.MonitorOutputDeviceId ?? string.Empty,
+                    cached?.Hotkeys.Listen.MonitorOutputDeviceName ?? string.Empty,
+                    cached?.Hotkeys.Listen.MonitorOutputDeviceStableId);
+            }
+
+            List<string> outputRoles = CloneRoleSelections(cached?.DeviceSwitching.Output.SwitchRoles, new Settings().DeviceSwitching.Output.SwitchRoles);
+            SettingsOutputRoleMultimediaDraft = Sync(SettingsOutputRoleMultimediaDraft, previous?.DeviceSwitching.Output.SwitchRoles.Contains("Multimedia", StringComparer.OrdinalIgnoreCase) ?? false, outputRoles.Contains("Multimedia", StringComparer.OrdinalIgnoreCase));
+            SettingsOutputRoleCommunicationsDraft = Sync(SettingsOutputRoleCommunicationsDraft, previous?.DeviceSwitching.Output.SwitchRoles.Contains("Communications", StringComparer.OrdinalIgnoreCase) ?? false, outputRoles.Contains("Communications", StringComparer.OrdinalIgnoreCase));
+            SettingsOutputRoleConsoleDraft = Sync(SettingsOutputRoleConsoleDraft, previous?.DeviceSwitching.Output.SwitchRoles.Contains("Console", StringComparer.OrdinalIgnoreCase) ?? false, outputRoles.Contains("Console", StringComparer.OrdinalIgnoreCase));
+
+            List<string> inputRoles = CloneRoleSelections(cached?.DeviceSwitching.Input.SwitchRoles, new Settings().DeviceSwitching.Input.SwitchRoles);
+            SettingsInputRoleMultimediaDraft = Sync(SettingsInputRoleMultimediaDraft, previous?.DeviceSwitching.Input.SwitchRoles.Contains("Multimedia", StringComparer.OrdinalIgnoreCase) ?? false, inputRoles.Contains("Multimedia", StringComparer.OrdinalIgnoreCase));
+            SettingsInputRoleCommunicationsDraft = Sync(SettingsInputRoleCommunicationsDraft, previous?.DeviceSwitching.Input.SwitchRoles.Contains("Communications", StringComparer.OrdinalIgnoreCase) ?? false, inputRoles.Contains("Communications", StringComparer.OrdinalIgnoreCase));
+            SettingsInputRoleConsoleDraft = Sync(SettingsInputRoleConsoleDraft, previous?.DeviceSwitching.Input.SwitchRoles.Contains("Console", StringComparer.OrdinalIgnoreCase) ?? false, inputRoles.Contains("Console", StringComparer.OrdinalIgnoreCase));
+            SettingsOverlayPositionDraft = Sync(SettingsOverlayPositionDraft, previous?.Overlay.Position ?? default, live.OverlayPosition);
+            SettingsOverlayDurationSecondsDraft = Sync(SettingsOverlayDurationSecondsDraft, FormatOverlayDuration(previous?.Overlay.DurationSeconds ?? 3), live.OverlayDurationSecondsText);
+
+            RefreshListenMonitorOutputOptions(SettingsListenMonitorOutputDeviceIdDraft, _settingsListenMonitorOutputDeviceNameDraft, _settingsListenMonitorOutputDeviceStableIdDraft);
+            if (cached is { } persisted)
+                AcknowledgePersistedHotkeys(persisted, deferWhileEditing: true);
+        }
+
+        RefreshConflictIndicators();
+        RefreshFieldValidation();
+        _callbacks.QueueSettingsFeedbackRefresh();
+    }
+
+    /// <summary>Shares change comparisons between pending-state detection and its display labels, including invalid drafts.</summary>
+    internal IEnumerable<string> EnumerateDraftChanges(Settings saved, bool includeStartupMirror = true)
+    {
+        if (!string.Equals(SettingsLogLevelDraft.ToString(), saved.Diagnostics.LogLevel ?? "Info", StringComparison.OrdinalIgnoreCase)) yield return "Log level";
+        if (SettingsAutoSaveEnabledDraft != saved.App.AutoSaveEnabled) yield return "Auto-save";
+        if (SettingsLanguageDraft != LocalizationService.NormalizeLanguage(saved.App.Language)) yield return "Language";
+        if (includeStartupMirror && SettingsRunAtStartupDraft != saved.Startup.Enabled) yield return "Run at startup";
+        if (SettingsThemeDraft != saved.App.Theme) yield return "Theme";
+        if (SettingsPreserveAudioLevelsDraft != saved.DeviceSwitching.PreserveAudioLevels) yield return "Preserve audio levels";
+        if (SettingsKeepMuteStateWhenSwitchingDraft != saved.DeviceSwitching.KeepMuteStateWhenSwitching) yield return "Preserve mute state";
+        if (SettingsAutoScrollToMixerOnRestoreDraft != saved.App.AutoScrollToMixerOnRestore) yield return "Auto-scroll to mixer";
+        if (SettingsCloseButtonBehaviorDraft != saved.App.CloseButtonBehavior) yield return "Close button";
+        if (SettingsMinimizeButtonBehaviorDraft != saved.App.MinimizeButtonBehavior) yield return "Minimize button";
+        if (SettingsTrayLeftClickActionDraft != saved.App.TrayLeftClickAction) yield return "Tray left-click";
+        if (SettingsTrayDoubleClickActionDraft != saved.App.TrayDoubleClickAction) yield return "Tray double-click";
+        if (SettingsTrayMiddleClickActionDraft != saved.App.TrayMiddleClickAction) yield return "Tray middle-click";
+        if (SettingsSuppressDeviceStartupWarningsDraft != saved.Startup.SuppressDeviceWarnings) yield return "Device startup warnings";
+        if (SettingsOverlayEnabledDraft != saved.Overlay.Enabled) yield return "Overlay enabled";
+        if (SettingsOverlayHotplugEnabledDraft != saved.Overlay.ShowDeviceHotplugOverlays) yield return "Device hotplug overlays";
+        if (SettingsBluetoothReconnectEnabledDraft != saved.DeviceSwitching.BluetoothReconnectEnabled) yield return "Bluetooth reconnect";
+        if (SettingsDeviceReferenceFileModeDraft != saved.Diagnostics.DeviceReferenceFileMode) yield return "Device reference file";
+        if (SettingsRedactLogContentDraft != saved.Diagnostics.RedactLogContent) yield return "Log redaction";
+        if (SettingsPlayAppSoundsDraft != saved.App.PlayAppSounds) yield return "App sounds";
+        if (SettingsUseScheduledStartupDraft != saved.Startup.UseTaskScheduler) yield return "Startup method";
+        if (SettingsStartInTrayDraft != saved.Startup.StartInTray) yield return "Start in system tray";
+        if (SettingsCheckForUpdatesDraft != saved.Updates.CheckAutomatically) yield return "Update checks";
+        if (SettingsOverlayPositionDraft != saved.Overlay.Position) yield return "Overlay position";
+        if (SettingsOverlayMonitorModeDraft != saved.Overlay.MonitorMode) yield return "Overlay monitor";
+        if (SettingsOverlayEnabledDraft
+            ? (!TryGetOverlayDurationSeconds(out double overlayDuration) || overlayDuration != saved.Overlay.DurationSeconds)
+            : (TryGetOverlayDurationSeconds(out double optionalOverlayDuration) && optionalOverlayDuration != saved.Overlay.DurationSeconds))
+            yield return "Overlay duration";
+        if (!MediaSeekStep.TryParse(SettingsSeekStepSecondsDraft, out decimal seekStep, allowDecimalComma: true) || seekStep != saved.Hotkeys.Media.SeekStepSeconds) yield return "Seek step";
+        bool masterStepRequired = HasConfiguredHotkeyDraft(SettingsMasterVolumeUpHotkeyDraft) || HasConfiguredHotkeyDraft(SettingsMasterVolumeDownHotkeyDraft);
+        if (masterStepRequired
+            ? (!TryGetVolumeStepPercent(SettingsMasterVolumeStepPercentDraft, out decimal masterStep) || masterStep != saved.Hotkeys.Volume.MasterVolumeStepPercent)
+            : (TryGetVolumeStepPercent(SettingsMasterVolumeStepPercentDraft, out decimal optionalMasterStep) && optionalMasterStep != saved.Hotkeys.Volume.MasterVolumeStepPercent))
+            yield return "Master volume step";
+        bool micStepRequired = HasConfiguredHotkeyDraft(SettingsMicVolumeUpHotkeyDraft) || HasConfiguredHotkeyDraft(SettingsMicVolumeDownHotkeyDraft);
+        if (micStepRequired
+            ? (!TryGetVolumeStepPercent(SettingsMicVolumeStepPercentDraft, out decimal micStep) || micStep != saved.Hotkeys.Volume.MicVolumeStepPercent)
+            : (TryGetVolumeStepPercent(SettingsMicVolumeStepPercentDraft, out decimal optionalMicStep) && optionalMicStep != saved.Hotkeys.Volume.MicVolumeStepPercent))
+            yield return "Microphone volume step";
+        bool foregroundStepRequired = HasConfiguredHotkeyDraft(SettingsForegroundVolumeUpHotkeyDraft) || HasConfiguredHotkeyDraft(SettingsForegroundVolumeDownHotkeyDraft);
+        if (foregroundStepRequired
+            ? (!TryGetVolumeStepPercent(SettingsForegroundVolumeStepPercentDraft, out decimal foregroundStep) || foregroundStep != saved.Hotkeys.Volume.ForegroundVolumeStepPercent)
+            : (TryGetVolumeStepPercent(SettingsForegroundVolumeStepPercentDraft, out decimal optionalForegroundStep) && optionalForegroundStep != saved.Hotkeys.Volume.ForegroundVolumeStepPercent))
+            yield return "Foreground app volume step";
+        if (!string.Equals(SettingsListenMonitorOutputDeviceIdDraft, saved.Hotkeys.Listen.MonitorOutputDeviceId ?? string.Empty, StringComparison.OrdinalIgnoreCase)
+            || !string.Equals(_settingsListenMonitorOutputDeviceNameDraft, saved.Hotkeys.Listen.MonitorOutputDeviceName ?? string.Empty, StringComparison.Ordinal)
+            || !string.Equals(_settingsListenMonitorOutputDeviceStableIdDraft, saved.Hotkeys.Listen.MonitorOutputDeviceStableId, StringComparison.Ordinal))
+            yield return "Monitoring output";
+        if (SettingsOutputRoleMultimediaDraft != saved.DeviceSwitching.Output.SwitchRoles.Contains("Multimedia", StringComparer.OrdinalIgnoreCase)
+            || SettingsOutputRoleCommunicationsDraft != saved.DeviceSwitching.Output.SwitchRoles.Contains("Communications", StringComparer.OrdinalIgnoreCase)
+            || SettingsOutputRoleConsoleDraft != saved.DeviceSwitching.Output.SwitchRoles.Contains("Console", StringComparer.OrdinalIgnoreCase))
+            yield return "Output device roles";
+        if (SettingsInputRoleMultimediaDraft != saved.DeviceSwitching.Input.SwitchRoles.Contains("Multimedia", StringComparer.OrdinalIgnoreCase)
+            || SettingsInputRoleCommunicationsDraft != saved.DeviceSwitching.Input.SwitchRoles.Contains("Communications", StringComparer.OrdinalIgnoreCase)
+            || SettingsInputRoleConsoleDraft != saved.DeviceSwitching.Input.SwitchRoles.Contains("Console", StringComparer.OrdinalIgnoreCase))
+            yield return "Input device roles";
+        if (SettingsPushToTalkEnabledDraft != saved.Hotkeys.Mute.PushToTalkEnabled) yield return "Push-to-talk mode";
+        if (!AreHotkeyStringsEquivalent(SettingsShowAudioStatusHotkeyDraft, saved.Hotkeys.App.ShowAudioStatus)) yield return "Audio status hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsQuickDevicePickerHotkeyDraft, saved.Hotkeys.App.QuickDevicePicker)) yield return "Device picker hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsVolumeMixerHotkeyDraft, saved.Hotkeys.App.VolumeMixer)) yield return "Volume mixer hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsToggleAppVisibilityHotkeyDraft, saved.Hotkeys.App.ToggleAppVisibility ?? AppConstants.Hotkeys.DefaultToggleAppVisibility)) yield return "Show/hide hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsShowCurrentTrackHotkeyDraft, saved.Hotkeys.Media.ShowCurrentTrack)) yield return "Current track hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsPlayPauseHotkeyDraft, saved.Hotkeys.Media.PlayPause)) yield return "Play/pause hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsNextTrackHotkeyDraft, saved.Hotkeys.Media.NextTrack)) yield return "Next track hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsPreviousTrackHotkeyDraft, saved.Hotkeys.Media.PreviousTrack)) yield return "Previous track hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsSeekForwardHotkeyDraft, saved.Hotkeys.Media.SeekForward)) yield return "Seek forward hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsSeekBackwardHotkeyDraft, saved.Hotkeys.Media.SeekBackward)) yield return "Seek backward hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsMuteMicHotkeyDraft, saved.Hotkeys.Mute.Mic)) yield return "Microphone mute hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsMuteSoundHotkeyDraft, saved.Hotkeys.Mute.Sound)) yield return "Output mute hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsDeafenHotkeyDraft, saved.Hotkeys.Mute.Deafen)) yield return "Deafen hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsListenToInputHotkeyDraft, saved.Hotkeys.Listen.ListenToInput)) yield return "Listen-monitor hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsMasterVolumeUpHotkeyDraft, saved.Hotkeys.Volume.MasterUp)) yield return "Master volume up hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsMasterVolumeDownHotkeyDraft, saved.Hotkeys.Volume.MasterDown)) yield return "Master volume down hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsMicVolumeUpHotkeyDraft, saved.Hotkeys.Volume.MicUp)) yield return "Microphone volume up hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsMicVolumeDownHotkeyDraft, saved.Hotkeys.Volume.MicDown)) yield return "Microphone volume down hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsForegroundVolumeUpHotkeyDraft, saved.Hotkeys.Volume.ForegroundUp)) yield return "Foreground app volume up hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsForegroundVolumeDownHotkeyDraft, saved.Hotkeys.Volume.ForegroundDown)) yield return "Foreground app volume down hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsForegroundMuteHotkeyDraft, saved.Hotkeys.Volume.ForegroundMute)) yield return "Foreground app mute hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsPushToTalkHotkeyDraft, saved.Hotkeys.Mute.PushToTalk)) yield return "Push-to-talk hotkey";
+        if (!AreHotkeyStringsEquivalent(SettingsHoldToMuteHotkeyDraft, saved.Hotkeys.Mute.HoldToMute)) yield return "Hold-to-mute hotkey";
+        if (!AreHotkeyStringsEquivalent(_outputReverseHotkey.ToHotkeyString(), saved.DeviceSwitching.Output.ReverseSwitchHotkey)) yield return "Reverse output hotkey";
+        if (!AreHotkeyStringsEquivalent(_inputReverseHotkey.ToHotkeyString(), saved.DeviceSwitching.Input.ReverseSwitchHotkey)) yield return "Reverse input hotkey";
+        if (!MidiVolumeMappingDraftViewModel.AreEquivalent(BuildMidiVolumeMappingModels(), saved.Hotkeys.Volume.MidiControls ?? [])) yield return "MIDI faders & knobs";
+        if (!MidiPortFilter.AreEquivalent(MidiPortFilter.ParsePatternList(SettingsMidiIncludedPortsDraft), saved.Hotkeys.Midi?.IncludedPorts)
+            || !MidiPortFilter.AreEquivalent(MidiPortFilter.ParsePatternList(SettingsMidiExcludedPortsDraft), saved.Hotkeys.Midi?.ExcludedPorts))
+            yield return "MIDI port filter";
+        if (!string.Equals(
+            SettingsEditorViewModel.NormalizeScheduleTimeZoneIdForUi(SettingsDefaultScheduleTimeZoneIdDraft),
+            SettingsEditorViewModel.NormalizeScheduleTimeZoneIdForUi(saved.Routines.DefaultTimeZoneId),
+            StringComparison.OrdinalIgnoreCase))
+            yield return "Schedule time zone";
+    }
+
+    internal ApplySettingsBuildInput BuildAppliedSettingsInput(
+        bool outputHotkeysEnabled,
+        bool inputHotkeysEnabled,
+        double overlayDurationSeconds,
+        decimal seekStepSeconds,
+        decimal masterVolumeStepPercent,
+        decimal micVolumeStepPercent,
+        decimal foregroundVolumeStepPercent)
+    {
+        List<string> outputRoles = BuildRoleSelections(SettingsOutputRoleMultimediaDraft, SettingsOutputRoleCommunicationsDraft, SettingsOutputRoleConsoleDraft);
+        List<string> inputRoles = BuildRoleSelections(SettingsInputRoleMultimediaDraft, SettingsInputRoleCommunicationsDraft, SettingsInputRoleConsoleDraft);
+
+        return new ApplySettingsBuildInput(
+            App: new ApplyAppBuildInput(
+                AutoSaveEnabled: SettingsAutoSaveEnabledDraft,
+                PlayAppSounds: SettingsPlayAppSoundsDraft,
+                Theme: SettingsThemeDraft,
+                AutoScrollToMixerOnRestore: SettingsAutoScrollToMixerOnRestoreDraft,
+                CloseButtonBehavior: SettingsCloseButtonBehaviorDraft,
+                MinimizeButtonBehavior: SettingsMinimizeButtonBehaviorDraft,
+                TrayLeftClickAction: SettingsTrayLeftClickActionDraft,
+                TrayDoubleClickAction: SettingsTrayDoubleClickActionDraft,
+                TrayMiddleClickAction: SettingsTrayMiddleClickActionDraft),
+            Startup: new ApplyStartupBuildInput(
+                RunAtStartup: SettingsRunAtStartupDraft,
+                UseScheduledStartup: SettingsUseScheduledStartupDraft,
+                StartInTray: SettingsStartInTrayDraft,
+                SuppressDeviceStartupWarnings: SettingsSuppressDeviceStartupWarningsDraft),
+            DeviceSwitching: new ApplyDeviceSwitchingBuildInput(
+                OutputReverseSwitchHotkey: _outputReverseHotkey.ToHotkeyString(),
+                OutputHotkeysEnabled: outputHotkeysEnabled,
+                InputReverseSwitchHotkey: _inputReverseHotkey.ToHotkeyString(),
+                InputHotkeysEnabled: inputHotkeysEnabled,
+                OutputSwitchRoles: outputRoles,
+                InputSwitchRoles: inputRoles,
+                PreserveAudioLevels: SettingsPreserveAudioLevelsDraft,
+                KeepMuteStateWhenSwitching: SettingsKeepMuteStateWhenSwitchingDraft,
+                BluetoothReconnectEnabled: SettingsBluetoothReconnectEnabledDraft),
+            Hotkeys: new ApplyHotkeysBuildInput
+            {
+                ToggleAppVisibility = SettingsToggleAppVisibilityHotkeyDraft,
+                ShowAudioStatus = SettingsShowAudioStatusHotkeyDraft,
+                QuickDevicePicker = SettingsQuickDevicePickerHotkeyDraft,
+                VolumeMixer = SettingsVolumeMixerHotkeyDraft,
+                ShowCurrentTrack = SettingsShowCurrentTrackHotkeyDraft,
+                PlayPause = SettingsPlayPauseHotkeyDraft,
+                NextTrack = SettingsNextTrackHotkeyDraft,
+                PreviousTrack = SettingsPreviousTrackHotkeyDraft,
+                SeekForward = SettingsSeekForwardHotkeyDraft,
+                SeekBackward = SettingsSeekBackwardHotkeyDraft,
+                SeekStepSeconds = seekStepSeconds,
+                MuteMic = SettingsMuteMicHotkeyDraft,
+                MuteSound = SettingsMuteSoundHotkeyDraft,
+                Deafen = SettingsDeafenHotkeyDraft,
+                PushToTalk = SettingsPushToTalkHotkeyDraft,
+                PushToTalkEnabled = SettingsPushToTalkEnabledDraft,
+                HoldToMute = SettingsHoldToMuteHotkeyDraft,
+                ListenToInput = SettingsListenToInputHotkeyDraft,
+                ListenMonitorOutputDeviceId = SettingsListenMonitorOutputDeviceIdDraft,
+                ListenMonitorOutputDeviceName = _settingsListenMonitorOutputDeviceNameDraft,
+                ListenMonitorOutputDeviceStableId = _settingsListenMonitorOutputDeviceStableIdDraft,
+                MasterVolumeUp = SettingsMasterVolumeUpHotkeyDraft,
+                MasterVolumeDown = SettingsMasterVolumeDownHotkeyDraft,
+                MicVolumeUp = SettingsMicVolumeUpHotkeyDraft,
+                MicVolumeDown = SettingsMicVolumeDownHotkeyDraft,
+                ForegroundVolumeUp = SettingsForegroundVolumeUpHotkeyDraft,
+                ForegroundVolumeDown = SettingsForegroundVolumeDownHotkeyDraft,
+                ForegroundMute = SettingsForegroundMuteHotkeyDraft,
+                MasterVolumeStepPercent = masterVolumeStepPercent,
+                MicVolumeStepPercent = micVolumeStepPercent,
+                ForegroundVolumeStepPercent = foregroundVolumeStepPercent,
+                MidiVolumeControls = BuildMidiVolumeMappingModels(),
+                MidiIncludedPorts = MidiPortFilter.ParsePatternList(SettingsMidiIncludedPortsDraft),
+                MidiExcludedPorts = MidiPortFilter.ParsePatternList(SettingsMidiExcludedPortsDraft),
+            },
+            Overlay: new ApplyOverlayBuildInput(
+                Enabled: SettingsOverlayEnabledDraft,
+                Position: SettingsOverlayPositionDraft,
+                DurationSeconds: overlayDurationSeconds,
+                MonitorMode: SettingsOverlayMonitorModeDraft,
+                ShowDeviceHotplugOverlays: SettingsOverlayHotplugEnabledDraft),
+            Diagnostics: new ApplyDiagnosticsBuildInput(
+                LogLevel: SettingsLogLevelDraft.ToString(),
+                RedactLogContent: SettingsRedactLogContentDraft,
+                DeviceReferenceFileMode: SettingsDeviceReferenceFileModeDraft),
+            AvailableOutputDevices: _outputDevices,
+            CheckForUpdates: SettingsCheckForUpdatesDraft,
+            DefaultScheduleTimeZoneId: SettingsDefaultScheduleTimeZoneIdDraft);
+    }
+
+    private static List<string> BuildRoleSelections(bool multimedia, bool communications, bool console)
+    {
+        List<string> roles = [];
+        if (multimedia) roles.Add("Multimedia");
+        if (communications) roles.Add("Communications");
+        if (console) roles.Add("Console");
+        return roles;
+    }
+}

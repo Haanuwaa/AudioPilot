@@ -1,0 +1,90 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<UseWPF>true</UseWPF>
+		<NeutralLanguage>en</NeutralLanguage>
+		<RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+		<ApplicationIcon>Images\audiopilot.ico</ApplicationIcon>
+		<AppManifestTemplate>app.manifest</AppManifestTemplate>
+		<!-- Program.Main forwards Jump List actions before WPF loads; see Program.cs. -->
+		<StartupObject>AudioPilot.Program</StartupObject>
+		<Description>AudioPilot</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Images\audiopilot.ico" />
+		<None Remove="Images\audiopilot.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AssemblyMetadata Include="DeploymentType" Value="Self-contained" Condition="'$(SelfContained)' == 'true'" />
+		<AssemblyMetadata Include="DeploymentType" Value="Framework-dependent" Condition="'$(SelfContained)' != 'true'" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)' == 'Release' or '$(IncludePublishReferenceFiles)' == 'true'">
+		<Content Include="..\LICENSE" Link="licenses\LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<Content Include="..\THIRD-PARTY-NOTICES.txt" Link="licenses\THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<Content Include="$(IntermediateOutputPath)README.txt" Link="README.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\AudioPilot.Core\AudioPilot.Core.csproj" />
+		<ProjectReference Include="..\AudioPilot.Ui.Shared\AudioPilot.Ui.Shared.csproj" />
+		<ProjectReference Include="..\AudioPilot.Updater\Protocol\AudioPilot.UpdateProtocol.csproj" />
+		<PackageReference Include="H.NotifyIcon.Wpf" />
+		<PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Images\audiopilot.ico" />
+		<Resource Include="Images\audiopilot.png" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<PublishCliHostNoRestore Condition="'$(PublishCliHostNoRestore)' == ''">false</PublishCliHostNoRestore>
+		<PublishCliHostNoRestoreArgument Condition="'$(PublishCliHostNoRestore)' == 'true'">--no-restore</PublishCliHostNoRestoreArgument>
+		<CliHostBuildIsolationKey Condition="'$(CliHostBuildIsolationKey)' == '' and '$(BuildIsolationKey)' != ''">$(BuildIsolationKey)</CliHostBuildIsolationKey>
+		<CliHostBuildIsolationArgument Condition="'$(CliHostBuildIsolationKey)' != ''">-p:BuildIsolationKey=$(CliHostBuildIsolationKey)</CliHostBuildIsolationArgument>
+		<CliHostRestoreLockedModeArgument Condition="'$(RestoreLockedMode)' != ''">-p:RestoreLockedMode=$(RestoreLockedMode)</CliHostRestoreLockedModeArgument>
+		<UpdatePolicyArgument Condition="'$(AudioPilotUpdatePolicy)' != ''">-p:AudioPilotUpdatePolicy=&quot;$(AudioPilotUpdatePolicy)&quot;</UpdatePolicyArgument>
+	</PropertyGroup>
+
+	<Target Name="PublishCliHostAlongsideApp" AfterTargets="Publish"
+		Condition="'$(AudioPilotPortableProfile)' != 'true' or '$(AudioPilotPayloadOnly)' == 'true'">
+		<Exec
+			WorkingDirectory="$(MSBuildProjectDirectory)"
+			Command="dotnet publish ..\AudioPilot.CliHost\AudioPilot.CliHost.csproj -c $(Configuration) -r $(RuntimeIdentifier) --self-contained $(SelfContained) $(PublishCliHostNoRestoreArgument) $(CliHostRestoreLockedModeArgument) $(UpdatePolicyArgument) -p:AudioPilotCliEngineering=false -p:PublishSingleFile=false -p:PublishReadyToRun=$(PublishReadyToRun) $(CliHostBuildIsolationArgument) -p:Version=$(Version) -p:AssemblyVersion=$(AssemblyVersion) -p:FileVersion=$(FileVersion) -p:InformationalVersion=$(InformationalVersion) -p:IncludeSourceRevisionInInformationalVersion=false -p:DebugSymbols=$(DebugSymbols) -p:DebugType=$(DebugType) -p:PublishDir=&quot;$(PublishDir)&quot;" />
+	</Target>
+
+	<Target Name="GenerateReadmeText" BeforeTargets="PrepareForBuild" Condition="'$(Configuration)' == 'Release' or '$(IncludePublishReferenceFiles)' == 'true'">
+		<PropertyGroup>
+			<_AudioPilotReadmeTemplatePath>$(MSBuildProjectDirectory)\..\packaging\README.template.txt</_AudioPilotReadmeTemplatePath>
+			<_AudioPilotReadmeRuntimeIdentifier Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</_AudioPilotReadmeRuntimeIdentifier>
+			<_AudioPilotReadmeRuntimeIdentifier Condition="'$(_AudioPilotReadmeRuntimeIdentifier)' == ''">Not specified</_AudioPilotReadmeRuntimeIdentifier>
+			<_AudioPilotReadmeDeployment Condition="'$(SelfContained)' == 'true'">Self-contained</_AudioPilotReadmeDeployment>
+			<_AudioPilotReadmeDeployment Condition="'$(_AudioPilotReadmeDeployment)' == ''">Framework-dependent</_AudioPilotReadmeDeployment>
+			<_AudioPilotReadmeReadyToRun Condition="'$(PublishReadyToRun)' == 'true'">Application assemblies</_AudioPilotReadmeReadyToRun>
+			<_AudioPilotReadmeReadyToRun Condition="'$(_AudioPilotReadmeReadyToRun)' == ''">Disabled</_AudioPilotReadmeReadyToRun>
+			<_AudioPilotReadmeIntegratedUpdater Condition="'$(AudioPilotUpdatePolicy)' != ''">packaged (availability follows this build's update policy)</_AudioPilotReadmeIntegratedUpdater>
+			<_AudioPilotReadmeIntegratedUpdater Condition="'$(AudioPilotUpdatePolicy)' == ''">not included (use the manual release link)</_AudioPilotReadmeIntegratedUpdater>
+			<_AudioPilotReadmeUpdaterNoticesBlock Condition="'$(AudioPilotUpdatePolicy)' != ''">%0APackaged updater dependencies: see licenses/UPDATER-NOTICES.txt.%0A</_AudioPilotReadmeUpdaterNoticesBlock>
+			<_AudioPilotReadmeUpdaterNoticesBlock Condition="'$(AudioPilotUpdatePolicy)' == ''"></_AudioPilotReadmeUpdaterNoticesBlock>
+			<_AudioPilotReadmeSigningWarning Condition="'$(AudioPilotUpdatePolicy)' == ''">AudioPilot app binaries and MSI installers are currently unsigned. Windows may show an unknown-publisher or SmartScreen warning.</_AudioPilotReadmeSigningWarning>
+			<_AudioPilotReadmeSigningWarning Condition="'$(AudioPilotUpdatePolicy)' != ''">This build uses a pinned, self-signed publisher. It does not establish public Windows publisher trust%3B Windows may still show an unknown-publisher or SmartScreen warning.</_AudioPilotReadmeSigningWarning>
+			<_AudioPilotReadmeText>$([System.IO.File]::ReadAllText('$(_AudioPilotReadmeTemplatePath)').Replace('{{VERSION}}', '$(Version)').Replace('{{RELEASE_DATE}}', '$(AudioPilotReleaseDate)').Replace('{{CONFIGURATION}}', '$(Configuration)').Replace('{{INTEGRATED_UPDATER}}', '$(_AudioPilotReadmeIntegratedUpdater)').Replace('{{TARGET_FRAMEWORK}}', '$(TargetFramework)').Replace('{{RUNTIME_IDENTIFIER}}', '$(_AudioPilotReadmeRuntimeIdentifier)').Replace('{{DEPLOYMENT}}', '$(_AudioPilotReadmeDeployment)').Replace('{{READY_TO_RUN}}', '$(_AudioPilotReadmeReadyToRun)').Replace('{{REPOSITORY_URL}}', '$(RepositoryUrl)').Replace('{{UPDATER_NOTICES_BLOCK}}', '$(_AudioPilotReadmeUpdaterNoticesBlock)').Replace('{{SIGNING_WARNING}}', '$(_AudioPilotReadmeSigningWarning)').Replace('%0D%0A', '%0A').TrimEnd().Replace('%0A', '$([System.Environment]::NewLine)'))</_AudioPilotReadmeText>
+		</PropertyGroup>
+		<MakeDir Directories="$(IntermediateOutputPath)" />
+		<WriteLinesToFile File="$(IntermediateOutputPath)README.txt" Lines="$([MSBuild]::Escape($(_AudioPilotReadmeText)))" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+		<ItemGroup>
+			<FileWrites Include="$(IntermediateOutputPath)README.txt" />
+		</ItemGroup>
+	</Target>
+</Project>

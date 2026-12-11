@@ -1,0 +1,180 @@
+<Window x:Class="AudioPilot.DeviceVolumeCapWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:h="clr-namespace:AudioPilot.Helpers"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    Title="{loc:Loc Ui_VolumeAndBalanceDialogTitle}" Width="476" MinWidth="380" SizeToContent="Height"
+    ResizeMode="NoResize" ShowInTaskbar="False"
+    FontFamily="{DynamicResource AppFontFamily}" FontSize="{DynamicResource AppBodyFontSize}" UseLayoutRounding="True"
+    h:AppHelp.Topic="AudioDevices"
+    Background="{DynamicResource WindowBackgroundBrush}" Foreground="{DynamicResource TextBrush}">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="HelpCommand_Executed" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="ApplicationCommands.Help" />
+    </Window.InputBindings>
+    <Window.Resources>
+        <Style x:Key="CenterBalanceSliderStyle" TargetType="Slider">
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource AppFocusVisualStyle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid x:Name="sliderRoot" Background="Transparent">
+                            <Border
+                                Height="4"
+                                VerticalAlignment="Center"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="0.5"
+                                CornerRadius="2" />
+                            <Border
+                                Width="2"
+                                Height="12"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource MutedTextBrush}"
+                                CornerRadius="1"
+                                Opacity="0.65"
+                                IsHitTestVisible="False" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton
+                                        Command="{x:Static Slider.DecreaseLarge}"
+                                        FocusVisualStyle="{x:Null}"
+                                        Focusable="False"
+                                        Opacity="0" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton
+                                        Command="{x:Static Slider.IncreaseLarge}"
+                                        FocusVisualStyle="{x:Null}"
+                                        Focusable="False"
+                                        Opacity="0" />
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb
+                                        Width="14"
+                                        Height="14"
+                                        FocusVisualStyle="{x:Null}"
+                                        Focusable="False">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Grid Width="14" Height="14">
+                                                    <Ellipse
+                                                        x:Name="ThumbBody"
+                                                        Fill="{DynamicResource AccentBrush}"
+                                                        Stroke="{DynamicResource AccentBrush}"
+                                                        StrokeThickness="1" />
+                                                    <Ellipse
+                                                        Width="7"
+                                                        Height="4"
+                                                        Margin="0,2,0,0"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Top"
+                                                        Fill="#B2FFFFFF"
+                                                        IsHitTestVisible="False" />
+                                                </Grid>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbBody" Property="Fill" Value="{DynamicResource AccentHoverBrush}" />
+                                                        <Setter TargetName="ThumbBody" Property="Stroke" Value="{DynamicResource AccentHoverBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="ThumbBody" Property="Fill" Value="{DynamicResource MutedTextBrush}" />
+                                                        <Setter TargetName="ThumbBody" Property="Stroke" Value="{DynamicResource MutedTextBrush}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="sliderRoot" Property="Opacity" Value="0.55" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="20" FocusManager.FocusedElement="{Binding ElementName=CapTextBox}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="DeviceTitleText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="1" Text="{loc:Loc Ui_VolumeCapDialogDescription}"
+                       TextWrapping="Wrap" Margin="0,0,0,12" Style="{StaticResource AppSecondaryTextStyle}" />
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Label Content="{loc:Loc Ui_VolumeCapMaxLabel}" Target="{Binding ElementName=CapTextBox}" VerticalAlignment="Center" Padding="0,0,10,0" />
+                <Slider x:Name="CapSlider" Grid.Column="1" Minimum="1" Maximum="100" Value="100"
+                        SmallChange="1" LargeChange="5"
+                        TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                        VerticalAlignment="Center" Margin="0,0,10,0"
+                        ValueChanged="CapSlider_ValueChanged"
+                        AutomationProperties.Name="{loc:Loc Ui_VolumeCapSliderName}" />
+                <TextBox x:Name="CapTextBox" Grid.Column="2" Width="76" MaxLength="6"
+                         InputScope="Number"
+                         b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_VolumeCapPlaceholder}"
+                         b:TextBoxPlaceholderBehavior.ShowWhileFocused="True"
+                         VerticalContentAlignment="Center" TextChanged="CapTextBox_TextChanged"
+                         AutomationProperties.Name="{loc:Loc Ui_VolumeCapInputName}" />
+                <TextBlock Grid.Column="3" Text="%" VerticalAlignment="Center" Margin="6,0,0,0" />
+            </Grid>
+            <TextBlock x:Name="CapHelpText" Grid.Row="3" MinHeight="34" Margin="0,6,0,10" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <Separator Grid.Row="4" Margin="0,0,0,14" Background="{DynamicResource BorderBrush}" />
+            <Grid Grid.Row="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Label Content="{loc:Loc Ui_StereoBalanceLabel}" Target="{Binding ElementName=BalanceSlider}" VerticalAlignment="Center" Padding="0,0,10,0" />
+                <TextBlock Grid.Column="1" Text="{loc:Loc Ui_StereoBalanceLeftShort}" VerticalAlignment="Center" Margin="0,0,8,0" Style="{StaticResource AppSecondaryTextStyle}" />
+                <Slider x:Name="BalanceSlider" Grid.Column="2" Minimum="-100" Maximum="100" Value="0"
+                        TickFrequency="1" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                        SmallChange="1" LargeChange="10" VerticalAlignment="Center"
+                        Style="{StaticResource CenterBalanceSliderStyle}"
+                        ValueChanged="BalanceSlider_ValueChanged"
+                        MouseDoubleClick="BalanceSlider_MouseDoubleClick"
+                        AutomationProperties.Name="{loc:Loc Ui_StereoBalanceSliderName}" />
+                <TextBlock Grid.Column="3" Text="{loc:Loc Ui_StereoBalanceRightShort}" VerticalAlignment="Center" Margin="8,0,8,0" Style="{StaticResource AppSecondaryTextStyle}" />
+                <TextBlock x:Name="BalanceValueText" Grid.Column="4" MinWidth="48" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
+                <Button x:Name="CenterBalanceButton" Grid.Column="5" Content="{loc:Loc Ui_StereoBalanceCenterButton}"
+                        Click="CenterBalance_Click" MinWidth="68" Padding="8,3" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock x:Name="BalanceHelpText" Grid.Row="6" MinHeight="34" Margin="0,6,0,14" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            <DockPanel Grid.Row="7" LastChildFill="False">
+                <Button x:Name="ClearCapButton" DockPanel.Dock="Left" Content="{loc:Loc Ui_VolumeAndBalanceReset}" Click="ClearCap_Click" MinWidth="96" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="SaveButton" Content="{loc:Loc Ui_VolumeCapSave}" IsDefault="True" Click="Save_Click" MinWidth="80" Margin="0,0,8,0" Style="{StaticResource AppPrimaryButtonStyle}" />
+                    <Button Content="{loc:Loc Ui_Cancel}" IsCancel="True" MinWidth="80" />
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

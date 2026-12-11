@@ -1,0 +1,77 @@
+<Window x:Class="AudioPilot.AboutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    Title="{loc:Loc Ui_AboutAudioPilot}"
+    Icon="pack://application:,,,/AudioPilot;component/Images/audiopilot.ico"
+    Width="470" MinWidth="420" MaxHeight="620" SizeToContent="Height"
+    ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+    FontFamily="{DynamicResource AppFontFamily}" FontSize="{DynamicResource AppBodyFontSize}"
+    UseLayoutRounding="True" SnapsToDevicePixels="True"
+    Background="{DynamicResource WindowBackgroundBrush}" Foreground="{DynamicResource TextBrush}">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="OpenHelp_Executed" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="ApplicationCommands.Help" />
+    </Window.InputBindings>
+    <Grid Margin="20" Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.Resources>
+            <DataTemplate x:Key="BuildRowTemplate">
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="156" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Key}" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
+                    <TextBox x:Name="BuildValue" Grid.Column="1" Text="{Binding Value, Mode=OneWay}" Style="{DynamicResource AppSelectableTextStyle}" AutomationProperties.Name="{Binding Key}" />
+                </Grid>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Image Width="48" Height="48" Margin="0,2,14,0" VerticalAlignment="Top"
+                   RenderOptions.BitmapScalingMode="HighQuality"
+                   Source="pack://application:,,,/AudioPilot;component/Images/audiopilot.png" />
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="AudioPilot" FontSize="19" FontWeight="SemiBold" />
+                <TextBlock x:Name="SubtitleText" Style="{StaticResource AppSecondaryTextStyle}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                <TextBlock Text="{loc:Loc Ui_AboutTagline}" Style="{StaticResource AppSecondaryTextStyle}" Margin="0,6,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <Border Padding="12,10" Background="{DynamicResource ControlBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                    <ItemsControl x:Name="BuildRows" ItemTemplate="{StaticResource BuildRowTemplate}" />
+                </Border>
+                <WrapPanel Margin="0,12,0,0">
+                    <Button x:Name="UserGuideButton" Content="{loc:Loc Ui_AboutUserGuide}" Click="OpenUserGuide_Click" Margin="0,0,8,6" />
+                    <Button x:Name="WebsiteButton" Content="{loc:Loc Ui_AboutWebsite}" Click="OpenWebsite_Click" Margin="0,0,8,6" />
+                    <Button x:Name="GitHubButton" Content="{loc:Loc Ui_AboutGitHub}" Click="OpenGitHub_Click" Margin="0,0,8,6" />
+                    <Button x:Name="LicensesButton" Content="{loc:Loc Ui_AboutLicenses}" Click="OpenLicenses_Click" Margin="0,0,8,6" />
+                    <Button x:Name="OpenReadmeButton" Content="{loc:Loc Ui_OpenREADMETxt}" Click="OpenReadme_Click" Margin="0,0,0,6"
+                            AutomationProperties.HelpText="{loc:Loc Ui_OpensThePackagedReferenceDocumentOrTheOnline}" />
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock x:Name="StatusText" Grid.Row="2" Margin="0,8,0,10" TextWrapping="Wrap"
+                   Foreground="{DynamicResource MutedTextBrush}" AutomationProperties.LiveSetting="Polite" />
+
+        <DockPanel Grid.Row="3">
+            <Button x:Name="CopyBuildInfoButton" DockPanel.Dock="Left" Content="{loc:Loc Ui_CopyBuildInfo}" Click="CopyBuildInfo_Click" />
+            <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="{loc:Loc Ui_Close}" IsCancel="True" MinWidth="80" HorizontalAlignment="Right" />
+        </DockPanel>
+    </Grid>
+</Window>

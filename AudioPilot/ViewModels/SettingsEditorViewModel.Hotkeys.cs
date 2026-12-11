@@ -1,0 +1,572 @@
+using System.ComponentModel;
+using AudioPilot.Constants;
+using AudioPilot.Coordinators;
+using AudioPilot.Models;
+
+namespace AudioPilot.ViewModels;
+
+public sealed partial class SettingsEditorViewModel
+{
+    private void SetHotkeyDraft(HotkeyViewModel draft, string? value, string propertyName)
+    {
+        string normalized = value?.Trim() ?? string.Empty;
+        if (string.Equals(draft.ToHotkeyString(), normalized, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        _suppressHotkeyDraftNotifications++;
+        try
+        {
+            if (string.IsNullOrEmpty(normalized))
+            {
+                draft.Reset();
+            }
+            else
+            {
+                draft.LoadFromString(normalized);
+            }
+        }
+        finally
+        {
+            _suppressHotkeyDraftNotifications--;
+        }
+
+        OnPropertyChanged(propertyName);
+        RefreshConflictIndicators();
+    }
+
+    private void WireHotkeyDraft(HotkeyViewModel draft, string propertyName)
+    {
+        void handler(object? _, PropertyChangedEventArgs e)
+        {
+            if (_suppressHotkeyDraftNotifications > 0)
+            {
+                return;
+            }
+
+            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(HotkeyViewModel.DisplayText))
+            {
+                OnPropertyChanged(propertyName);
+                RefreshConflictIndicators();
+            }
+        }
+
+        draft.PropertyChanged += handler;
+        _hotkeyDraftHandlers.Add((draft, handler));
+    }
+
+    internal void DetachOwnedEventHandlers()
+    {
+        CancelMidiVolumeLearn();
+        foreach ((HotkeyViewModel draft, PropertyChangedEventHandler handler) in _hotkeyDraftHandlers)
+        {
+            draft.PropertyChanged -= handler;
+        }
+
+        _hotkeyDraftHandlers.Clear();
+    }
+
+    internal void RefreshConflictIndicators()
+    {
+        var details = SettingsCommitValidator.BuildDuplicateHotkeyLabels(BuildCurrentHotkeySnapshot());
+        var updated = details.Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        bool keysChanged = !_hotkeyConflictKeys.SetEquals(updated);
+        bool anyWarningChanged = keysChanged;
+
+        _hotkeyConflictKeys.Clear();
+        _hotkeyConflictKeys.UnionWith(updated);
+
+        bool outputEnabled = _callbacks.GetOutputHotkeysEnabled();
+        bool inputEnabled = _callbacks.GetInputHotkeysEnabled();
+        bool pttEnabled = SettingsPushToTalkEnabledDraft;
+
+        foreach (HotkeyViewModel draft in EnumerateAllHotkeyViewModels())
+        {
+            bool slotEnabled = ReferenceEquals(draft, _outputHotkey) || ReferenceEquals(draft, _outputReverseHotkey)
+                ? outputEnabled
+                : ReferenceEquals(draft, _inputHotkey) || ReferenceEquals(draft, _inputReverseHotkey)
+                    ? inputEnabled
+                    : !ReferenceEquals(draft, SettingsPushToTalkHotkeyDraftCapture) || pttEnabled;
+
+            string normalized = string.Empty;
+            bool hasDuplicate = slotEnabled
+                && TryNormalizeHotkey(draft.ToHotkeyString(), out normalized)
+                && _hotkeyConflictKeys.Contains(normalized);
+            string? actions = null;
+            if (hasDuplicate)
+            {
+                var labels = details[normalized];
+                actions = string.Join(", ", labels.Take(3)) + (labels.Count > 3 ? $", and {labels.Count - 3} more" : string.Empty);
+            }
+
+            bool wasWarning = draft.HasWarning;
+            draft.SetDuplicateWarning(hasDuplicate, actions);
+            anyWarningChanged |= draft.HasWarning != wasWarning;
+        }
+
+        RefreshMidiVolumeConflictErrors(details);
+
+        if (!anyWarningChanged) return;
+        RaiseHotkeyWarningPropertyChanged();
+    }
+
+    private void RefreshMidiVolumeConflictErrors(Dictionary<string, List<string>> duplicateHotkeyDetails)
+    {
+        if (_settingsMidiVolumeControlsDraft.Count == 0) return;
+
+        var parsedRows = new (MidiVolumeMappingDraftViewModel Draft, bool Valid, MidiContinuousControl Control, string NormalizedApp)[_settingsMidiVolumeControlsDraft.Count];
+        for (int i = 0; i < _settingsMidiVolumeControlsDraft.Count; i++)
+        {
+            MidiVolumeMappingDraftViewModel row = _settingsMidiVolumeControlsDraft[i];
+            bool valid = MidiContinuousControlSyntax.TryParse(row.Control, out MidiContinuousControl control);
+            string normalizedApp = row.TargetKind == MidiVolumeTargetKind.Application
+                ? MidiVolumeControlService.NormalizeAppName(row.TargetAppName)
+                : string.Empty;
+            parsedRows[i] = (row, valid, control, normalizedApp);
+        }
+
+        var duplicateIndices = new HashSet<int>();
+        for (int i = 0; i < parsedRows.Length; i++)
+        {
+            if (!parsedRows[i].Draft.Enabled || !parsedRows[i].Valid) continue;
+            for (int j = i + 1; j < parsedRows.Length; j++)
+            {
+                if (!parsedRows[j].Draft.Enabled || !parsedRows[j].Valid) continue;
+                if (parsedRows[i].Draft.TargetKind == parsedRows[j].Draft.TargetKind
+                    && string.Equals(parsedRows[i].NormalizedApp, parsedRows[j].NormalizedApp, StringComparison.OrdinalIgnoreCase)
+                    && parsedRows[i].Control.Kind == parsedRows[j].Control.Kind
+                    && parsedRows[i].Control.Number == parsedRows[j].Control.Number
+                    && (parsedRows[i].Control.IsAnyChannel || parsedRows[j].Control.IsAnyChannel || parsedRows[i].Control.Channel == parsedRows[j].Control.Channel))
+                {
+                    duplicateIndices.Add(i);
+                    duplicateIndices.Add(j);
+                }
+            }
+        }
+
+        var parsedShortcutMidiControls = new List<MidiContinuousControl>();
+        foreach (string key in duplicateHotkeyDetails.Keys)
+        {
+            if (MidiContinuousControlSyntax.TryParse(key, out MidiContinuousControl parsedKey))
+            {
+                parsedShortcutMidiControls.Add(parsedKey);
+            }
+        }
+
+        for (int i = 0; i < parsedRows.Length; i++)
+        {
+            var (draft, valid, control, _) = parsedRows[i];
+            MidiVolumeConflictKind conflictKind = duplicateIndices.Contains(i)
+                ? MidiVolumeConflictKind.DuplicateVolumeControl
+                : MidiVolumeConflictKind.None;
+            if (conflictKind == MidiVolumeConflictKind.None && draft.Enabled && valid && control.Kind == MidiContinuousKind.ControlChange)
+            {
+                foreach (MidiContinuousControl shortcutControl in parsedShortcutMidiControls)
+                {
+                    if (shortcutControl.Kind == MidiContinuousKind.ControlChange
+                        && shortcutControl.Number == control.Number
+                        && (shortcutControl.IsAnyChannel || control.IsAnyChannel || shortcutControl.Channel == control.Channel))
+                    {
+                        conflictKind = MidiVolumeConflictKind.ShortcutConflict;
+                        break;
+                    }
+                }
+            }
+
+            draft.SetConflict(conflictKind);
+        }
+    }
+
+    internal void RefreshRegistrationWarningsForAllHotkeys(Settings settings)
+    {
+        ApplyRegistrationWarning(_outputHotkey, AppConstants.Hotkeys.OutputSwitchHotkeyId, settings.DeviceSwitching.Output.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Output.SwitchHotkey));
+        ApplyRegistrationWarning(_outputReverseHotkey, AppConstants.Hotkeys.OutputReverseSwitchHotkeyId, settings.DeviceSwitching.Output.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Output.ReverseSwitchHotkey));
+        ApplyRegistrationWarning(_inputHotkey, AppConstants.Hotkeys.InputSwitchHotkeyId, settings.DeviceSwitching.Input.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Input.SwitchHotkey));
+        ApplyRegistrationWarning(_inputReverseHotkey, AppConstants.Hotkeys.InputReverseSwitchHotkeyId, settings.DeviceSwitching.Input.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Input.ReverseSwitchHotkey));
+        ApplyRegistrationWarning(SettingsToggleAppVisibilityHotkeyDraftCapture, AppConstants.Hotkeys.ToggleAppVisibilityHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.App.ToggleAppVisibility ?? AppConstants.Hotkeys.DefaultToggleAppVisibility));
+        ApplyRegistrationWarning(SettingsShowAudioStatusHotkeyDraftCapture, AppConstants.Hotkeys.ShowAudioStatusHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.App.ShowAudioStatus));
+        ApplyRegistrationWarning(SettingsQuickDevicePickerHotkeyDraftCapture, AppConstants.Hotkeys.QuickDevicePickerHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.App.QuickDevicePicker));
+        ApplyRegistrationWarning(SettingsVolumeMixerHotkeyDraftCapture, AppConstants.Hotkeys.VolumeMixerHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.App.VolumeMixer));
+        ApplyRegistrationWarning(SettingsShowCurrentTrackHotkeyDraftCapture, AppConstants.Hotkeys.MediaShowCurrentTrackId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Media.ShowCurrentTrack));
+        ApplyRegistrationWarning(SettingsPlayPauseHotkeyDraftCapture, AppConstants.Hotkeys.MediaPlayPauseId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Media.PlayPause));
+        ApplyRegistrationWarning(SettingsNextTrackHotkeyDraftCapture, AppConstants.Hotkeys.MediaNextTrackId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Media.NextTrack));
+        ApplyRegistrationWarning(SettingsPreviousTrackHotkeyDraftCapture, AppConstants.Hotkeys.MediaPrevTrackId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Media.PreviousTrack));
+        ApplyRegistrationWarning(SettingsSeekForwardHotkeyDraftCapture, AppConstants.Hotkeys.MediaSeekForwardId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Media.SeekForward));
+        ApplyRegistrationWarning(SettingsSeekBackwardHotkeyDraftCapture, AppConstants.Hotkeys.MediaSeekBackwardId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Media.SeekBackward));
+        ApplyRegistrationWarning(SettingsMuteMicHotkeyDraftCapture, AppConstants.Hotkeys.MuteMicId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Mute.Mic));
+        ApplyRegistrationWarning(SettingsMuteSoundHotkeyDraftCapture, AppConstants.Hotkeys.MuteSoundId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Mute.Sound));
+        ApplyRegistrationWarning(SettingsDeafenHotkeyDraftCapture, AppConstants.Hotkeys.DeafenId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Mute.Deafen));
+        ApplyRegistrationWarning(SettingsListenToInputHotkeyDraftCapture, AppConstants.Hotkeys.ListenToInputHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Listen.ListenToInput));
+        ApplyRegistrationWarning(SettingsMasterVolumeUpHotkeyDraftCapture, AppConstants.Hotkeys.MasterVolumeUpHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.MasterUp));
+        ApplyRegistrationWarning(SettingsMasterVolumeDownHotkeyDraftCapture, AppConstants.Hotkeys.MasterVolumeDownHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.MasterDown));
+        ApplyRegistrationWarning(SettingsMicVolumeUpHotkeyDraftCapture, AppConstants.Hotkeys.MicVolumeUpHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.MicUp));
+        ApplyRegistrationWarning(SettingsMicVolumeDownHotkeyDraftCapture, AppConstants.Hotkeys.MicVolumeDownHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.MicDown));
+        ApplyRegistrationWarning(SettingsHoldToMuteHotkeyDraftCapture, AppConstants.Hotkeys.HoldToMuteHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Mute.HoldToMute));
+        ApplyRegistrationWarning(SettingsPushToTalkHotkeyDraftCapture, AppConstants.Hotkeys.PushToTalkHotkeyId, settings.Hotkeys.Mute.PushToTalkEnabled && !string.IsNullOrWhiteSpace(settings.Hotkeys.Mute.PushToTalk));
+        ApplyRegistrationWarning(SettingsForegroundMuteHotkeyDraftCapture, AppConstants.Hotkeys.ForegroundMuteHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.ForegroundMute));
+        ApplyRegistrationWarning(SettingsForegroundVolumeDownHotkeyDraftCapture, AppConstants.Hotkeys.ForegroundVolumeDownHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.ForegroundDown));
+        ApplyRegistrationWarning(SettingsForegroundVolumeUpHotkeyDraftCapture, AppConstants.Hotkeys.ForegroundVolumeUpHotkeyId, !string.IsNullOrWhiteSpace(settings.Hotkeys.Volume.ForegroundUp));
+
+        RaiseHotkeyWarningPropertyChanged();
+    }
+
+    internal void AcknowledgePersistedHotkeys(Settings settings, bool deferWhileEditing, bool switchOnly = false)
+    {
+        _callbacks.ReportHotkeyAvailability();
+        _outputHotkey.AcknowledgeSavedBinding(settings.DeviceSwitching.Output.SwitchHotkey, deferWhileEditing);
+        _outputReverseHotkey.AcknowledgeSavedBinding(settings.DeviceSwitching.Output.ReverseSwitchHotkey, deferWhileEditing);
+        _inputHotkey.AcknowledgeSavedBinding(settings.DeviceSwitching.Input.SwitchHotkey, deferWhileEditing);
+        _inputReverseHotkey.AcknowledgeSavedBinding(settings.DeviceSwitching.Input.ReverseSwitchHotkey, deferWhileEditing);
+        if (switchOnly) return;
+
+        SettingsToggleAppVisibilityHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.App.ToggleAppVisibility ?? AppConstants.Hotkeys.DefaultToggleAppVisibility, deferWhileEditing);
+        SettingsShowAudioStatusHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.App.ShowAudioStatus, deferWhileEditing);
+        SettingsQuickDevicePickerHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.App.QuickDevicePicker, deferWhileEditing);
+        SettingsVolumeMixerHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.App.VolumeMixer, deferWhileEditing);
+        SettingsShowCurrentTrackHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Media.ShowCurrentTrack, deferWhileEditing);
+        SettingsPlayPauseHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Media.PlayPause, deferWhileEditing);
+        SettingsNextTrackHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Media.NextTrack, deferWhileEditing);
+        SettingsPreviousTrackHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Media.PreviousTrack, deferWhileEditing);
+        SettingsSeekForwardHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Media.SeekForward, deferWhileEditing);
+        SettingsSeekBackwardHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Media.SeekBackward, deferWhileEditing);
+        SettingsMuteMicHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Mute.Mic, deferWhileEditing);
+        SettingsMuteSoundHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Mute.Sound, deferWhileEditing);
+        SettingsDeafenHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Mute.Deafen, deferWhileEditing);
+        SettingsListenToInputHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Listen.ListenToInput, deferWhileEditing);
+        SettingsMasterVolumeUpHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.MasterUp, deferWhileEditing);
+        SettingsMasterVolumeDownHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.MasterDown, deferWhileEditing);
+        SettingsMicVolumeUpHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.MicUp, deferWhileEditing);
+        SettingsMicVolumeDownHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.MicDown, deferWhileEditing);
+        SettingsHoldToMuteHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Mute.HoldToMute, deferWhileEditing);
+        SettingsPushToTalkHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Mute.PushToTalk, deferWhileEditing);
+        SettingsForegroundMuteHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.ForegroundMute, deferWhileEditing);
+        SettingsForegroundVolumeDownHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.ForegroundDown, deferWhileEditing);
+        SettingsForegroundVolumeUpHotkeyDraftCapture.AcknowledgeSavedBinding(settings.Hotkeys.Volume.ForegroundUp, deferWhileEditing);
+    }
+
+    internal void RefreshRegistrationWarningsForSwitchHotkeys(Settings settings)
+    {
+        ApplyRegistrationWarning(_outputHotkey, AppConstants.Hotkeys.OutputSwitchHotkeyId, settings.DeviceSwitching.Output.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Output.SwitchHotkey));
+        ApplyRegistrationWarning(_outputReverseHotkey, AppConstants.Hotkeys.OutputReverseSwitchHotkeyId, settings.DeviceSwitching.Output.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Output.ReverseSwitchHotkey));
+        ApplyRegistrationWarning(_inputHotkey, AppConstants.Hotkeys.InputSwitchHotkeyId, settings.DeviceSwitching.Input.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Input.SwitchHotkey));
+        ApplyRegistrationWarning(_inputReverseHotkey, AppConstants.Hotkeys.InputReverseSwitchHotkeyId, settings.DeviceSwitching.Input.HotkeysEnabled && !string.IsNullOrWhiteSpace(settings.DeviceSwitching.Input.ReverseSwitchHotkey));
+
+        RaiseHotkeyWarningPropertyChanged();
+    }
+
+    internal Settings BuildCurrentHotkeySnapshot()
+    {
+        Settings? cachedCopy = _callbacks.GetCachedSettings();
+        AppSettings app = AppSettings.Clone(cachedCopy?.App);
+        app.Theme = cachedCopy?.App.Theme ?? _callbacks.GetLiveTheme();
+        StartupSettings startup = StartupSettings.Clone(cachedCopy?.Startup);
+        startup.Enabled = cachedCopy?.Startup.Enabled ?? _callbacks.GetLiveRunAtStartup();
+        return new Settings
+        {
+            Hotkeys = new HotkeysSettings
+            {
+                App = new HotkeysAppSettings { ToggleAppVisibility = SettingsToggleAppVisibilityHotkeyDraft, ShowAudioStatus = SettingsShowAudioStatusHotkeyDraft, QuickDevicePicker = SettingsQuickDevicePickerHotkeyDraft, VolumeMixer = SettingsVolumeMixerHotkeyDraft },
+                Media = new HotkeysMediaSettings
+                {
+                    ShowCurrentTrack = SettingsShowCurrentTrackHotkeyDraft,
+                    PlayPause = SettingsPlayPauseHotkeyDraft,
+                    NextTrack = SettingsNextTrackHotkeyDraft,
+                    PreviousTrack = SettingsPreviousTrackHotkeyDraft,
+                    SeekForward = SettingsSeekForwardHotkeyDraft,
+                    SeekBackward = SettingsSeekBackwardHotkeyDraft,
+                    SeekStepSeconds = MediaSeekStep.TryParse(SettingsSeekStepSecondsDraft, out decimal seekStep, allowDecimalComma: true) ? seekStep : MediaSeekStep.DefaultSeconds,
+                },
+                Mute = new HotkeysMuteSettings
+                {
+                    Mic = SettingsMuteMicHotkeyDraft,
+                    Sound = SettingsMuteSoundHotkeyDraft,
+                    Deafen = SettingsDeafenHotkeyDraft,
+                    HoldToMute = SettingsHoldToMuteHotkeyDraft,
+                    PushToTalk = SettingsPushToTalkHotkeyDraft,
+                    PushToTalkEnabled = SettingsPushToTalkEnabledDraft,
+                },
+                Volume = new HotkeysVolumeSettings
+                {
+                    MasterUp = SettingsMasterVolumeUpHotkeyDraft,
+                    MasterDown = SettingsMasterVolumeDownHotkeyDraft,
+                    MicUp = SettingsMicVolumeUpHotkeyDraft,
+                    MicDown = SettingsMicVolumeDownHotkeyDraft,
+                    ForegroundMute = SettingsForegroundMuteHotkeyDraft,
+                    ForegroundDown = SettingsForegroundVolumeDownHotkeyDraft,
+                    ForegroundUp = SettingsForegroundVolumeUpHotkeyDraft,
+                    MasterVolumeStepPercent = TryGetVolumeStepPercent(SettingsMasterVolumeStepPercentDraft, out decimal masterStepPercent) ? masterStepPercent : VolumePercent.DefaultStep,
+                    MicVolumeStepPercent = TryGetVolumeStepPercent(SettingsMicVolumeStepPercentDraft, out decimal micStepPercent) ? micStepPercent : VolumePercent.DefaultStep,
+                    ForegroundVolumeStepPercent = TryGetVolumeStepPercent(SettingsForegroundVolumeStepPercentDraft, out decimal foregroundStepPercent) ? foregroundStepPercent : VolumePercent.DefaultStep,
+                    MidiControls = BuildMidiVolumeMappingModels(),
+                },
+                Listen = new HotkeysListenSettings { ListenToInput = SettingsListenToInputHotkeyDraft },
+                Midi = new HotkeysMidiSettings
+                {
+                    IncludedPorts = MidiPortFilter.ParsePatternList(SettingsMidiIncludedPortsDraft),
+                    ExcludedPorts = MidiPortFilter.ParsePatternList(SettingsMidiExcludedPortsDraft),
+                },
+            },
+            DeviceSwitching = new DeviceSwitchingSettings
+            {
+                Output = new DeviceSwitchingOutputSettings
+                {
+                    HotkeysEnabled = _callbacks.GetOutputHotkeysEnabled(),
+                    SwitchHotkey = _outputHotkey.ToHotkeyString(),
+                    ReverseSwitchHotkey = _outputReverseHotkey.ToHotkeyString(),
+                },
+                Input = new DeviceSwitchingInputSettings
+                {
+                    HotkeysEnabled = _callbacks.GetInputHotkeysEnabled(),
+                    SwitchHotkey = _inputHotkey.ToHotkeyString(),
+                    ReverseSwitchHotkey = _inputReverseHotkey.ToHotkeyString(),
+                },
+            },
+            Routines = new RoutinesSettings { Items = SettingsCommitValidator.CloneRoutines(_callbacks.GetRoutines()), DefaultTimeZoneId = SettingsDefaultScheduleTimeZoneIdDraft },
+            App = app,
+            Startup = startup,
+            Updates = UpdateSettings.Clone(cachedCopy?.Updates),
+            Diagnostics = DiagnosticsSettings.Clone(cachedCopy?.Diagnostics),
+            Overlay = OverlaySettings.Clone(cachedCopy?.Overlay),
+        };
+    }
+
+    internal void RefreshHotkeyDisplayLabels()
+    {
+        _suppressHotkeyDraftNotifications++;
+        try
+        {
+            foreach (HotkeyViewModel hotkey in EnumerateAllHotkeyViewModels())
+            {
+                hotkey.RefreshDisplayText();
+            }
+        }
+        finally
+        {
+            _suppressHotkeyDraftNotifications--;
+        }
+    }
+
+    internal static List<string> CloneRoleSelections(IEnumerable<string>? roles, IReadOnlyList<string> fallback)
+    {
+        if (roles == null)
+        {
+            return [.. fallback];
+        }
+
+        var cloned = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var role in roles)
+        {
+            if (string.IsNullOrWhiteSpace(role)) continue;
+            string trimmed = role.Trim();
+            if (seen.Add(trimmed)) cloned.Add(trimmed);
+        }
+
+        return cloned.Count > 0 ? cloned : [.. fallback];
+    }
+
+    internal static HashSet<string> BuildAssignedHotkeyKeySet(Settings settings, string? excludedRoutineId = null)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        HashSet<string> assignedKeys = [with(StringComparer.OrdinalIgnoreCase)];
+
+        static void Add(HashSet<string> items, string? rawHotkey)
+        {
+            if (!TryNormalizeHotkey(rawHotkey, out string normalized) || string.IsNullOrWhiteSpace(normalized)) return;
+            items.Add(normalized);
+        }
+
+        foreach (HotkeyDescriptor descriptor in HotkeyDescriptors.All)
+        {
+            Add(assignedKeys, descriptor.GetEffectiveBinding(settings));
+        }
+
+        foreach (AudioRoutine routine in settings.Routines.Items.Where(routine =>
+            routine.Enabled &&
+            !string.Equals(routine.Id, excludedRoutineId, StringComparison.OrdinalIgnoreCase)))
+        {
+            Add(assignedKeys, routine.Hotkey);
+        }
+
+        foreach (MidiContinuousControl volumeControl in BuildAssignedMidiVolumeCcControls(settings))
+        {
+            Add(assignedKeys, MidiContinuousControlSyntax.Format(volumeControl));
+        }
+
+        return assignedKeys;
+    }
+
+    internal static List<MidiContinuousControl> BuildAssignedMidiVolumeCcControls(Settings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        List<MidiContinuousControl> result = [];
+        List<MidiVolumeMapping>? midiVolumeControls = settings.Hotkeys?.Volume?.MidiControls;
+        if (midiVolumeControls == null || midiVolumeControls.Count == 0)
+        {
+            return result;
+        }
+
+        for (int i = 0; i < midiVolumeControls.Count; i++)
+        {
+            MidiVolumeMapping? mapping = midiVolumeControls[i];
+            if (mapping == null || !mapping.Enabled)
+            {
+                continue;
+            }
+
+            if (MidiContinuousControlSyntax.TryParse(mapping.Control, out MidiContinuousControl parsed)
+                && parsed.Kind == MidiContinuousKind.ControlChange)
+            {
+                result.Add(parsed);
+            }
+        }
+
+        return result;
+    }
+
+    internal static HashSet<string> BuildDuplicateHotkeyKeySet(Settings settings) =>
+        SettingsCommitValidator.BuildDuplicateHotkeyLabels(settings).Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+    internal static bool AreHotkeyStringsEquivalent(string? left, string? right)
+    {
+        if (string.Equals(left, right, StringComparison.OrdinalIgnoreCase)) return true;
+
+        bool leftParsed = TryNormalizeHotkey(left, out string leftNormalized);
+        bool rightParsed = TryNormalizeHotkey(right, out string rightNormalized);
+
+        if (leftParsed && rightParsed)
+        {
+            return string.Equals(leftNormalized, rightNormalized, StringComparison.OrdinalIgnoreCase);
+        }
+
+        string leftTrimmed = left?.Trim() ?? string.Empty;
+        string rightTrimmed = right?.Trim() ?? string.Empty;
+        return string.Equals(leftTrimmed, rightTrimmed, StringComparison.OrdinalIgnoreCase);
+    }
+
+    internal static List<string> GetHotkeyRegistrationWarnings(HotkeyRegistrationResult result)
+    {
+        List<string> warnings = [];
+        if (result.ToggleAppVisibility.Failed) warnings.Add("Show / Hide App hotkey could not be registered.");
+        if (result.ShowAudioStatus.Failed) warnings.Add("Show Audio Status hotkey could not be registered.");
+        if (result.QuickDevicePicker.Failed) warnings.Add("Quick Device Picker hotkey could not be registered.");
+        if (result.VolumeMixer.Failed) warnings.Add("Volume Mixer hotkey could not be registered.");
+        if (result.Media.Failed) warnings.Add("One or more media hotkeys could not be registered.");
+        if (result.Mute.Failed) warnings.Add("One or more mute/deafen hotkeys could not be registered.");
+        if (result.ListenToInput.Failed) warnings.Add("Listen to input hotkey could not be registered.");
+        if (result.VolumeStep.Failed) warnings.Add("One or more volume step hotkeys could not be registered.");
+        warnings.AddRange(GetSwitchHotkeyRegistrationWarnings(result.Switch));
+        return warnings;
+    }
+
+    internal static List<string> GetSwitchHotkeyRegistrationWarnings(SwitchHotkeyRegistrationResult result)
+    {
+        List<string> warnings = [];
+        if (result.Output.Failed) warnings.Add("Output switch hotkey could not be registered.");
+        if (result.Input.Failed) warnings.Add("Input switch hotkey could not be registered.");
+        if (result.OutputReverse.Failed) warnings.Add("Output reverse hotkey could not be registered.");
+        if (result.InputReverse.Failed) warnings.Add("Input reverse hotkey could not be registered.");
+        return warnings;
+    }
+
+    private void ApplyRegistrationWarning(HotkeyViewModel draft, int hotkeyId, bool isConfigured)
+    {
+        if (!isConfigured)
+        {
+            draft.ClearRegistrationWarning();
+            return;
+        }
+
+        HotkeyRegistrationOutcome outcome = _hotkeys.GetLastRegistrationOutcome(hotkeyId);
+        switch (outcome.Kind)
+        {
+            case HotkeyRegistrationOutcomeKind.ExternalConflict:
+                draft.SetRegistrationWarning(HotkeyWarningKind.ExternalConflict, "Unavailable on this system right now. Windows or another app may already be using this hotkey.");
+                break;
+            case HotkeyRegistrationOutcomeKind.Fallback:
+                draft.SetRegistrationWarning(HotkeyWarningKind.Fallback, "Registered with degraded delivery. AudioPilot had to fall back to hook-only capture for this hotkey.");
+                break;
+            default:
+                draft.ClearRegistrationWarning();
+                break;
+        }
+    }
+
+    private void RaiseHotkeyWarningPropertyChanged()
+    {
+        OnPropertyChanged(nameof(OutputHotkeyHasConflict));
+        OnPropertyChanged(nameof(OutputReverseHotkeyHasConflict));
+        OnPropertyChanged(nameof(InputHotkeyHasConflict));
+        OnPropertyChanged(nameof(InputReverseHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsToggleAppVisibilityHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsShowAudioStatusHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsQuickDevicePickerHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsVolumeMixerHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsShowCurrentTrackHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsPlayPauseHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsNextTrackHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsPreviousTrackHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsSeekForwardHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsSeekBackwardHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsMuteMicHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsMuteSoundHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsDeafenHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsListenToInputHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsMasterVolumeUpHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsMasterVolumeDownHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsMicVolumeUpHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsMicVolumeDownHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsHoldToMuteHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsPushToTalkHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsForegroundMuteHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsForegroundVolumeDownHotkeyHasConflict));
+        OnPropertyChanged(nameof(SettingsForegroundVolumeUpHotkeyHasConflict));
+    }
+
+    private IEnumerable<HotkeyViewModel> EnumerateAllHotkeyViewModels()
+    {
+        yield return _outputHotkey;
+        yield return _outputReverseHotkey;
+        yield return _inputHotkey;
+        yield return _inputReverseHotkey;
+        yield return SettingsToggleAppVisibilityHotkeyDraftCapture;
+        yield return SettingsShowAudioStatusHotkeyDraftCapture;
+        yield return SettingsQuickDevicePickerHotkeyDraftCapture;
+        yield return SettingsVolumeMixerHotkeyDraftCapture;
+        yield return SettingsShowCurrentTrackHotkeyDraftCapture;
+        yield return SettingsPlayPauseHotkeyDraftCapture;
+        yield return SettingsNextTrackHotkeyDraftCapture;
+        yield return SettingsPreviousTrackHotkeyDraftCapture;
+        yield return SettingsSeekForwardHotkeyDraftCapture;
+        yield return SettingsSeekBackwardHotkeyDraftCapture;
+        yield return SettingsMuteMicHotkeyDraftCapture;
+        yield return SettingsMuteSoundHotkeyDraftCapture;
+        yield return SettingsDeafenHotkeyDraftCapture;
+        yield return SettingsListenToInputHotkeyDraftCapture;
+        yield return SettingsMasterVolumeUpHotkeyDraftCapture;
+        yield return SettingsMasterVolumeDownHotkeyDraftCapture;
+        yield return SettingsMicVolumeUpHotkeyDraftCapture;
+        yield return SettingsMicVolumeDownHotkeyDraftCapture;
+        yield return SettingsHoldToMuteHotkeyDraftCapture;
+        yield return SettingsPushToTalkHotkeyDraftCapture;
+        yield return SettingsForegroundMuteHotkeyDraftCapture;
+        yield return SettingsForegroundVolumeDownHotkeyDraftCapture;
+        yield return SettingsForegroundVolumeUpHotkeyDraftCapture;
+    }
+
+    private static bool TryNormalizeHotkey(string? raw, out string normalized)
+    {
+        normalized = string.Empty;
+        string trimmed = raw?.Trim() ?? string.Empty;
+        if (trimmed.Length == 0) return false;
+
+        var parser = new HotkeyViewModel();
+        if (!parser.LoadFromString(trimmed)) return false;
+
+        normalized = HotkeyParsingService.BuildComboKey(parser.Modifiers, parser.MainInput);
+        return !string.IsNullOrWhiteSpace(normalized);
+    }
+}

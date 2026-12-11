@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>AudioPilot.Cli</AssemblyName>
+    <RootNamespace>AudioPilot.CliHost</RootNamespace>
+    <Description>AudioPilot command-line host</Description>
+    <AppManifestTemplate>app.manifest</AppManifestTemplate>
+    <_AudioPilotCliEngineeringEnabled Condition="'$(AudioPilotCliEngineering)' == 'true' Or ('$(AudioPilotCliEngineering)' == '' And '$(AudioPilotUpdatePolicy)' == '')">true</_AudioPilotCliEngineeringEnabled>
+    <DefineConstants Condition="'$(_AudioPilotCliEngineeringEnabled)' == 'true'">$(DefineConstants);AUDIOPILOT_CLI_ENGINEERING</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_AudioPilotCliEngineeringEnabled)' != 'true'">
+    <Compile Remove="CliDocsMaintenance.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AudioPilot.Core\AudioPilot.Core.csproj" />
+  </ItemGroup>
+
+  <Target Name="ResolveNativeCliHostProperties">
+    <PropertyGroup>
+      <_NativeCliHostPlatform Condition="'$(RuntimeIdentifier)' == 'win-x64'">x64</_NativeCliHostPlatform>
+      <_NativeCliHostPlatform Condition="'$(RuntimeIdentifier)' == 'win-x86'">x86</_NativeCliHostPlatform>
+      <_NativeCliHostPlatform Condition="'$(RuntimeIdentifier)' == 'win-arm64'">arm64</_NativeCliHostPlatform>
+      <_NativeCliHostPlatform Condition="'$(_NativeCliHostPlatform)' == '' and '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64'">arm64</_NativeCliHostPlatform>
+      <_NativeCliHostPlatform Condition="'$(_NativeCliHostPlatform)' == ''">x64</_NativeCliHostPlatform>
+      <_NativeCliHostVersion Condition="'$(VersionPrefix)' != ''">$(VersionPrefix)</_NativeCliHostVersion>
+      <_NativeCliHostVersion Condition="'$(_NativeCliHostVersion)' == ''">$(Version)</_NativeCliHostVersion>
+      <_NativeCliHostExe>$(IntermediateOutputPath)native-host\$(_NativeCliHostPlatform)\$(_NativeCliHostVersion)\$(AssemblyName).exe</_NativeCliHostExe>
+      <_NativeCliHostNuGetRootArg Condition="'$(NuGetPackageRoot)' != ''">-NuGetPackageRoot &quot;$(NuGetPackageRoot.TrimEnd('\'))&quot;</_NativeCliHostNuGetRootArg>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(DesignTimeBuild)' != 'true' and '$(UseAppHost)' != 'false' and '$(AudioPilotUseNativeCliHost)' != 'false'">
+      <FileWrites Include="$(_NativeCliHostExe)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="BuildNativeCliHost"
+          DependsOnTargets="ResolveNativeCliHostProperties"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(UseAppHost)' != 'false' and '$(AudioPilotUseNativeCliHost)' != 'false'"
+          Inputs="NativeHost\CliNativeHost.cpp;..\AudioPilot.Updater\PortableLauncher\CliPipeForwarder.hpp;app.manifest;..\Version.props;..\scripts\build-cli-native-host.ps1"
+          Outputs="$(_NativeCliHostExe)">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)"
+          Command="pwsh -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\scripts\build-cli-native-host.ps1&quot; -Platform $(_NativeCliHostPlatform) -OutputPath &quot;$(_NativeCliHostExe)&quot; -Version $(_NativeCliHostVersion) $(_NativeCliHostNuGetRootArg)" />
+  </Target>
+
+  <Target Name="DeployNativeCliHostToAppHostIntermediate"
+          AfterTargets="_CreateAppHost"
+          DependsOnTargets="BuildNativeCliHost"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(UseAppHost)' != 'false' and '$(AudioPilotUseNativeCliHost)' != 'false' and '$(AppHostIntermediatePath)' != '' and Exists('$(AppHostIntermediatePath)')">
+    <Copy SourceFiles="$(_NativeCliHostExe)"
+          DestinationFiles="$(AppHostIntermediatePath)"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
+  <Target Name="DeployNativeCliHostToTargetDir"
+          AfterTargets="Build"
+          DependsOnTargets="BuildNativeCliHost"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(UseAppHost)' != 'false' and '$(AudioPilotUseNativeCliHost)' != 'false'">
+    <Copy SourceFiles="$(_NativeCliHostExe)"
+          DestinationFiles="$(TargetDir)$(AssemblyName).exe"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+
+  <Target Name="DeployNativeCliHostToPublishDir"
+          AfterTargets="Publish"
+          DependsOnTargets="BuildNativeCliHost"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(UseAppHost)' != 'false' and '$(AudioPilotUseNativeCliHost)' != 'false'">
+    <Copy SourceFiles="$(_NativeCliHostExe)"
+          DestinationFiles="$([MSBuild]::EnsureTrailingSlash('$(PublishDir)'))$(AssemblyName).exe"
+          OverwriteReadOnlyFiles="true" />
+  </Target>
+</Project>

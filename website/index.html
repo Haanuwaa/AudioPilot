@@ -1,0 +1,1884 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="AudioPilot is a free, open-source Windows utility for device switching shortcuts, per-app volume and routing, output volume caps and L/R balance, gamepad chords and MIDI controllers, microphone controls, routines, and CLI automation."
+    />
+    <meta name="theme-color" content="#121315" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AudioPilot" />
+    <meta
+      property="og:title"
+      content="AudioPilot — Windows audio control, without the clutter"
+    />
+    <meta
+      property="og:description"
+      content="Device switching shortcuts, per-app volume and routing, volume caps and L/R balance, gamepad chords, MIDI controllers, microphone controls, routines, and CLI in one local-first Windows utility."
+    />
+    <meta property="og:url" content="https://haanuwaa.github.io/AudioPilot/" />
+    <meta
+      property="og:image"
+      content="https://haanuwaa.github.io/AudioPilot/assets/og-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="AudioPilot desktop window showing Windows output device switching order and controls"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AudioPilot — Windows audio control, without the clutter"
+    />
+    <meta
+      name="twitter:description"
+      content="Free, open-source Windows utility for device switching, per-app volume and routing, volume caps, L/R balance, gamepad chords, MIDI controllers, routines, and CLI."
+    />
+    <meta
+      name="twitter:image"
+      content="https://haanuwaa.github.io/AudioPilot/assets/og-card.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="AudioPilot desktop window showing Windows output device switching order and controls"
+    />
+    <link rel="canonical" href="https://haanuwaa.github.io/AudioPilot/" />
+    <link rel="icon" href="assets/audiopilot.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/audiopilot.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="assets/audiopilot.png" />
+    <link rel="stylesheet" href="styles.css?v=@@STYLE_VERSION@@" />
+    <title>AudioPilot — Windows audio control, without the clutter</title>
+    <script id="release-data" type="application/json">
+      @@DOWNLOADS_JSON@@
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AudioPilot",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10 (build 19041+), Windows 11",
+        "softwareVersion": "@@VERSION@@",
+        "license": "https://github.com/Haanuwaa/AudioPilot/blob/main/LICENSE",
+        "url": "https://haanuwaa.github.io/AudioPilot/",
+        "downloadUrl": "@@INSTALLER_URL@@",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "inLanguage": ["en", "es"],
+        "description": "Free, open-source Windows utility for device switching shortcuts, per-app volume and routing, output volume caps and L/R balance, gamepad chords and MIDI controllers, microphone controls, routines, and CLI automation."
+      }
+    </script>
+    <script src="site.js?v=@@SCRIPT_VERSION@@" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#" aria-label="AudioPilot home">
+          <img src="assets/audiopilot.svg" width="32" height="32" alt="" />
+          <span class="brand-name">AudioPilot</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#cli">CLI</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+            class="nav-external"
+          >
+            User Guide
+            <svg
+              class="icon-xs"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a href="https://github.com/Haanuwaa/AudioPilot" class="nav-external">
+            GitHub
+            <svg
+              class="icon-xs"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="site-theme-toggle"
+            aria-label="Switch to light theme"
+            title="Switch to light theme"
+            aria-pressed="false"
+            data-enhanced
+            hidden
+          >
+            <svg
+              class="icon-theme icon-sun"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="10"
+                cy="10"
+                r="3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="icon-theme icon-moon"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M16.5 11.9A6.75 6.75 0 0 1 8.1 3.5a6.75 6.75 0 1 0 8.4 8.4Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <a class="button primary button-sm" href="#download">Download</a>
+          <details class="mobile-nav">
+            <summary aria-label="Open navigation menu">
+              <svg
+                class="icon-sm"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 4.25H13.5M2.5 8H13.5M2.5 11.75H13.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>Menu</span>
+            </summary>
+            <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+              <a href="#features">Features</a>
+              <a href="#cli">CLI</a>
+              <a href="#download">Download</a>
+              <a href="#faq">FAQ</a>
+              <a
+                href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+              >
+                User Guide
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="https://github.com/Haanuwaa/AudioPilot">
+                GitHub
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-wave" aria-hidden="true">
+          <svg viewBox="0 0 1140 260" fill="none" preserveAspectRatio="none">
+            <path
+              class="wave-primary"
+              d="M0 130 C 95 55, 190 55, 285 130 C 380 205, 475 205, 570 130 C 665 55, 760 55, 855 130 C 950 205, 1045 205, 1140 130"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              class="wave-harmonic"
+              d="M0 130 C 72 82, 144 82, 216 130 C 288 178, 360 178, 432 130 C 504 82, 576 82, 648 130 C 720 178, 792 178, 864 130 C 936 82, 1008 82, 1080 130 L 1140 152"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <div class="meta-pill">
+            <span class="signal-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+            <span>v@@VERSION@@</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>Windows 10 &amp; 11</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>EN / ES</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>MIT</span>
+          </div>
+          <h1 id="hero-title">Windows audio control, without the clutter.</h1>
+          <p class="hero-lead">
+            Switch playback and recording devices with keyboard, mouse, gamepad,
+            or MIDI shortcuts, control per-app volume and routing, enforce
+            output caps and L/R balance, manage push-to-talk and deafen, and
+            automate setups with routines.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#download">
+              Download for Windows
+              <svg
+                class="icon-sm"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 3V11M8 11L4.75 7.75M8 11L11.25 7.75M3 13.5H13"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a
+              class="button secondary"
+              href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#start-here"
+            >
+              Setup guide
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="shortcut-strip">
+            <div
+              id="hero-shortcut-keys"
+              class="shortcut-keys"
+              aria-label="Example shortcut Ctrl Alt O"
+            >
+              <kbd>Ctrl</kbd><span class="key-plus" aria-hidden="true">+</span
+              ><kbd>Alt</kbd><span class="key-plus" aria-hidden="true">+</span
+              ><kbd id="hero-shortcut-letter">O</kbd>
+            </div>
+            <p id="hero-shortcut-caption">
+              Cycle your saved output devices from any app — keyboard, mouse,
+              gamepad chords, and MIDI triggers are all optional and
+              configurable.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="window-shell" data-preview-theme="dark">
+            <div class="window-bar">
+              <div class="window-identity">
+                <img src="assets/audiopilot.svg" width="16" height="16" alt="" />
+                <span id="hero-window-title">AudioPilot — Output</span>
+              </div>
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Preview app view and theme"
+                data-enhanced
+                hidden
+              >
+                <button type="button" data-theme="dark" aria-pressed="true">
+                  Output (Dark)
+                </button>
+                <button type="button" data-theme="light" aria-pressed="false">
+                  Input (Light)
+                </button>
+              </div>
+            </div>
+            <div class="window-viewport">
+              <img
+                id="hero-screenshot"
+                class="app-screenshot"
+                src="assets/main_window_dark.png"
+                alt="AudioPilot Output tab in Dark theme with a device switch order and configurable shortcut"
+                width="968"
+                height="880"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+          <div class="stage-meta">
+            <span>Actual app screenshots with sample devices.</span>
+            <a
+              id="hero-fullsize"
+              class="inline-link"
+              href="assets/main_window_dark.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-lightbox="true"
+              data-lightbox-title="AudioPilot — Output (Dark)"
+              aria-label="View full-size Output screenshot (opens preview)"
+            >
+              Open full size
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillars wrap" aria-label="Core capabilities">
+        <article class="pillar">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 7H15M15 7L12 4M15 7L12 10M16 13H5M5 13L8 10M5 13L8 16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="channel-index" aria-hidden="true">CH 01 · ROUTE</span>
+          </div>
+          <h2>Fast device switching &amp; caps</h2>
+          <p>
+            Build ordered lists for speakers, headsets, and microphones with
+            per-device max volume caps, L/R balance, Bluetooth reconnect
+            preflight, and optional volume/mute preservation across switches.
+          </p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 5.5H16M4 10H16M4 14.5H16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="8"
+                  cy="5.5"
+                  r="2"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="13"
+                  cy="10"
+                  r="2"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="6.5"
+                  cy="14.5"
+                  r="2"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <span class="channel-index" aria-hidden="true">CH 02 · MIX</span>
+          </div>
+          <h2>Per-app volume &amp; routing</h2>
+          <p>
+            Balance active playback and recording apps with live dB signal
+            meters, route individual apps to a chosen output or input device,
+            pin the Quick Mixer on top, or adjust selected apps together.
+          </p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M11 2.5L4.5 11H10L9 17.5L15.5 9H10L11 2.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="channel-index" aria-hidden="true">CH 03 · AUTO</span>
+          </div>
+          <h2>Rule-based routines</h2>
+          <p>
+            Switch defaults, route apps, and apply multi-app volume or mute
+            rules when an app starts, Steam Big Picture opens, a device or
+            network changes, or a schedule fires — with automatic restore on
+            exit.
+          </p>
+        </article>
+      </section>
+
+      <section
+        id="features"
+        class="section wrap"
+        aria-labelledby="features-title"
+      >
+        <div class="audio-ruler" aria-hidden="true">
+          <span>-∞</span><span>-36</span><span>-24</span><span>-12</span
+          ><span>-6</span><span>0 dB</span>
+        </div>
+        <div class="section-header">
+          <p class="section-kicker">Inside the app</p>
+          <h2 id="features-title">Built for everyday desktop audio</h2>
+          <p class="section-lead">
+            Everything stays in one quiet tray utility — open it when you want
+            to adjust something, or drive it from shortcuts, controllers, and
+            routines.
+          </p>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase-copy">
+            <div
+              class="view-switch"
+              role="tablist"
+              aria-label="Explore AudioPilot views"
+              data-enhanced
+              hidden
+            >
+              <button
+                id="tab-mixer"
+                type="button"
+                role="tab"
+                data-view="mixer"
+                aria-selected="true"
+                aria-controls="panel-mixer"
+                tabindex="0"
+              >
+                Mixers
+              </button>
+              <button
+                id="tab-routines"
+                type="button"
+                role="tab"
+                data-view="routines"
+                aria-selected="false"
+                aria-controls="panel-routines"
+                tabindex="-1"
+              >
+                Routines
+              </button>
+              <button
+                id="tab-input"
+                type="button"
+                role="tab"
+                data-view="input"
+                aria-selected="false"
+                aria-controls="panel-input"
+                tabindex="-1"
+              >
+                Microphone
+              </button>
+              <button
+                id="tab-picker"
+                type="button"
+                role="tab"
+                data-view="picker"
+                aria-selected="false"
+                aria-controls="panel-picker"
+                tabindex="-1"
+              >
+                Device Picker
+              </button>
+              <button
+                id="tab-diagnostics"
+                type="button"
+                role="tab"
+                data-view="diagnostics"
+                aria-selected="false"
+                aria-controls="panel-diagnostics"
+                tabindex="-1"
+              >
+                Diagnostics
+              </button>
+              <button
+                id="tab-settings"
+                type="button"
+                role="tab"
+                data-view="settings"
+                aria-selected="false"
+                aria-controls="panel-settings"
+                tabindex="-1"
+              >
+                Settings
+              </button>
+            </div>
+
+            <div id="view-copy" class="view-copy-stack">
+              <div
+                id="panel-mixer"
+                class="view-panel is-active"
+                role="tabpanel"
+                aria-labelledby="tab-mixer"
+                data-view-panel="mixer"
+                tabindex="0"
+              >
+                <h3>Every active app in one clean mixer</h3>
+                <p>
+                  Balance master output, input, System Sounds, and individual
+                  applications side by side with live dB signal meters and
+                  "Playing first" sorting. Route any app to a specific output or
+                  input device, pin the Quick Mixer on top, or multi-select
+                  playback apps to adjust them together.
+                </p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#mixer-view"
+                  >
+                    Explore the mixers
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-routines"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-routines"
+                data-view-panel="routines"
+                tabindex="-1"
+              >
+                <h3>Automatic setups that adapt to what you are doing</h3>
+                <p>
+                  Combine device switches, communications defaults, per-app
+                  routing, and multi-app volume or mute rules with live catch-up
+                  and automatic restore on exit. Trigger on app launch/exit,
+                  Steam Big Picture, device availability, network changes,
+                  Windows lock, unlock/resume, schedules, or shared-hotkey
+                  routine cycling.
+                </p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#routines"
+                  >
+                    Build your first routine
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="assets/routine_editor.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-lightbox="true"
+                    data-lightbox-title="AudioPilot — Routine Editor"
+                    aria-label="View full-size routine editor screenshot (opens preview)"
+                  >
+                    View routine editor screenshot
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-input"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-input"
+                data-view-panel="input"
+                tabindex="-1"
+              >
+                <h3>Reliable microphone &amp; monitoring control</h3>
+                <p>
+                  Monitor and adjust microphone and recording-app levels, run a
+                  live mic test with "Hear myself", toggle Windows Input
+                  Monitoring ("Listen to this device"), or deafen output and mic
+                  together. Push-to-talk and hold-to-mute support keyboard keys,
+                  mouse buttons, gamepad chords, and MIDI triggers.
+                </p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#set-up-push-to-talk-or-hold-to-mute"
+                  >
+                    Set up microphone controls
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-picker"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-picker"
+                data-view-panel="picker"
+                tabindex="-1"
+              >
+                <h3>Instant flyout switching without opening the main window</h3>
+                <p>
+                  Summon the Quick Device Picker from any shortcut or tray click
+                  to search active speakers and microphones, switch output or
+                  input directly, trigger Bluetooth reconnect preflight, or pin
+                  the panel on top while comparing devices.
+                </p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#device-picker"
+                  >
+                    Explore the device picker
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-diagnostics"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-diagnostics"
+                data-view-panel="diagnostics"
+                tabindex="-1"
+              >
+                <h3>Transparent health checks &amp; redacted support bundles</h3>
+                <p>
+                  Inspect live audio defaults, hotkey delivery, gamepad and MIDI
+                  host activity, session monitoring, and recent operation
+                  history from one local window. Background logs are redacted by
+                  default, and support bundles (including redacted updater logs
+                  when available) are only exported when you ask.
+                </p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#safe-diagnostics-for-a-bug-report"
+                  >
+                    Learn about diagnostics
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-settings"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-settings"
+                data-view-panel="settings"
+                tabindex="-1"
+              >
+                <h3>Configurable without getting in the way</h3>
+                <p>
+                  Switch between English and Spanish instantly, match Windows or
+                  pick Dark and Light themes, and tune tray click actions,
+                  overlays, app sounds, auto-save, and global shortcuts.
+                  Built-in search finds options even inside collapsed sections.
+                </p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#settings-tab"
+                  >
+                    Explore settings
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <ul class="control-list">
+              <li>
+                <span class="control-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <rect
+                      x="2.5"
+                      y="5"
+                      width="15"
+                      height="10"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M6 8.5H7.5M10 8.5H11.5M14 8.5H14.5M6.5 11.5H13.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Keyboard, mouse, gamepad &amp; MIDI shortcuts</strong>
+                  <p>
+                    Adjust foreground-app volume, seek or control media, mute or
+                    deafen, and hold push-to-talk from keyboard, mouse buttons,
+                    gamepad chords, or MIDI controllers.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="control-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <rect
+                      x="3"
+                      y="4"
+                      width="14"
+                      height="12"
+                      rx="2"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M3 12.5H17M13 14.25H14.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Lives quietly in the system tray</strong>
+                  <p>
+                    Customize tray left, double, and middle clicks, use taskbar
+                    Jump List and media thumbnail buttons, and keep AudioPilot
+                    out of sight until needed.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="control-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 3L16 5.5V10C16 13.7 13.4 16.4 10 17.5C6.6 16.4 4 13.7 4 10V5.5L10 3Z"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M7.5 10.2L9.2 11.9L12.8 8.3"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Local-first &amp; transparent</strong>
+                  <p>
+                    Zero telemetry, no accounts, automatic update checks off by
+                    default, and background logs redacted by default.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="detail-stage">
+            <div class="window-shell">
+              <div class="window-bar">
+                <div class="window-identity">
+                  <img
+                    src="assets/audiopilot.svg"
+                    width="16"
+                    height="16"
+                    alt=""
+                  />
+                  <span id="detail-window-title"
+                    >AudioPilot — Volume Mixer</span
+                  >
+                </div>
+                <a
+                  id="detail-fullsize"
+                  class="bar-link"
+                  href="assets/volume_mixer.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-lightbox="true"
+                  data-lightbox-title="AudioPilot — Volume Mixer"
+                  aria-label="View full-size Volume Mixer screenshot (opens preview)"
+                >
+                  Full size
+                  <svg
+                    class="icon-xs"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <div class="detail-viewport">
+                <img
+                  id="detail-screenshot"
+                  src="assets/volume_mixer.png"
+                  alt="AudioPilot Volume Mixer showing active devices, application levels and mute controls"
+                  width="968"
+                  height="880"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <figcaption class="detail-caption">
+              <span class="is-active" data-view-caption="mixer"
+                >Adjust master devices, System Sounds, and individual
+                applications in one view.</span
+              >
+              <span data-view-caption="routines"
+                >Manage saved routines, inspect triggers and conditions, and run
+                or pause automation.</span
+              >
+              <span data-view-caption="input"
+                >Control microphone levels, live recording apps, input
+                monitoring, and push-to-talk behavior.</span
+              >
+              <span data-view-caption="picker"
+                >Search and switch output or input devices directly from a
+                pinnable quick flyout.</span
+              >
+              <span data-view-caption="diagnostics"
+                >Inspect runtime health, recent operations, and export redacted
+                support bundles on demand.</span
+              >
+              <span data-view-caption="settings"
+                >Search settings, switch languages and themes, and configure
+                app behavior, window, and tray controls.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="power-controls" aria-labelledby="power-controls-title">
+          <div class="power-header">
+            <h3 id="power-controls-title">More built-in controls</h3>
+            <p>
+              Practical safeguards and desktop ergonomics included out of the
+              box — no plugins required.
+            </p>
+          </div>
+          <div class="power-grid">
+            <article class="power-item">
+              <h4>Output volume cap &amp; L/R balance</h4>
+              <p>
+                Set a 1%–100% ear-protection cap and −100% to +100% balance per
+                output device, enforced across stereo and 4.0/5.1/7.1 surround
+                speakers from UI, hotkeys, routines, and CLI.
+              </p>
+            </article>
+            <article class="power-item">
+              <h4>Gamepads &amp; MIDI controllers</h4>
+              <p>
+                Bind Xbox, PlayStation, or HID gamepad chords (including back
+                paddles) plus USB/virtual MIDI pads, faders, and knobs with live
+                Learn and port filters — zero background polling when unused.
+              </p>
+            </article>
+            <article class="power-item">
+              <h4>Routine per-app volume &amp; mute rules</h4>
+              <p>
+                Automatically duck music or mute a browser when a game or call
+                starts, with live catch-up for late-starting apps and automatic
+                restore when the routine ends.
+              </p>
+            </article>
+            <article class="power-item">
+              <h4>Speaker chimes &amp; live mic testing</h4>
+              <p>
+                Verify left, right, and stereo speaker channels with a clean
+                chime test, or test your microphone with real-time dB metering
+                and an optional "Hear myself" monitor toggle.
+              </p>
+            </article>
+            <article class="power-item">
+              <h4>Deafen &amp; state preservation</h4>
+              <p>
+                Silence speakers and microphone together in one shortcut, and
+                optionally preserve volume and mute state whenever you switch
+                between headsets and speakers.
+              </p>
+            </article>
+            <article class="power-item">
+              <h4>Bilingual UI &amp; portable backups</h4>
+              <p>
+                Switch between English and Spanish live without restarting, and
+                import, export, or validate your settings and routines as clean
+                JSON files.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="cli" class="section wrap" aria-labelledby="cli-title">
+        <div class="cli-card">
+          <div class="cli-copy">
+            <p class="section-kicker">Command-line interface</p>
+            <h2 id="cli-title">Scriptable with the same controls</h2>
+            <p>
+              Drive AudioPilot from PowerShell, Stream Deck scripts, or
+              scheduled tasks with structured <code>--json</code> output,
+              built-in <code>completion powershell</code> / <code>bash</code>
+              scripts, and <code>update check</code>. Run against the live tray
+              app or headless on demand, and export redacted diagnostics when
+              you need a closer look.
+            </p>
+            <a
+              class="inline-link"
+              href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/CLI.md"
+            >
+              Read the CLI reference
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="terminal">
+            <div class="terminal-bar">
+              <div
+                class="cli-tabs"
+                role="tablist"
+                aria-label="CLI command examples"
+                data-enhanced
+                hidden
+              >
+                <button
+                  id="cli-tab-status"
+                  type="button"
+                  role="tab"
+                  data-cli-example="status"
+                  aria-selected="true"
+                  aria-controls="cli-panel"
+                  tabindex="0"
+                >
+                  Status
+                </button>
+                <button
+                  id="cli-tab-app"
+                  type="button"
+                  role="tab"
+                  data-cli-example="app"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  App audio
+                </button>
+                <button
+                  id="cli-tab-switch"
+                  type="button"
+                  role="tab"
+                  data-cli-example="switch"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  Switch
+                </button>
+                <button
+                  id="cli-tab-routine"
+                  type="button"
+                  role="tab"
+                  data-cli-example="routine"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  Routines
+                </button>
+                <button
+                  id="cli-tab-diagnostics"
+                  type="button"
+                  role="tab"
+                  data-cli-example="diagnostics"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  Diagnostics
+                </button>
+                <button
+                  id="cli-tab-completion"
+                  type="button"
+                  role="tab"
+                  data-cli-example="completion"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  Completions
+                </button>
+              </div>
+              <div class="terminal-actions">
+                <span class="terminal-title"
+                  ><span class="led-pip" aria-hidden="true"></span
+                  >PowerShell</span
+                >
+                <button
+                  type="button"
+                  class="copy-button"
+                  id="copy-cli-button"
+                  data-enhanced
+                  hidden
+                >
+                  Copy command
+                </button>
+                <span
+                  id="copy-cli-status"
+                  class="sr-only"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+            <pre
+              id="cli-panel"
+              tabindex="0"
+              role="tabpanel"
+              aria-labelledby="cli-tab-status"
+            ><code id="cli-snippet"><span id="cli-comment" class="code-comment"># Inspect AudioPilot status, device counts, and tuning as JSON</span>
+<span id="cli-command">.\AudioPilot.Cli.exe status --json</span></code></pre>
+            <noscript>
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="Additional PowerShell CLI examples"
+              ><code><span class="code-comment"># Lower a running app's volume by 5%</span>
+.\AudioPilot.Cli.exe app volume adjust -5 --process game
+
+<span class="code-comment"># Switch directly to a named playback device</span>
+.\AudioPilot.Cli.exe switch output --device "Headset"</code></pre>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="performance"
+        class="section wrap"
+        aria-labelledby="performance-title"
+      >
+        <div class="perf-header">
+          <div>
+            <p class="section-kicker">Measured performance</p>
+            <h2 id="performance-title">Built to stay quiet in the tray</h2>
+          </div>
+          <p class="perf-lead">
+            Live meters pause completely when hidden, and gamepad or MIDI
+            listeners stay off unless configured. Numbers below are reproducible
+            with the bundled <code>AudioPilot.Benchmarks</code> suite.
+          </p>
+        </div>
+
+        <div class="perf-grid">
+          <article class="perf-card">
+            <span class="perf-value">0.29 ms</span>
+            <h3>Warmed IPC round-trip</h3>
+            <p>
+              Median named-pipe command dispatch and reply parsing across 500
+              samples (0.35 ms p95).
+            </p>
+          </article>
+          <article class="perf-card">
+            <span class="perf-value">34.9 ms</span>
+            <h3>CLI launch &amp; IPC</h3>
+            <p>
+              Median fresh <code>AudioPilot.Cli.exe status --json</code> startup,
+              native pipe round-trip, and exit (40.9 ms p95, 20 samples).
+            </p>
+          </article>
+          <article class="perf-card">
+            <span class="perf-value">47–68 ms</span>
+            <h3>Quick Mixer open &amp; layout</h3>
+            <p>
+              Virtualized to 6 realized rows across 8–256 apps (0.007–0.021 ms
+              meter UI update; 0 / 146 closed windows retained after GC).
+            </p>
+          </article>
+          <article class="perf-card">
+            <span class="perf-value">0.95 ms</span>
+            <h3>60 Hz Core Audio metering</h3>
+            <p>
+              Median read across 23 live sources (~0.27% total CPU on 16
+              threads, 1,048 B steady alloc/frame, 0 net handle growth over 20
+              reopen cycles).
+            </p>
+          </article>
+        </div>
+
+        <p class="perf-footnote">
+          Release x64 build on AMD Ryzen 7 5700X (8C/16T), Windows 11 build
+          26300, .NET 11.0.1.
+          <a href="https://github.com/Haanuwaa/AudioPilot#performance"
+            >See reproduction commands</a
+          >.
+        </p>
+      </section>
+
+      <section
+        id="download"
+        class="section wrap"
+        aria-labelledby="download-title"
+      >
+        <div class="audio-ruler" aria-hidden="true">
+          <span>-∞</span><span>-36</span><span>-24</span><span>-12</span
+          ><span>-6</span><span>0 dB</span>
+        </div>
+        <div class="download-header">
+          <div>
+            <p class="section-kicker">Download</p>
+            <h2 id="download-title">Choose your package</h2>
+          </div>
+          <div class="download-controls">
+            <span class="version-tag">v@@VERSION@@ · Stable</span>
+            <div class="arch-control" data-arch-enhanced hidden>
+              <div
+                class="segmented arch-segmented"
+                role="group"
+                aria-label="Windows architecture"
+              >
+                <button type="button" data-arch="x64" aria-pressed="true">
+                  x64
+                </button>
+                <button type="button" data-arch="arm64" aria-pressed="false">
+                  ARM64
+                </button>
+                <button type="button" data-arch="x86" aria-pressed="false">
+                  x86
+                </button>
+              </div>
+              <span class="arch-hint" id="arch-hint">Most Windows PCs</span>
+              <span
+                id="arch-status"
+                class="sr-only"
+                aria-live="polite"
+              ></span>
+              <select
+                id="architecture"
+                hidden
+                tabindex="-1"
+                aria-label="Selected Windows architecture"
+              >
+                <option value="x64">x64 · Most Windows PCs</option>
+                <option value="arm64">ARM64 · Windows on ARM</option>
+                <option value="x86">x86 · 32-bit Windows</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="packages">
+          <article class="package recommended">
+            <div class="package-top">
+              <span class="package-badge recommended-badge">Recommended</span>
+              <h3>Windows installer</h3>
+              <p>
+                Self-contained per-user MSI installer with Desktop and Start
+                Menu shortcuts, optional CLI PATH setup, silent
+                <code>msiexec</code> flags, and standard Windows uninstall.
+              </p>
+            </div>
+            <div class="package-footer">
+              <a
+                class="button primary package-cta"
+                id="installer-download"
+                href="@@INSTALLER_URL@@"
+              >
+                Download x64 installer
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span class="package-size" id="installer-size"
+                >x64 · @@INSTALLER_SIZE@@ · MSI</span
+              >
+              <a
+                class="small-link"
+                href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#msi-installation-and-command-line-options"
+              >
+                MSI &amp; silent install options
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="package">
+            <div class="package-top">
+              <span class="package-badge">Smaller download</span>
+              <h3>Portable (shared runtime)</h3>
+              <p>
+                Lightweight ZIP archive that uses your installed .NET 11 Desktop
+                Runtime (matching x64, ARM64, or x86) instead of bundling
+                another copy.
+              </p>
+            </div>
+            <div class="package-footer">
+              <a
+                class="button secondary package-cta"
+                id="framework-download"
+                href="@@FRAMEWORK_URL@@"
+              >
+                Download x64 framework-dependent ZIP
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span class="package-size" id="framework-size"
+                >x64 · @@FRAMEWORK_SIZE@@ · ZIP</span
+              >
+              <a
+                class="small-link"
+                href="https://dotnet.microsoft.com/en-us/download/dotnet/11.0"
+              >
+                Get the .NET 11 Desktop Runtime
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="package">
+            <div class="package-top">
+              <span class="package-badge">Runtime included</span>
+              <h3>Portable (self-contained)</h3>
+              <p>
+                Extract anywhere and run directly without installing anything or
+                adding a shared .NET runtime to the machine.
+              </p>
+            </div>
+            <div class="package-footer">
+              <a
+                class="button secondary package-cta"
+                id="portable-download"
+                href="@@PORTABLE_URL@@"
+              >
+                Download x64 self-contained ZIP
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span class="package-size" id="portable-size"
+                >x64 · @@PORTABLE_SIZE@@ · ZIP</span
+              >
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-strip" aria-labelledby="verify-heading">
+          <div class="trust-summary">
+            <h3 id="verify-heading">Verify &amp; trust</h3>
+            <ul class="trust-badges">
+              <li>Zero telemetry &amp; no accounts</li>
+              <li>Update checks off by default</li>
+              <li>Signed TUF updates with auto-rollback</li>
+              <li>SPDX 3.0.1 SBOM &amp; provenance</li>
+            </ul>
+            <p>
+              Official stable releases use a pinned self-signed Windows
+              publisher for updater verification (not public Windows
+              reputation). For portable ZIPs, check
+              <strong>Properties &gt; Unblock</strong> before extracting, and
+              compare against
+              <a
+                href="https://github.com/Haanuwaa/AudioPilot/releases/download/v@@VERSION@@/SHA256SUMS.txt"
+                >SHA256SUMS.txt</a
+              >.
+            </p>
+          </div>
+          <div class="verify-box">
+            <div class="verify-bar">
+              <span>Verify MSI SHA-256 (PowerShell)</span>
+              <button
+                type="button"
+                class="copy-button"
+                id="copy-verify-button"
+                data-enhanced
+                hidden
+              >
+                Copy
+              </button>
+              <span
+                id="copy-verify-status"
+                class="sr-only"
+                aria-live="polite"
+              ></span>
+            </div>
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="PowerShell SHA-256 verification command"
+            ><code id="verify-snippet" data-version="@@VERSION@@">Get-FileHash .\AudioPilot-@@VERSION@@-x64.msi -Algorithm SHA256</code></pre>
+          </div>
+        </div>
+
+        <p class="download-footnote">
+          Free under the MIT license. Releases, SHA-256 checksums, SBOM,
+          provenance, and build attestations are published on GitHub.
+          <a
+            class="inline-link inline-link-sm"
+            href="https://github.com/Haanuwaa/AudioPilot/releases/latest"
+          >
+            Release notes, checksums &amp; all assets
+            <svg
+              class="icon-xs"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </p>
+        <noscript>
+          <p class="download-footnote">
+            The direct links above are for x64. For ARM64 or x86 packages, visit
+            the
+            <a href="https://github.com/Haanuwaa/AudioPilot/releases/latest"
+              >GitHub release page</a
+            >.
+          </p>
+        </noscript>
+      </section>
+
+      <section id="faq" class="section wrap" aria-labelledby="questions-title">
+        <div class="questions">
+          <div class="questions-intro">
+            <p class="section-kicker">FAQ</p>
+            <h2 id="questions-title">Common questions</h2>
+            <p>
+              Quick answers on system requirements, privacy, Windows SmartScreen
+              warnings, updates, and troubleshooting.
+            </p>
+            <a
+              class="inline-link"
+              href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+            >
+              Open the full user guide
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="answers">
+            <details>
+              <summary>
+                <span>Which Windows versions and CPUs are supported?</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                AudioPilot requires Windows 10 version 2004 (build 19041) or
+                later. Official support covers Windows 11 and supported Windows
+                10 Enterprise/LTSC editions that meet that minimum, subject to
+                Microsoft and .NET 11 lifecycles. On x86 and x64 PCs, a CPU with
+                <strong>SSE4.2 and POPCNT</strong> (required by .NET 11) is
+                needed; older CPUs such as Intel Core 2 are not supported.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span
+                  >Does AudioPilot collect telemetry or connect to the
+                  internet?</span
+                >
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                No telemetry, no analytics, no accounts, and no automatic crash
+                uploads. Automatic update checks are
+                <strong>off by default</strong>; when you choose to check for
+                updates, AudioPilot only fetches public release/update metadata
+                from GitHub without sending settings, devices, or logs.
+                Background logs are also redacted by default, and CLI
+                communication stays on a local per-user Windows named pipe.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Why does Windows show a download warning?</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                Official stable packages are signed with a pinned self-signed
+                Windows publisher for updater verification rather than a
+                publicly trusted certificate authority, so Windows SmartScreen
+                or Smart App Control may warn or block unknown-publisher
+                downloads. For portable ZIPs, open
+                <strong>Properties &gt; Unblock</strong> before extracting, and
+                read the
+                <a
+                  href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#unsigned-downloads-and-windows-warnings"
+                  >download and verification guidance</a
+                >.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Do I need to configure everything upfront?</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                No. Start with just the controls you want. You can use the
+                volume mixer, device picker, media controls, and microphone
+                shortcuts without setting up a device switch order or routines.
+                The
+                <a
+                  href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#start-here"
+                  >setup guide</a
+                >
+                walks through the first steps.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Does AudioPilot update itself automatically?</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                Never without your approval — automatic update checks are off by
+                default. If enabled or triggered manually, AudioPilot notifies
+                you without downloading in the background. On official stable
+                builds, <strong>Update and restart</strong> verifies signed TUF
+                metadata, SHA-256 digests, and the pinned publisher, supports
+                pause/resume/cancel and smaller portable delta updates, keeps
+                AudioPilot running until staged, and automatically rolls back if
+                startup health checks fail.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Which languages are supported?</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                English and Spanish. Change Language in Settings to switch the
+                interface immediately without losing unsaved edits or
+                interrupting active operations. CLI commands and output stay in
+                English for predictable scripts.
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>Where can I report a bug or suggest a feature?</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>
+                Use
+                <a href="https://github.com/Haanuwaa/AudioPilot/discussions"
+                  >GitHub Discussions</a
+                >
+                for questions and ideas, or open an
+                <a href="https://github.com/Haanuwaa/AudioPilot/issues"
+                  >issue on GitHub</a
+                >. For troubleshooting, Diagnostics can export a redacted
+                support bundle on demand — review it before sharing.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#">
+            <img src="assets/audiopilot.svg" width="24" height="24" alt="" />
+            <span class="brand-name">AudioPilot</span>
+          </a>
+          <p>Open-source Windows audio utility. MIT licensed.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="https://github.com/Haanuwaa/AudioPilot">GitHub</a>
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+            >User Guide</a
+          >
+          <a href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/CLI.md"
+            >CLI Reference</a
+          >
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/CHANGELOG.md"
+            >Changelog</a
+          >
+          <a href="https://github.com/Haanuwaa/AudioPilot/blob/main/LICENSE"
+            >License</a
+          >
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/SECURITY.md"
+            >Security</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <dialog
+      id="screenshot-lightbox"
+      class="lightbox-dialog"
+      aria-labelledby="lightbox-title"
+    >
+      <div class="lightbox-frame">
+        <div class="lightbox-bar">
+          <span id="lightbox-title" class="lightbox-title">Screenshot</span>
+          <div class="lightbox-actions">
+            <a
+              id="lightbox-original"
+              class="bar-link"
+              href="assets/main_window_dark.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open original PNG
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="copy-button"
+              aria-label="Close screenshot preview"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightbox-image" src="assets/main_window_dark.png" alt="" />
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,403 @@
+using AudioPilot.Models;
+using AudioPilot.ViewModels;
+
+namespace AudioPilot.Coordinators
+{
+    internal readonly record struct SaveEditState(
+        string CurrentOutputHotkey,
+        string CurrentInputHotkey,
+        bool OutputEdited,
+        bool InputEdited,
+        bool OutputCleared,
+        bool InputCleared);
+
+    internal sealed record ApplyAppBuildInput(
+        bool AutoSaveEnabled,
+        bool PlayAppSounds,
+        AppTheme Theme,
+        bool AutoScrollToMixerOnRestore,
+        CloseButtonBehavior CloseButtonBehavior = CloseButtonBehavior.Exit,
+        MinimizeButtonBehavior MinimizeButtonBehavior = MinimizeButtonBehavior.HideToTray,
+        TrayLeftClickAction TrayLeftClickAction = TrayLeftClickAction.ToggleWindow,
+        TrayLeftClickAction TrayDoubleClickAction = TrayLeftClickAction.None,
+        TrayLeftClickAction TrayMiddleClickAction = TrayLeftClickAction.None);
+
+    internal sealed record ApplyStartupBuildInput(
+        bool RunAtStartup,
+        bool UseScheduledStartup = false,
+        StartupTrayBehavior StartInTray = StartupTrayBehavior.WindowsStartupOnly,
+        bool SuppressDeviceStartupWarnings = false);
+
+    internal sealed record ApplyDeviceSwitchingBuildInput(
+        string OutputReverseSwitchHotkey,
+        bool OutputHotkeysEnabled,
+        string InputReverseSwitchHotkey,
+        bool InputHotkeysEnabled,
+        IReadOnlyList<string> OutputSwitchRoles,
+        IReadOnlyList<string> InputSwitchRoles,
+        bool PreserveAudioLevels,
+        bool KeepMuteStateWhenSwitching = true,
+        bool BluetoothReconnectEnabled = true);
+
+    internal sealed record ApplyHotkeysBuildInput
+    {
+        public string ToggleAppVisibility { get; init; } = string.Empty;
+        public string ShowAudioStatus { get; init; } = string.Empty;
+        public string QuickDevicePicker { get; init; } = string.Empty;
+        public string VolumeMixer { get; init; } = string.Empty;
+        public string ShowCurrentTrack { get; init; } = string.Empty;
+        public string PlayPause { get; init; } = string.Empty;
+        public string NextTrack { get; init; } = string.Empty;
+        public string PreviousTrack { get; init; } = string.Empty;
+        public string SeekForward { get; init; } = string.Empty;
+        public string SeekBackward { get; init; } = string.Empty;
+        public decimal SeekStepSeconds { get; init; } = MediaSeekStep.DefaultSeconds;
+        public string MuteMic { get; init; } = string.Empty;
+        public string MuteSound { get; init; } = string.Empty;
+        public string Deafen { get; init; } = string.Empty;
+        public string PushToTalk { get; init; } = string.Empty;
+        public bool PushToTalkEnabled { get; init; }
+        public string HoldToMute { get; init; } = string.Empty;
+        public string ListenToInput { get; init; } = string.Empty;
+        public string ListenMonitorOutputDeviceId { get; init; } = string.Empty;
+        public string ListenMonitorOutputDeviceName { get; init; } = string.Empty;
+        public string? ListenMonitorOutputDeviceStableId { get; init; }
+        public string MasterVolumeUp { get; init; } = string.Empty;
+        public string MasterVolumeDown { get; init; } = string.Empty;
+        public string MicVolumeUp { get; init; } = string.Empty;
+        public string MicVolumeDown { get; init; } = string.Empty;
+        public string ForegroundVolumeUp { get; init; } = string.Empty;
+        public string ForegroundVolumeDown { get; init; } = string.Empty;
+        public string ForegroundMute { get; init; } = string.Empty;
+        public decimal MasterVolumeStepPercent { get; init; } = VolumePercent.DefaultStep;
+        public decimal MicVolumeStepPercent { get; init; } = VolumePercent.DefaultStep;
+        public decimal ForegroundVolumeStepPercent { get; init; } = VolumePercent.DefaultStep;
+        public IReadOnlyList<MidiVolumeMapping>? MidiVolumeControls { get; init; }
+        public IReadOnlyList<string>? MidiIncludedPorts { get; init; }
+        public IReadOnlyList<string>? MidiExcludedPorts { get; init; }
+    }
+
+    internal sealed record ApplyOverlayBuildInput(
+        bool Enabled,
+        OverlayPosition Position,
+        double DurationSeconds,
+        OverlayMonitorMode MonitorMode = OverlayMonitorMode.Cursor,
+        bool ShowDeviceHotplugOverlays = true);
+
+    internal sealed record ApplyDiagnosticsBuildInput(
+        string LogLevel,
+        bool RedactLogContent,
+        DeviceReferenceFileMode DeviceReferenceFileMode);
+
+    internal sealed record ApplySettingsBuildInput(
+        ApplyAppBuildInput App,
+        ApplyStartupBuildInput Startup,
+        ApplyDeviceSwitchingBuildInput DeviceSwitching,
+        ApplyHotkeysBuildInput Hotkeys,
+        ApplyOverlayBuildInput Overlay,
+        ApplyDiagnosticsBuildInput Diagnostics,
+        IReadOnlyList<CycleDevice> AvailableOutputDevices,
+        bool CheckForUpdates = false,
+        string? DefaultScheduleTimeZoneId = null);
+
+    internal readonly record struct SaveSettingsBuildInput(
+        IReadOnlyList<CycleDevice> OutputCycleDevices,
+        IReadOnlyList<CycleDevice> InputCycleDevices,
+        IReadOnlyList<CycleDevice> AvailableOutputDevices,
+        IReadOnlyList<CycleDevice> AvailableInputDevices,
+        SaveEditState EditState,
+        string CurrentOutputReverseHotkey,
+        string CurrentInputReverseHotkey,
+        bool OutputHotkeysEnabled,
+        bool InputHotkeysEnabled,
+        bool RunAtStartup,
+        bool PreserveAudioLevels,
+        bool OverlayEnabled,
+        OverlayPosition OverlayPosition,
+        double OverlayDurationSeconds,
+        bool RedactLogContent,
+        bool KeepMuteStateWhenSwitching = true);
+
+    internal static class AppSettingsWorkflowCoordinator
+    {
+        internal static Settings CloneSettings(Settings? source)
+        {
+            var defaults = new Settings();
+            if (source == null)
+            {
+                return defaults;
+            }
+
+            return new Settings
+            {
+                SchemaVersion = source.SchemaVersion,
+                App = AppSettings.Clone(source.App),
+                Startup = StartupSettings.Clone(source.Startup),
+                Updates = UpdateSettings.Clone(source.Updates),
+                Diagnostics = DiagnosticsSettings.Clone(source.Diagnostics),
+                DeviceSwitching = DeviceSwitchingSettings.Clone(source.DeviceSwitching),
+                Hotkeys = HotkeysSettings.Clone(source.Hotkeys),
+                Routines = RoutinesSettings.Clone(source.Routines),
+                Overlay = OverlaySettings.Clone(source.Overlay),
+                AdvancedTuning = AdvancedTuningSettings.Clone(source.AdvancedTuning),
+            };
+        }
+
+        internal static SaveEditState BuildSaveEditState(
+            IEnumerable<CycleDevice> outputCycleDevices,
+            IEnumerable<CycleDevice> inputCycleDevices,
+            string currentOutputHotkey,
+            string currentInputHotkey,
+            bool outputHotkeysEnabled,
+            bool inputHotkeysEnabled,
+            Settings? cachedSettings)
+        {
+            bool outputEdited =
+                !AreCycleListsEquivalent(outputCycleDevices, cachedSettings?.DeviceSwitching.Output.CycleDevices) ||
+                !string.Equals(currentOutputHotkey, cachedSettings?.DeviceSwitching.Output.SwitchHotkey ?? string.Empty, StringComparison.OrdinalIgnoreCase) ||
+                outputHotkeysEnabled != (cachedSettings?.DeviceSwitching.Output.HotkeysEnabled ?? true);
+
+            bool inputEdited =
+                !AreCycleListsEquivalent(inputCycleDevices, cachedSettings?.DeviceSwitching.Input.CycleDevices) ||
+                !string.Equals(currentInputHotkey, cachedSettings?.DeviceSwitching.Input.SwitchHotkey ?? string.Empty, StringComparison.OrdinalIgnoreCase) ||
+                inputHotkeysEnabled != (cachedSettings?.DeviceSwitching.Input.HotkeysEnabled ?? true);
+
+            bool hadSavedOutputDevices = (cachedSettings?.DeviceSwitching.Output.CycleDevices?.Count ?? 0) > 0;
+            bool hadSavedInputDevices = (cachedSettings?.DeviceSwitching.Input.CycleDevices?.Count ?? 0) > 0;
+            bool outputCleared = outputEdited && !HasAnyValidCycleDevice(outputCycleDevices) && hadSavedOutputDevices;
+            bool inputCleared = inputEdited && !HasAnyValidCycleDevice(inputCycleDevices) && hadSavedInputDevices;
+
+            return new SaveEditState(
+                currentOutputHotkey,
+                currentInputHotkey,
+                outputEdited,
+                inputEdited,
+                outputCleared,
+                inputCleared);
+        }
+
+        internal static Settings BuildAppliedSettings(Settings? cachedSettings, ApplySettingsBuildInput input)
+        {
+            Settings newSettings = CloneSettings(cachedSettings);
+            newSettings.DeviceSwitching.Output.SwitchRoles = [.. input.DeviceSwitching.OutputSwitchRoles];
+            newSettings.DeviceSwitching.Input.SwitchRoles = [.. input.DeviceSwitching.InputSwitchRoles];
+            newSettings.DeviceSwitching.Output.ReverseSwitchHotkey = input.DeviceSwitching.OutputReverseSwitchHotkey;
+            newSettings.DeviceSwitching.Output.HotkeysEnabled = input.DeviceSwitching.OutputHotkeysEnabled;
+            newSettings.DeviceSwitching.Input.ReverseSwitchHotkey = input.DeviceSwitching.InputReverseSwitchHotkey;
+            newSettings.DeviceSwitching.Input.HotkeysEnabled = input.DeviceSwitching.InputHotkeysEnabled;
+            newSettings.DeviceSwitching.PreserveAudioLevels = input.DeviceSwitching.PreserveAudioLevels;
+            newSettings.DeviceSwitching.KeepMuteStateWhenSwitching = input.DeviceSwitching.KeepMuteStateWhenSwitching;
+            newSettings.DeviceSwitching.BluetoothReconnectEnabled = input.DeviceSwitching.BluetoothReconnectEnabled;
+
+            newSettings.App.AutoSaveEnabled = input.App.AutoSaveEnabled;
+            newSettings.App.PlayAppSounds = input.App.PlayAppSounds;
+            newSettings.App.Theme = input.App.Theme;
+            newSettings.App.AutoScrollToMixerOnRestore = input.App.AutoScrollToMixerOnRestore;
+            newSettings.App.CloseButtonBehavior = input.App.CloseButtonBehavior;
+            newSettings.App.MinimizeButtonBehavior = input.App.MinimizeButtonBehavior;
+            newSettings.App.TrayLeftClickAction = input.App.TrayLeftClickAction;
+            newSettings.App.TrayDoubleClickAction = input.App.TrayDoubleClickAction;
+            newSettings.App.TrayMiddleClickAction = input.App.TrayMiddleClickAction;
+
+            newSettings.Startup.Enabled = input.Startup.RunAtStartup;
+            newSettings.Startup.UseTaskScheduler = input.Startup.UseScheduledStartup;
+            newSettings.Startup.StartInTray = input.Startup.StartInTray;
+            newSettings.Startup.SuppressDeviceWarnings = input.Startup.SuppressDeviceStartupWarnings;
+
+            newSettings.Updates.CheckAutomatically = input.CheckForUpdates;
+
+            ApplyHotkeysBuildInput hotkeys = input.Hotkeys;
+            newSettings.Hotkeys.App.ToggleAppVisibility = hotkeys.ToggleAppVisibility;
+            newSettings.Hotkeys.App.ShowAudioStatus = hotkeys.ShowAudioStatus;
+            newSettings.Hotkeys.App.QuickDevicePicker = hotkeys.QuickDevicePicker;
+            newSettings.Hotkeys.App.VolumeMixer = hotkeys.VolumeMixer;
+            newSettings.Hotkeys.Media.ShowCurrentTrack = hotkeys.ShowCurrentTrack;
+            newSettings.Hotkeys.Media.PlayPause = hotkeys.PlayPause;
+            newSettings.Hotkeys.Media.NextTrack = hotkeys.NextTrack;
+            newSettings.Hotkeys.Media.PreviousTrack = hotkeys.PreviousTrack;
+            newSettings.Hotkeys.Media.SeekForward = hotkeys.SeekForward;
+            newSettings.Hotkeys.Media.SeekBackward = hotkeys.SeekBackward;
+            newSettings.Hotkeys.Media.SeekStepSeconds = hotkeys.SeekStepSeconds;
+            newSettings.Hotkeys.Mute.Mic = hotkeys.MuteMic;
+            newSettings.Hotkeys.Mute.Sound = hotkeys.MuteSound;
+            newSettings.Hotkeys.Mute.Deafen = hotkeys.Deafen;
+            newSettings.Hotkeys.Mute.PushToTalk = hotkeys.PushToTalk;
+            newSettings.Hotkeys.Mute.PushToTalkEnabled = hotkeys.PushToTalkEnabled;
+            newSettings.Hotkeys.Mute.HoldToMute = hotkeys.HoldToMute;
+            newSettings.Hotkeys.Listen.ListenToInput = hotkeys.ListenToInput;
+            newSettings.Hotkeys.Volume.MasterUp = hotkeys.MasterVolumeUp;
+            newSettings.Hotkeys.Volume.MasterDown = hotkeys.MasterVolumeDown;
+            newSettings.Hotkeys.Volume.MicUp = hotkeys.MicVolumeUp;
+            newSettings.Hotkeys.Volume.MicDown = hotkeys.MicVolumeDown;
+            newSettings.Hotkeys.Volume.ForegroundUp = hotkeys.ForegroundVolumeUp;
+            newSettings.Hotkeys.Volume.ForegroundDown = hotkeys.ForegroundVolumeDown;
+            newSettings.Hotkeys.Volume.ForegroundMute = hotkeys.ForegroundMute;
+            newSettings.Hotkeys.Volume.ForegroundVolumeStepPercent = hotkeys.ForegroundVolumeStepPercent;
+            newSettings.Hotkeys.Volume.MasterVolumeStepPercent = hotkeys.MasterVolumeStepPercent;
+            newSettings.Hotkeys.Volume.MicVolumeStepPercent = hotkeys.MicVolumeStepPercent;
+            if (hotkeys.MidiVolumeControls != null)
+            {
+                newSettings.Hotkeys.Volume.MidiControls = [.. hotkeys.MidiVolumeControls.Where(static m => m != null).Select(static m => m.Clone())];
+            }
+            if (hotkeys.MidiIncludedPorts != null)
+            {
+                newSettings.Hotkeys.Midi.IncludedPorts = MidiPortFilter.NormalizePatterns(hotkeys.MidiIncludedPorts);
+            }
+            if (hotkeys.MidiExcludedPorts != null)
+            {
+                newSettings.Hotkeys.Midi.ExcludedPorts = MidiPortFilter.NormalizePatterns(hotkeys.MidiExcludedPorts);
+            }
+            if (input.DefaultScheduleTimeZoneId != null)
+            {
+                newSettings.Routines.DefaultTimeZoneId = input.DefaultScheduleTimeZoneId.Trim();
+            }
+            CycleDevice resolvedListenMonitorOutput = AppViewModelDeviceCycleHelper.ReconcilePersistedDevice(
+                new CycleDevice
+                {
+                    Id = hotkeys.ListenMonitorOutputDeviceId,
+                    Name = hotkeys.ListenMonitorOutputDeviceName,
+                    StableId = hotkeys.ListenMonitorOutputDeviceStableId,
+                },
+                input.AvailableOutputDevices);
+            newSettings.Hotkeys.Listen.MonitorOutputDeviceId = resolvedListenMonitorOutput.Id;
+            newSettings.Hotkeys.Listen.MonitorOutputDeviceStableId = string.IsNullOrWhiteSpace(resolvedListenMonitorOutput.Id)
+                ? null : resolvedListenMonitorOutput.StableId;
+            newSettings.Hotkeys.Listen.MonitorOutputDeviceName = string.IsNullOrWhiteSpace(resolvedListenMonitorOutput.Id)
+                ? string.Empty
+                : resolvedListenMonitorOutput.Name;
+
+            newSettings.Diagnostics.DeviceReferenceFileMode = input.Diagnostics.DeviceReferenceFileMode;
+            newSettings.Diagnostics.LogLevel = input.Diagnostics.LogLevel;
+            newSettings.Diagnostics.RedactLogContent = input.Diagnostics.RedactLogContent;
+
+            newSettings.Overlay.Enabled = input.Overlay.Enabled;
+            newSettings.Overlay.Position = input.Overlay.Position;
+            newSettings.Overlay.MonitorMode = input.Overlay.MonitorMode;
+            newSettings.Overlay.DurationSeconds = input.Overlay.DurationSeconds;
+            newSettings.Overlay.ShowDeviceHotplugOverlays = input.Overlay.ShowDeviceHotplugOverlays;
+            return newSettings;
+        }
+
+        internal static Settings BuildSavedSettings(Settings? cachedSettings, SaveSettingsBuildInput input)
+        {
+            Settings newSettings = CloneSettings(cachedSettings);
+            newSettings.DeviceSwitching.Output.CycleDevices = input.EditState.OutputCleared
+                ? []
+                : AppViewModelDeviceCycleHelper.ReconcilePersistedCycleDevices(input.OutputCycleDevices, input.AvailableOutputDevices);
+            newSettings.DeviceSwitching.Output.SwitchHotkey = input.EditState.CurrentOutputHotkey;
+            newSettings.DeviceSwitching.Output.ReverseSwitchHotkey = input.CurrentOutputReverseHotkey;
+            newSettings.DeviceSwitching.Output.HotkeysEnabled = input.OutputHotkeysEnabled;
+            newSettings.DeviceSwitching.Input.CycleDevices = input.EditState.InputCleared
+                ? []
+                : AppViewModelDeviceCycleHelper.ReconcilePersistedCycleDevices(input.InputCycleDevices, input.AvailableInputDevices);
+            newSettings.DeviceSwitching.Input.SwitchHotkey = input.EditState.CurrentInputHotkey;
+            newSettings.DeviceSwitching.Input.ReverseSwitchHotkey = input.CurrentInputReverseHotkey;
+            newSettings.DeviceSwitching.Input.HotkeysEnabled = input.InputHotkeysEnabled;
+            newSettings.Startup.Enabled = input.RunAtStartup;
+            newSettings.DeviceSwitching.PreserveAudioLevels = input.PreserveAudioLevels;
+            newSettings.DeviceSwitching.KeepMuteStateWhenSwitching = input.KeepMuteStateWhenSwitching;
+            newSettings.Overlay.Enabled = input.OverlayEnabled;
+            newSettings.Overlay.Position = input.OverlayPosition;
+            newSettings.Overlay.DurationSeconds = input.OverlayDurationSeconds;
+            newSettings.Diagnostics.RedactLogContent = input.RedactLogContent;
+            return newSettings;
+        }
+
+        internal static bool AreCycleListsEquivalent(IEnumerable<CycleDevice>? current, IEnumerable<CycleDevice>? saved)
+        {
+            var currentList = BuildValidCycleList(current);
+            var savedList = BuildValidCycleList(saved);
+
+            if (currentList.Count != savedList.Count)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < currentList.Count; index++)
+            {
+                if (!string.Equals(currentList[index].Id, savedList[index].Id, StringComparison.OrdinalIgnoreCase)
+                    || currentList[index].MaxVolumePercent != savedList[index].MaxVolumePercent
+                    || currentList[index].StereoBalancePercent != savedList[index].StereoBalancePercent)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        internal static int CountValidCycleDevices(IEnumerable<CycleDevice>? devices)
+        {
+            return BuildValidCycleList(devices).Count;
+        }
+
+        private static bool HasAnyValidCycleDevice(IEnumerable<CycleDevice> devices)
+        {
+            foreach (var device in devices)
+            {
+                if (device != null && !string.IsNullOrWhiteSpace(device.Id))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static List<CycleDevice> BuildValidCycleList(IEnumerable<CycleDevice>? devices)
+        {
+            var list = new List<CycleDevice>();
+            if (devices == null)
+            {
+                return list;
+            }
+
+            foreach (var device in devices)
+            {
+                if (device == null || string.IsNullOrWhiteSpace(device.Id))
+                {
+                    continue;
+                }
+
+                list.Add(device);
+            }
+
+            return list;
+        }
+
+        internal static bool ShouldSkipReset(bool settingsFileExists, bool hasDevicesSelected, bool hasRoutines, bool hasHotkey, bool hasStartup)
+        {
+            return !settingsFileExists && !hasDevicesSelected && !hasRoutines && !hasHotkey && !hasStartup;
+        }
+
+        internal static List<string> BuildResetSummary(bool hasDevicesSelected, bool hasRoutines, bool hasStartup, bool settingsFileExists, bool hasUnsavedChanges = false)
+        {
+            var summary = new List<string>();
+
+            if (settingsFileExists)
+            {
+                summary.Add("- Delete saved settings and settings recovery backups");
+            }
+
+            if (hasRoutines)
+            {
+                summary.Add("- Delete all routines");
+            }
+
+            if (hasDevicesSelected)
+            {
+                summary.Add("- Clear configured output and input device lists");
+            }
+
+            if (hasUnsavedChanges) summary.Add("- Discard unsaved changes");
+            summary.Add("- Restore default app options and hotkeys");
+
+            if (hasStartup)
+            {
+                summary.Add("- Turn off starting AudioPilot with Windows");
+            }
+
+            return summary;
+        }
+    }
+}
