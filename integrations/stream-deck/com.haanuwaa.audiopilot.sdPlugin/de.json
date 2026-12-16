@@ -1,0 +1,46 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Steuere Audiogeräte, Lautstärke und Stummschaltung mit AudioPilot per Taste oder Drehregler.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Ausgabelautstärke und Stummschaltung",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Lautstärke anpassen",
+        "Push": "Stummschaltung umschalten"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Mikrofonpegel und Stummschaltung",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Lautstärke anpassen",
+        "Push": "Stummschaltung umschalten"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Beide stummschalten"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Ausgabe wechseln"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Eingabe wechseln"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Routine ausführen"
+  },
+  "Localization": {
+    "Offline": "Offline",
+    "Deafened": "Beide stumm",
+    "Deafen": "Stumm",
+    "Pick routine": "Routine wählen",
+    "No output": "Keine Ausgabe",
+    "No input": "Keine Eingabe",
+    "Unavailable": "Nicht bereit",
+    "Muted": "Stumm",
+    "Mic": "Mikrofon",
+    "Output": "Ausgabe"
+  }
+}

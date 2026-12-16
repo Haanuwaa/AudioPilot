@@ -1,0 +1,46 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Contrôlez les périphériques, le volume et la sourdine dans AudioPilot avec une touche ou une molette.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume et sourdine de la sortie",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Régler le volume",
+        "Push": "Activer ou désactiver le son"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume et sourdine du micro",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Régler le volume",
+        "Push": "Activer ou désactiver le son"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Couper le micro et la sortie"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Changer de sortie"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Changer d’entrée"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Exécuter une routine"
+  },
+  "Localization": {
+    "Offline": "Hors ligne",
+    "Deafened": "Sons coupés",
+    "Deafen": "Tout couper",
+    "Pick routine": "Choix routine",
+    "No output": "Aucune sortie",
+    "No input": "Aucune entrée",
+    "Unavailable": "Indisponible",
+    "Muted": "Son coupé",
+    "Mic": "Micro",
+    "Output": "Sortie"
+  }
+}

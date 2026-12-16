@@ -1,0 +1,46 @@
+{
+  "Name": "AudioPilot",
+  "Description": "使用按键或旋钮控制 AudioPilot 设备、音量和静音。",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "输出音量和静音",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "调节音量",
+        "Push": "切换静音"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "麦克风音量和静音",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "调节音量",
+        "Push": "切换静音"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "同时静音"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "切换输出"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "切换输入"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "运行规则"
+  },
+  "Localization": {
+    "Offline": "未连接",
+    "Deafened": "均已静音",
+    "Deafen": "同时静音",
+    "Pick routine": "选择规则",
+    "No output": "无输出",
+    "No input": "无输入",
+    "Unavailable": "不可用",
+    "Muted": "已静音",
+    "Mic": "麦克风",
+    "Output": "输出"
+  }
+}

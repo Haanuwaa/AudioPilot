@@ -1,0 +1,46 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Controle os dispositivos, o volume e o modo silencioso do AudioPilot usando uma tecla ou um botão giratório.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume e mudo da saída",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume e mudo do microfone",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Silenciar ambos"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Alternar saída"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Alternar entrada"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Executar rotina"
+  },
+  "Localization": {
+    "Offline": "Desconectado",
+    "Deafened": "Ambos mudos",
+    "Deafen": "Silenciar",
+    "Pick routine": "Escolha rotina",
+    "No output": "Sem saída",
+    "No input": "Sem entrada",
+    "Unavailable": "Indisponível",
+    "Muted": "Silenciado",
+    "Mic": "Mic",
+    "Output": "Saída"
+  }
+}

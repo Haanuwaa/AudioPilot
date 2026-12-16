@@ -1,0 +1,46 @@
+{
+  "Name": "AudioPilot",
+  "Description": "キーやダイヤルで AudioPilot のデバイス、音量、ミュートを操作します。",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "出力音量とミュート",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "音量を調整",
+        "Push": "ミュートを切り替え"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "マイク音量とミュート",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "音量を調整",
+        "Push": "ミュートを切り替え"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "出力とマイクをミュート"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "出力を切り替え"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "入力を切り替え"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "ルーチンを実行"
+  },
+  "Localization": {
+    "Offline": "オフライン",
+    "Deafened": "両方ミュート中",
+    "Deafen": "両方ミュート",
+    "Pick routine": "ルーチン選択",
+    "No output": "出力なし",
+    "No input": "入力なし",
+    "Unavailable": "利用不可",
+    "Muted": "ミュート中",
+    "Mic": "マイク",
+    "Output": "出力"
+  }
+}

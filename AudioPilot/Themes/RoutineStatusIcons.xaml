@@ -1,0 +1,67 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    xmlns:vm="clr-namespace:AudioPilot.ViewModels">
+    <!-- Decorative only. Keep the localized status readable, selectable and available to automation. -->
+    <Style x:Key="RoutineStatusIcon" TargetType="Path">
+        <Setter Property="Width" Value="13" />
+        <Setter Property="Height" Value="13" />
+        <Setter Property="Margin" Value="0,0,5,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Active}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Routine}" />
+                <Setter Property="Stroke" Value="{DynamicResource AccentTextBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Waiting}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Clock}" />
+                <Setter Property="Stroke" Value="{DynamicResource MutedTextBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Warning}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Warning}" />
+                <Setter Property="Stroke" Value="{DynamicResource DialogWarningBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Failed}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Error}" />
+                <Setter Property="Stroke" Value="{DynamicResource DialogErrorBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Skipped}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Next}" />
+                <Setter Property="Stroke" Value="{DynamicResource MutedTextBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Restoring}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Undo}" />
+                <Setter Property="Stroke" Value="{DynamicResource AccentTextBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Restored}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Undo}" />
+                <Setter Property="Stroke" Value="{DynamicResource DialogSuccessBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Succeeded}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Check}" />
+                <Setter Property="Stroke" Value="{DynamicResource DialogSuccessBrush}" />
+            </Trigger>
+            <Trigger Property="Tag" Value="{x:Static vm:RoutineIndicator.Disabled}">
+                <Setter Property="Data" Value="{x:Static controls:AppMenuGlyphs.Pause}" />
+                <Setter Property="Stroke" Value="{DynamicResource MutedTextBrush}" />
+            </Trigger>
+            <Trigger Property="Data" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="RoutineListStatusIcon" TargetType="Path" BasedOn="{StaticResource RoutineStatusIcon}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                <Setter Property="Stroke" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
