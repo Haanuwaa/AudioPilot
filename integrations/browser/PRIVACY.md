@@ -2,8 +2,8 @@
 
 The optional extension connects a desktop browser to AudioPilot on Windows.
 Installing AudioPilot alone does not grant access to any tabs. The extension uses
-browser information to control media you choose and activate local website audio routines. The extension sends information to the
-AudioPilot application on your Windows PC through a native messaging companion.
+browser information to control media you choose and activate local website audio routines.
+The extension sends information to the AudioPilot application on your Windows PC through a native messaging companion.
 The extension and companion have no analytics, advertising or remote service.
 They do not send this information to the developer or sell it.
 
