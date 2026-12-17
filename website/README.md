@@ -4,6 +4,9 @@ The public project home is [haanuwaa.github.io/AudioPilot](https://haanuwaa.gith
 The site uses HTML, CSS, and a small script for screenshot and architecture selection. There are no npm dependencies,
 external fonts, analytics scripts, cookies, or browser requests to the GitHub API.
 
+The build renders `browser-privacy.html` from the extension's [privacy notice](../integrations/browser/PRIVACY.md).
+Edit that Markdown file to update both the packaged notice and the script-free website page.
+
 Build from the repository root with PowerShell 7 and an authenticated GitHub CLI. The local preview uses Python 3.
 
 ```powershell

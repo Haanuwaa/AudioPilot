@@ -213,6 +213,24 @@ code {
   font-size: 0.9em;
 }
 
+.wrap.privacy-notice {
+  max-width: 46rem;
+  padding-block: 3rem 5rem;
+  overflow-wrap: anywhere;
+}
+
+.privacy-notice :is(h1, h2) {
+  margin-block: 2rem 1rem;
+}
+
+.privacy-notice p + p {
+  margin-top: 1rem;
+}
+
+.privacy-notice article a {
+  color: var(--accent-text);
+}
+
 .wrap {
   width: min(1140px, calc(100% - 48px));
   margin-inline: auto;
