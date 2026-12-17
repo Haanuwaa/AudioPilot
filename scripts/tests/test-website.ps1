@@ -27,6 +27,12 @@ $html = Get-Content -LiteralPath (Join-Path $output 'index.html') -Raw
 if ([Net.WebUtility]::HtmlDecode($html).Contains([char]0x2014)) {
     throw 'The published page contains an em dash.'
 }
+$privacy = Get-Content -LiteralPath (Join-Path $output 'browser-privacy.html') -Raw
+$notice = ConvertFrom-Markdown -LiteralPath (Join-Path $repo 'integrations/browser/PRIVACY.md')
+if (!$html.Contains('href="browser-privacy.html"') -or !$privacy.Contains($notice.Html) -or
+    $privacy -match '@@[A-Z0-9_]+@@|<script|<iframe|<form' -or !$privacy.Contains("default-src 'none'")) {
+    throw 'Browser privacy must link to the packaged notice and work without scripts or remote assets.'
+}
 $ids = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($element in [regex]::Matches($html, '\sid="([^"]+)"')) {
     if (!$ids.Add($element.Groups[1].Value)) { throw "Duplicate site ID $($element.Groups[1].Value)." }

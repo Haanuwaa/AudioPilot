@@ -10,26 +10,10 @@ concurrency:
 
 on:
   workflow_dispatch:
+  # Main requires nuget-vulnerability-scan even for documentation-only PRs.
+  # Filtering here would leave the required check pending indefinitely.
   pull_request:
     branches: ["main"]
-    paths:
-      - "**/packages.lock.json"
-      - "**/Directory.Packages.props"
-      - "**/Directory.Build.props"
-      - "**/Directory.Build.targets"
-      - "**/global.json"
-      - "**/nuget.config"
-      - "**/NuGet.Config"
-      - "**/*.sln"
-      - "**/*.csproj"
-      - "**/*.wixproj"
-      - "AudioPilot.Updater/TufBridge/go.mod"
-      - "AudioPilot.Updater/TufBridge/go.sum"
-      - "AudioPilot.Updater/TufBridge/.go-version"
-      - "AudioPilot.Updater/TufBridge/**/*.go"
-      - "scripts/scan-dependencies.ps1"
-      - "scripts/scan-go-dependencies.ps1"
-      - ".github/workflows/dependency-scan.yml"
   push:
     branches: ["main"]
     paths:

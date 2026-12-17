@@ -84,10 +84,14 @@ foreach ($kind in @('installer', 'framework', 'portable')) {
 }
 foreach ($token in $tokens.GetEnumerator()) { $html = $html.Replace("@@$($token.Key)@@", [string]$token.Value) }
 if ($html -match '@@[A-Z0-9_]+@@') { throw 'An unresolved website template token remains.' }
+# The extension ZIP and website share a single privacy notice.
+$notice = ConvertFrom-Markdown -LiteralPath (Join-Path $repo 'integrations/browser/PRIVACY.md')
+$privacy = Get-Content -LiteralPath (Join-Path $repo 'website/browser-privacy.html') -Raw
+$privacy = $privacy.Replace('@@STYLE_VERSION@@', $tokens.STYLE_VERSION).Replace('@@BROWSER_PRIVACY@@', $notice.Html)
 $output = [IO.Path]::GetFullPath($OutputDirectory)
 $assetsDirectory = Join-Path $output 'assets'
 $images = @('main_window_dark.png', 'main_window_light.png', 'volume_mixer.png', 'recording_mixer.png', 'routines_dashboard.png', 'settings.png', 'routine_editor.png', 'device_picker.png', 'diagnostics.png')
-$allowed = @('index.html', 'styles.css', 'site.js', '.nojekyll', 'assets/audiopilot.svg', 'assets/audiopilot.png', 'assets/og-card.png') + @($images | ForEach-Object { "assets/$_" })
+$allowed = @('index.html', 'browser-privacy.html', 'styles.css', 'site.js', '.nojekyll', 'assets/audiopilot.svg', 'assets/audiopilot.png', 'assets/og-card.png') + @($images | ForEach-Object { "assets/$_" })
 $ancestor = $output
 while ($ancestor) {
     $entry = $null
@@ -112,6 +116,7 @@ if ([IO.Directory]::Exists($output)) {
 }
 [IO.Directory]::CreateDirectory($assetsDirectory) | Out-Null
 [IO.File]::WriteAllText((Join-Path $output 'index.html'), $html, [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $output 'browser-privacy.html'), $privacy, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText((Join-Path $output '.nojekyll'), '')
 foreach ($file in @('styles.css', 'site.js')) { Copy-Item -LiteralPath (Join-Path $repo "website/$file") -Destination $output -Force }
 foreach ($image in $images) { Copy-Item -LiteralPath (Join-Path $repo "docs/images/$image") -Destination $assetsDirectory -Force }
