@@ -115,12 +115,11 @@ bundle. See [updater logging and backups](UPDATER_DESIGN.md#operation-logs-and-r
 
 ## Dependency Scanning
 
-- `.github/workflows/dependency-scan.yml` runs NuGet checks weekly, manually and on relevant pushes and pull
-  requests to `main`. Filters include dependency locks, projects, solution and build configuration, SDK selection,
-  NuGet sources, Go inputs and scanner maintenance.
+- `.github/workflows/dependency-scan.yml` runs on every pull request to `main` because the branch requires
+  a NuGet vulnerability check. It also runs weekly, on demand and on pushes to `main` that change dependency
+  locks, projects, solution or build configuration, SDK selection, NuGet sources, Go inputs or the scanners.
 - The workflow fails when direct or transitive vulnerable packages are detected.
-- Pushes and pull requests to `main` touching Go module/version or .NET dependency files, plus weekly and manually
-  dispatched runs, also scan Go code for Windows x64, x86 and ARM64 clients and the Linux x64 publisher. Module
+- The same workflow scans Go code for Windows x64, x86 and ARM64 clients and the Linux x64 publisher. Module
   checksums are verified first. The pinned scanner retains JSON evidence and enforces findings with its text scan.
   Module-level advisories are reported separately from reachable vulnerable calls.
 
