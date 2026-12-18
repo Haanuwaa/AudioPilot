@@ -1,0 +1,168 @@
+{
+  "UUID": "com.haanuwaa.audiopilot",
+  "Name": "AudioPilot",
+  "Version": "1.0.0.0",
+  "Author": "Haanuwaa",
+  "Description": "Control devices, volume, mute, routines and media from a key or dial with AudioPilot.",
+  "Icon": "images/plugin",
+  "Category": "AudioPilot",
+  "CategoryIcon": "images/category",
+  "CodePath": "plugin.js",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.haanuwaa.audiopilot.output",
+      "Name": "Output volume and mute",
+      "Icon": "images/output",
+      "States": [
+        {
+          "Image": "images/output-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "layout": "$A1",
+        "TriggerDescription": {
+          "Rotate": "Adjust volume",
+          "Push": "Toggle mute"
+        }
+      },
+      "PropertyInspectorPath": "routine.html"
+    },
+    {
+      "UUID": "com.haanuwaa.audiopilot.input",
+      "Name": "Microphone volume and mute",
+      "Icon": "images/input",
+      "States": [
+        {
+          "Image": "images/input-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Encoder": {
+        "layout": "$A1",
+        "TriggerDescription": {
+          "Rotate": "Adjust volume",
+          "Push": "Toggle mute"
+        }
+      },
+      "PropertyInspectorPath": "routine.html"
+    },
+    {
+      "UUID": "com.haanuwaa.audiopilot.deafen",
+      "Name": "Deafen",
+      "Icon": "images/deafen",
+      "States": [
+        {
+          "Image": "images/deafen-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "routine.html"
+    },
+    {
+      "UUID": "com.haanuwaa.audiopilot.switch",
+      "Name": "Cycle output",
+      "Icon": "images/switch",
+      "States": [
+        {
+          "Image": "images/switch-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "routine.html"
+    },
+    {
+      "UUID": "com.haanuwaa.audiopilot.switchinput",
+      "Name": "Cycle input",
+      "Icon": "images/switchinput",
+      "States": [
+        {
+          "Image": "images/switchinput-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "routine.html"
+    },
+    {
+      "UUID": "com.haanuwaa.audiopilot.routine",
+      "Name": "Run routine",
+      "Icon": "images/routine",
+      "States": [
+        {
+          "Image": "images/routine-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "routine.html"
+    },
+    {
+      "UUID": "com.haanuwaa.audiopilot.media",
+      "Name": "Media controls",
+      "Icon": "images/media",
+      "States": [
+        {
+          "Image": "images/media-key",
+          "TitleAlignment": "bottom",
+          "FontSize": 10
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "routine.html"
+    }
+  ]
+}

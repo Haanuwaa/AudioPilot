@@ -1,0 +1,8 @@
+<Project>
+  <!-- Local tests need the engineering entry points. Policy-bearing builds must explicitly opt in. -->
+  <PropertyGroup>
+    <_AudioPilotUpdaterEngineeringEnabled Condition="'$(AudioPilotUpdaterEngineering)' == 'true' Or ('$(AudioPilotUpdaterEngineering)' == '' And '$(AudioPilotUpdatePolicy)' == '')">true</_AudioPilotUpdaterEngineeringEnabled>
+    <DefineConstants Condition="'$(_AudioPilotUpdaterEngineeringEnabled)' == 'true'">$(DefineConstants);AUDIOPILOT_UPDATE_ENGINEERING</DefineConstants>
+    <DefaultItemExcludes Condition="'$(_AudioPilotUpdaterEngineeringEnabled)' != 'true'">$(DefaultItemExcludes);Program.Validation.cs;Validation\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

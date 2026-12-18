@@ -1,0 +1,8 @@
+{
+    "manifest_version": 3,
+    "name": "AudioPilot Speech Lab (localhost only)",
+    "version": "1.0.0",
+    "incognito": "not_allowed",
+    "action": { "default_popup": "lab.html" },
+    "permissions": ["activeTab", "tabCapture"]
+}
