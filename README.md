@@ -118,8 +118,9 @@ If you want the full walkthrough, use [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 ### Automation and controller integrations
 
 - [Pin a browser tab](docs/BROWSER.md) for media shortcuts or trigger a routine when a website makes sound.
-  Requires the separate browser extension and an opt-in connection in the matching development MSI.
-
+  Install AudioPilot with the Windows installer (MSI), enable **Browser connection**, and check
+  [extension availability and setup](https://haanuwaa.github.io/AudioPilot/browser.html) for your browser.
+  Ordinary media shortcuts also work in the portable edition without an extension.
 - [Save a mix as a routine](docs/USER_GUIDE.md#save-mix-as-routine) from Quick Mixer. Choose which app levels,
   mute states and device settings to keep.
 - [Switch automatically when a device disconnects](docs/USER_GUIDE.md#automatic-fallback) using the saved output
