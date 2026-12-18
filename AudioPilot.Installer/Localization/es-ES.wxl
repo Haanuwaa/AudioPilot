@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="es-ES">
+  <String Id="Language" Value="3082" />
+  <String Id="InstallDirDlgDescription" Value="Pulse Siguiente para usar esta carpeta o Cambiar para elegir otra." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="Pulse Siguiente para revisar las opciones de desinstalación de [ProductName]. Pulse Cancelar para salir sin realizar cambios." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}Quitar [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Pulse Quitar para elegir si desea conservar sus datos." />
+  <String Id="SwitchValueRange" Value="debe ser 0 o 1 si se especifica." />
+  <String Id="InvalidDataFolder" Value="AudioPilot no pudo verificar que la carpeta de datos sea segura y de uso exclusivo. Para una instalación nueva, elija una carpeta local vacía en la que pueda escribir. Para desinstalar, conserve sus datos guardados." />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] requiere una versión compatible de Windows de 64 bits." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] requiere Windows 10 versión 2004 (compilación 19041) o posterior." />
+  <String Id="LaunchPerUserOnly" Value="El instalador de [ProductName] es por usuario y no admite la instalación para todos los usuarios (ALLUSERS)." />
+  <String Id="ExitLaunchAudioPilot" Value="Iniciar AudioPilot" />
+  <String Id="SetupDialogTitle" Value="Instalación de [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Características opcionales" />
+  <String Id="CliOptionsDescription" Value="Elija las opciones adicionales de instalación." />
+  <String Id="CliOptionsDesktopShortcut" Value="Crear acceso directo en el Escritorio" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Crear accesos directos en el menú Inicio" />
+  <String Id="CliOptionsAddToPath" Value="Agregar la CLI de AudioPilot a PATH (recomendado para automatización)" />
+  <String Id="CliOptionsInfo" Value="Si agrega la CLI a PATH, podrá ejecutar 'AudioPilot.Cli.exe' en una nueva terminal tras la instalación. Estas opciones solo se aplican a su cuenta de Windows. Al desinstalar se conservan la configuración y los registros salvo que elija eliminarlos." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}Quitar [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="Elija si desea eliminar los datos guardados de AudioPilot." />
+  <String Id="CleanUninstallBody" Value="La desinstalación normal conserva la configuración, los registros, las copias de seguridad, las referencias de dispositivos y la posición de la ventana para que una instalación futura pueda reutilizarlos." />
+  <String Id="CleanUninstallDeleteData" Value="Eliminar también los datos guardados de AudioPilot" />
+  <String Id="CleanUninstallWarning" Value="Elimina la configuración guardada y las copias de seguridad, además de los registros locales, las referencias de dispositivos y la posición de la ventana del usuario actual de Windows. Esta acción no se puede deshacer." />
+  <String Id="CloseRunningDescription" Value="[ProductName] está en ejecución. Ciérrelo antes de continuar con la instalación." />
+  <String Id="DowngradeErrorMessage" Value="Ya está instalada una versión más reciente de [ProductName]." />
+  <String Id="SameVersionErrorMessage" Value="Esta versión de [ProductName] ya está instalada. Desinstale la copia existente antes de instalar un paquete recompilado con la misma versión." />
+  <String Id="UninstallShortcutName" Value="Desinstalar AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="Desinstalar AudioPilot y eliminar configuración" />
+  <String Id="CleanUninstallShortcutDescription" Value="Desinstalar AudioPilot y eliminar configuración, registros y copias de seguridad" />
+  <String Id="CliPathFeatureTitle" Value="Agregar CLI a PATH" />
+  <String Id="CliPathFeatureDescription" Value="Agregar la CLI de AudioPilot a la variable de entorno PATH de su cuenta de usuario" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="&amp;Buscar en:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Volver" />
+</WixLocalization>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="de-DE">
+  <String Id="Language" Value="1031" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="„Weiter“ behält den Ordner bei, „Ändern“ wählt einen anderen." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="Klicken Sie auf „Weiter“, um die Optionen zum Entfernen von [ProductName] zu prüfen, oder auf „Abbrechen“, um nichts zu ändern." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}[ProductName] entfernen" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Klicken Sie auf „Entfernen“. Danach können Sie Ihre Daten behalten oder löschen." />
+  <String Id="SwitchValueRange" Value="muss bei Angabe 0 oder 1 sein." />
+  <String Id="InvalidDataFolder" Value="AudioPilot konnte keinen sicheren, separaten Datenordner bestätigen. Wählen Sie zur Installation einen leeren lokalen Ordner mit Schreibzugriff. Behalten Sie bei der Deinstallation Ihre Daten." />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] erfordert eine kompatible 64-Bit-Version von Windows." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] erfordert Windows 10, Version 2004 (Build 19041) oder höher." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] lässt sich nur für den aktuellen Benutzer installieren. Eine Installation für alle Benutzer (ALLUSERS) ist nicht möglich." />
+  <String Id="ExitLaunchAudioPilot" Value="AudioPilot starten" />
+  <String Id="SetupDialogTitle" Value="[ProductName]-Setup" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Optionale Funktionen" />
+  <String Id="CliOptionsDescription" Value="Wählen Sie weitere Installationsoptionen aus." />
+  <String Id="CliOptionsDesktopShortcut" Value="Desktopverknüpfung erstellen" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Verknüpfungen im Startmenü erstellen" />
+  <String Id="CliOptionsAddToPath" Value="AudioPilot-CLI zu PATH hinzufügen (für Automatisierung empfohlen)" />
+  <String Id="CliOptionsInfo" Value="Mit dem PATH-Eintrag können Sie „AudioPilot.Cli.exe“ nach der Installation in einem neuen Terminal ausführen. Die Optionen gelten nur für Ihr Windows-Konto. Einstellungen und Protokolle bleiben bei der Deinstallation erhalten, wenn Sie diese nicht ausdrücklich löschen." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}[ProductName] entfernen" />
+  <String Id="CleanUninstallDescription" Value="Sollen Ihre gespeicherten AudioPilot-Daten gelöscht werden?" />
+  <String Id="CleanUninstallBody" Value="Standardmäßig bleiben Einstellungen, Protokolle, Sicherungen, Geräteverweise und Fensterposition für eine spätere Installation erhalten." />
+  <String Id="CleanUninstallDeleteData" Value="Gespeicherte AudioPilot-Daten ebenfalls löschen" />
+  <String Id="CleanUninstallWarning" Value="Löscht Einstellungen, Sicherungen, lokale Protokolle, Geräteverweise und Fensterposition des aktuellen Windows-Benutzers. Dies lässt sich nicht rückgängig machen." />
+  <String Id="CloseRunningDescription" Value="[ProductName] wird ausgeführt. Schließen Sie das Programm, um fortzufahren." />
+  <String Id="DowngradeErrorMessage" Value="Eine neuere Version von [ProductName] ist bereits installiert." />
+  <String Id="SameVersionErrorMessage" Value="Diese Version von [ProductName] ist bereits installiert. Deinstallieren Sie sie, bevor Sie ein neu erstelltes Paket derselben Version installieren." />
+  <String Id="UninstallShortcutName" Value="AudioPilot deinstallieren" />
+  <String Id="CleanUninstallShortcutName" Value="AudioPilot deinstallieren und Einstellungen löschen" />
+  <String Id="CleanUninstallShortcutDescription" Value="AudioPilot deinstallieren und Einstellungen, Protokolle sowie Sicherungen löschen" />
+  <String Id="CliPathFeatureTitle" Value="CLI zu PATH hinzufügen" />
+  <String Id="CliPathFeatureDescription" Value="AudioPilot-CLI zur Umgebungsvariablen PATH des Benutzers hinzufügen" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="&amp;Suchen in:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Zurück" />
+</WixLocalization>
