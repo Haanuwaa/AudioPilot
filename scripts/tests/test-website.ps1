@@ -33,6 +33,10 @@ if (!$html.Contains('href="browser-privacy.html"') -or !$privacy.Contains($notic
     $privacy -match '@@[A-Z0-9_]+@@|<script|<iframe|<form' -or !$privacy.Contains("default-src 'none'")) {
     throw 'Browser privacy must link to the packaged notice and work without scripts or remote assets.'
 }
+if (!$privacy.Contains('Chrome Web Store User Data Policy') -or
+    !$privacy.Contains('https://developer.chrome.com/docs/webstore/program-policies/limited-use')) {
+    throw 'The browser privacy page must include the Chrome Web Store Limited Use statement.'
+}
 $ids = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($element in [regex]::Matches($html, '\sid="([^"]+)"')) {
     if (!$ids.Add($element.Groups[1].Value)) { throw "Duplicate site ID $($element.Groups[1].Value)." }
