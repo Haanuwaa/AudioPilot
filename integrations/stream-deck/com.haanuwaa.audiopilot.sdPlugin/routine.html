@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AudioPilot</title>
+    <style>
+        body {
+            color-scheme: dark;
+            margin: 10px;
+            font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+            color: #eee;
+            background: #2d2d2d;
+            display: grid;
+            grid-template-columns: 84px minmax(0, 1fr);
+            gap: 8px 10px;
+        }
+        [hidden] { display: none; }
+        label { text-align: right; align-self: center; overflow-wrap: anywhere; }
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            padding: 4px 7px;
+            font: inherit;
+            color: inherit;
+            background: #414141;
+            border: 1px solid #898989;
+            border-radius: 4px;
+        }
+        input::placeholder { color: #c6c6c6; }
+        :is(input, select):focus { outline: 2px solid #7fcaff; outline-offset: 1px; }
+        p { grid-column: 1 / -1; margin: 0; font-size: 12px; color: #c6c6c6; }
+        #status { color: #ffce8c; }
+        @media (max-width: 310px) {
+            body { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+            label { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <label id="caption" for="routine" hidden>Routine</label>
+    <input id="routine" maxlength="128" placeholder="Name or ID" aria-describedby="hint"
+           autocomplete="off" spellcheck="false" hidden>
+    <label id="titleLabel" for="title" hidden>Key title</label>
+    <input id="title" maxlength="48" autocomplete="off" spellcheck="false" hidden>
+    <p id="hint" hidden></p>
+    <label id="mediaLabel" for="media" hidden>Command</label>
+    <select id="media" hidden>
+        <option value="play-pause">Play/pause</option>
+        <option value="play">Play</option>
+        <option value="pause">Pause</option>
+        <option value="next">Next track</option>
+        <option value="previous">Previous track</option>
+        <option value="forward">Seek forward</option>
+        <option value="backward">Seek backward</option>
+        <option value="cycle-step">Cycle seek step</option>
+        <option value="cycle">Cycle player</option>
+        <option value="unpin">Unpin player</option>
+    </select>
+    <label id="languageLabel" for="language">Language</label>
+    <select id="language">
+        <option id="automatic" value="">Stream Deck</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt_BR">Português (Brasil)</option>
+        <option value="ru">Русский</option>
+        <option value="ja">日本語</option>
+        <option value="zh_CN">简体中文</option>
+    </select>
+    <p id="status" role="status" hidden></p>
+    <script src="locale.js"></script>
+    <script>
+        const messages = {
+            en: ["Routine", "Name or ID", "Key title", "Optional", "Use an ID for active and ducking indicators. A title changes only what the key displays.", "Language", "Disconnected. Reopen the action to edit it."],
+            es: ["Rutina", "Nombre o ID", "Título", "Opcional", "Usa el ID para ver si la rutina está activa o reduce el volumen. El título solo cambia el texto de la tecla.", "Idioma", "Sin conexión. Vuelve a abrir la acción para editarla."],
+            de: ["Routine", "Name oder ID", "Tastentitel", "Optional", "Mit der ID zeigt die Taste an, ob die Routine aktiv ist oder die Lautstärke absenkt. Der Titel ändert nur die Beschriftung.", "Sprache", "Verbindung getrennt. Öffne die Aktion zum Bearbeiten erneut."],
+            fr: ["Routine", "Nom ou ID", "Libellé", "Facultatif", "Utilisez l’ID pour voir si la routine est active ou réduit le volume. Le libellé change uniquement le texte de la touche.", "Langue", "Connexion perdue. Rouvrez l’action pour la modifier."],
+            pt_BR: ["Rotina", "Nome ou ID", "Título", "Opcional", "Use o ID para ver se a rotina está ativa ou reduzindo o volume. O título altera apenas o texto da tecla.", "Idioma", "Sem conexão. Reabra a ação para editá-la."],
+            ru: ["Сценарий", "Имя или ID", "Подпись", "Необязательно", "Укажите ID, чтобы видеть, активен ли сценарий и снижает ли он громкость. Подпись меняет только текст на клавише.", "Язык", "Нет связи. Чтобы изменить действие, откройте его заново."],
+            ja: ["ルーチン", "名前または ID", "キーの表示名", "任意", "ID を指定すると、ルーチンが有効なときや音量を下げているときにアイコンが変わります。表示名はキーの文字だけを変更します。", "言語", "接続が切れました。編集するにはアクションを開き直してください。"],
+            zh_CN: ["规则", "名称或 ID", "按键标题", "可选", "输入 ID 可查看规则是否已触发或正在降低音量。标题仅影响按键上显示的文字。", "语言", "连接已断开。请重新打开该操作以进行编辑。"],
+        };
+        const mediaMessages = {
+            en: ["Command", "Play/pause", "Play", "Pause", "Next track", "Previous track", "Seek forward", "Seek backward", "Cycle seek step", "Cycle player", "Unpin player"],
+            es: ["Comando", "Reproducir o pausar", "Reproducir", "Pausar", "Pista siguiente", "Pista anterior", "Avanzar", "Retroceder", "Cambiar intervalo", "Cambiar de reproductor", "Desfijar reproductor"],
+            de: ["Befehl", "Wiedergabe/Pause", "Abspielen", "Pause", "Nächster Titel", "Vorheriger Titel", "Vorspulen", "Zurückspulen", "Sprungweite wechseln", "Player wechseln", "Player lösen"],
+            fr: ["Commande", "Lecture/pause", "Lire", "Pause", "Piste suivante", "Piste précédente", "Avancer", "Reculer", "Changer de pas", "Changer de lecteur", "Détacher le lecteur"],
+            pt_BR: ["Comando", "Reproduzir ou pausar", "Reproduzir", "Pausar", "Próxima faixa", "Faixa anterior", "Avançar", "Retroceder", "Alternar intervalo", "Alternar reprodutor", "Desafixar reprodutor"],
+            ru: ["Команда", "Воспроизведение/пауза", "Воспроизвести", "Пауза", "Следующий трек", "Предыдущий трек", "Перемотать вперёд", "Перемотать назад", "Сменить шаг перемотки", "Сменить плеер", "Открепить плеер"],
+            ja: ["コマンド", "再生・一時停止", "再生", "一時停止", "次の曲", "前の曲", "早送り", "巻き戻し", "シーク幅を切り替え", "プレーヤーを切り替え", "プレーヤーの固定を解除"],
+            zh_CN: ["命令", "播放或暂停", "播放", "暂停", "下一曲", "上一曲", "快进", "快退", "切换跳转步长", "切换播放器", "取消固定播放器"],
+        };
+        function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, action) {
+            const field = id => document.getElementById(id);
+            const input = field("routine"), title = field("title"), language = field("language"), status = field("status");
+            const data = JSON.parse(action);
+            const isRoutine = data.action === "com.haanuwaa.audiopilot.routine";
+            const media = field("media");
+            const isMedia = data.action === "com.haanuwaa.audiopilot.media";
+            const raw = data.payload?.settings;
+            // Editing the feedback language must not arm a corrupt key as Play/Pause.
+            const settings = isMedia && raw !== undefined && (!raw || typeof raw !== "object" || Array.isArray(raw))
+                ? { media: null } : { ...raw };
+            if (isMedia) {
+                field("mediaLabel").hidden = media.hidden = false;
+                media.value = settings.media === undefined ? "play-pause" :
+                    typeof settings.media === "string" ? settings.media : "";
+            }
+            if (isRoutine) {
+                for (const id of ["caption", "routine", "titleLabel", "title", "hint"]) field(id).hidden = false;
+                input.value = typeof settings.routine === "string" ? settings.routine : "";
+                title.value = typeof settings.caption === "string" ? settings.caption : "";
+            }
+            language.value = Object.hasOwn(messages, settings.feedbackLanguage) ? settings.feedbackLanguage : "";
+            function translate() {
+                const locale = feedbackLocale(info, language.value);
+                document.documentElement.lang = locale.replace("_", "-");
+                if (isMedia) {
+                    const labels = mediaMessages[locale];
+                    field("mediaLabel").textContent = labels[0];
+                    for (let i = 0; i < media.options.length; i++) media.options[i].textContent = labels[i + 1];
+                }
+                [field("caption").textContent, input.placeholder, field("titleLabel").textContent, title.placeholder,
+                    field("hint").textContent, field("languageLabel").textContent, status.textContent] = messages[locale];
+            }
+            translate();
+            const socket = new WebSocket("ws://127.0.0.1:" + Number(port));
+            let pending = false;
+            function flush() {
+                if (!pending || socket.readyState !== WebSocket.OPEN) return;
+                socket.send(JSON.stringify({ event: "setSettings", context: uuid, payload: settings }));
+                pending = false;
+            }
+            function save(name, value) {
+                if ((settings[name] ?? "") === value) return;
+                if (value) settings[name] = value;
+                else if (name === "routine") settings.routine = "";
+                else delete settings[name];
+                pending = true;
+                flush();
+            }
+            if (isMedia) media.onchange = () => save("media", media.value);
+            language.onchange = () => { translate(); save("feedbackLanguage", language.value); };
+            if (isRoutine) {
+                for (const [control, name] of [[input, "routine"], [title, "caption"]]) {
+                    control.oninput = event => { if (!event?.isComposing) save(name, control.value.trim()); };
+                    control.oncompositionend = () => save(name, control.value.trim());
+                }
+            }
+            socket.onopen = () => {
+                socket.send(JSON.stringify({ event: registerEvent, uuid }));
+                flush();
+            };
+            socket.onclose = () => {
+                input.readOnly = title.readOnly = language.disabled = media.disabled = true;
+                status.hidden = false;
+            };
+        }
+    </script>
+</body>
+</html>

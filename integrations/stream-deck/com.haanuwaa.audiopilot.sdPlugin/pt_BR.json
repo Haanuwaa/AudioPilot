@@ -1,0 +1,59 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Controle dispositivos, volume, mudo, rotinas e reprodução no AudioPilot com uma tecla ou um botão giratório.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume e mudo da saída",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume e mudo do microfone",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Silenciar ambos"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Alternar saída"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Alternar entrada"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Executar rotina"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Controles de mídia"
+  },
+  "Localization": {
+    "Offline": "Desconectado",
+    "Deafened": "Ambos mudos",
+    "Deafen": "Silenciar",
+    "Pick routine": "Escolha rotina",
+    "No output": "Sem saída",
+    "No input": "Sem entrada",
+    "Unavailable": "Indisponível",
+    "Muted": "Silenciado",
+    "Mic": "Mic",
+    "Output": "Saída",
+    "Play/pause": "Repr./pausa",
+    "Play": "Reproduzir",
+    "Pause": "Pausar",
+    "Next": "Próxima",
+    "Previous": "Anterior",
+    "Forward": "Avançar",
+    "Back": "Retroceder",
+    "Seek step": "Intervalo",
+    "Cycle": "Alternar",
+    "Unpin": "Desafixar"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "solution": {
+    "path": "AudioPilot.sln",
+    "projects": [
+      "AudioPilot\\AudioPilot.csproj",
+      "AudioPilot.Core\\AudioPilot.Core.csproj",
+      "AudioPilot.Ui.Shared\\AudioPilot.Ui.Shared.csproj",
+      "AudioPilot.WinRT\\AudioPilot.WinRT.csproj",
+      "AudioPilot.Tests\\AudioPilot.Tests.csproj",
+      "AudioPilot.CliHost\\AudioPilot.CliHost.csproj",
+      "AudioPilot.Updater\\Protocol\\AudioPilot.UpdateProtocol.csproj",
+      "AudioPilot.Updater\\AudioPilot.Updater.csproj",
+      "AudioPilot.Updater\\Ui\\AudioPilot.Updater.Ui.csproj"
+    ]
+  }
+}

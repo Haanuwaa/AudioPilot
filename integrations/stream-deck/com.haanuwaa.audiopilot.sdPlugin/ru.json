@@ -1,0 +1,59 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Управляйте устройствами, громкостью, отключением звука, сценариями и воспроизведением в AudioPilot с помощью клавиши или регулятора.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Громкость и отключение звука на выходе",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Изменить громкость",
+        "Push": "Включить или отключить звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Уровень и отключение микрофона",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Изменить громкость",
+        "Push": "Включить или отключить звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Отключить звук и микрофон"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Сменить выход"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Сменить вход"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Запустить сценарий"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Управление медиа"
+  },
+  "Localization": {
+    "Offline": "Нет связи",
+    "Deafened": "Всё выкл.",
+    "Deafen": "Откл. всё",
+    "Pick routine": "Сценарий",
+    "No output": "Нет выхода",
+    "No input": "Нет входа",
+    "Unavailable": "Недоступно",
+    "Muted": "Без звука",
+    "Mic": "Микрофон",
+    "Output": "Выход",
+    "Play/pause": "Пуск/пауза",
+    "Play": "Пуск",
+    "Pause": "Пауза",
+    "Next": "Следующий",
+    "Previous": "Предыдущий",
+    "Forward": "Вперёд",
+    "Back": "Назад",
+    "Seek step": "Шаг перемотки",
+    "Cycle": "Сменить",
+    "Unpin": "Открепить"
+  }
+}

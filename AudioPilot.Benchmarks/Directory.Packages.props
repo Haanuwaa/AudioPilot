@@ -1,0 +1,21 @@
+<Project>
+  <Import Project="../Directory.Packages.props" />
+  <ItemGroup>
+    <!-- Stable 0.15.8 cannot validate the .NET 11 runtime. Return to stable once it supports .NET 11. -->
+    <PackageVersion Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
+    <!-- Keep benchmark-only transitive pins out of the application projects. -->
+    <PackageVersion Include="Azure.Core" Version="1.65.1" />
+    <PackageVersion Include="Iced" Version="1.22.0" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.Diagnostics.Runtime" Version="4.2.751201" />
+    <PackageVersion Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.2" />
+    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.94.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.Abstractions" Version="8.25.0" />
+    <PackageVersion Include="Microsoft.Security.AntiSSRF" Version="1.0.1" />
+    <PackageVersion Include="System.ClientModel" Version="1.18.0" />
+    <PackageVersion Include="System.Memory.Data" Version="11.0.1" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
+  </ItemGroup>
+</Project>
