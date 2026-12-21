@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AudioPilot Speech Lab</title>
+<style>
+    body { color-scheme: light dark; width: 288px; padding: 10px; font: 13px/1.45 "Segoe UI", sans-serif; }
+    h1 { font-size: 16px; }
+    button { font: inherit; padding: 5px 10px; }
+</style>
+<h1>AudioPilot Speech Lab</h1>
+<p>Analyze this localhost tab for 15 seconds with local Silero VAD. No recording or microphone. Playback will use the default output and may briefly cut out.</p>
+<button id="start" disabled>Start test</button> <button id="stop" disabled>Stop</button>
+<p id="info" role="status">Checking tab…</p>
+<script src="detector.js"></script>
+<script src="lab.js"></script>
+</html>

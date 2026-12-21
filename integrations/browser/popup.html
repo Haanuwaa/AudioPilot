@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AudioPilot</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header><img src="32.png" alt="" width="22" height="22">AudioPilot</header>
+    <main id="controls">
+        <strong id="site" dir="ltr"></strong>
+        <button id="pin" type="button" aria-describedby="site privacy" disabled><svg aria-hidden="true" width="16" height="16"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"><path d="m14 3 7 7-3 1-5 5-1 5-9-9 5-1 5-5zM8 16l-5 5"/><path class="slash" d="M3 3l18 18"/></svg><span id="pinLabel"></span></button>
+        <div id="feedback">
+            <div id="status" role="status"></div>
+        </div>
+        <section>
+            <label><input id="allow" type="checkbox" aria-describedby="privacy" disabled><span id="remember"></span></label>
+            <p id="privacy"></p>
+        </section>
+        <details id="sites">
+            <summary id="manage"></summary>
+            <p id="siteNotice" role="status"></p>
+            <div id="siteList"></div>
+        </details>
+    </main>
+    <script src="popup.js"></script>
+</body>
+</html>

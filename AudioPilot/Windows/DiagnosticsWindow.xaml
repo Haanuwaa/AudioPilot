@@ -1,0 +1,427 @@
+<Window x:Class="AudioPilot.DiagnosticsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    xmlns:glyphs="clr-namespace:AudioPilot.Controls"
+    Title="{loc:Loc Ui_AudioPilotDiagnostics}" Width="680" Height="600" MinWidth="480" MinHeight="480" FontFamily="{DynamicResource AppFontFamily}" FontSize="{DynamicResource AppBodyFontSize}"
+    PreviewKeyDown="Window_PreviewKeyDown" UseLayoutRounding="True" SnapsToDevicePixels="True" ResizeMode="CanResizeWithGrip"
+    WindowStartupLocation="Manual" Background="{DynamicResource WindowBackgroundBrush}" Foreground="{DynamicResource TextBrush}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AudioPilot;component/Themes/SectionNavigation.xaml" />
+                <ResourceDictionary Source="/AudioPilot;component/Themes/RoutineStatusIcons.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="OpenHelp_Executed" />
+        <CommandBinding Command="ApplicationCommands.Find" Executed="Find_Executed" />
+        <CommandBinding Command="NavigationCommands.Refresh" Executed="Refresh_Click" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="ApplicationCommands.Help" />
+        <KeyBinding Key="F5" Command="NavigationCommands.Refresh" />
+    </Window.InputBindings>
+    <!-- Keep both activity panes reachable when the work area is shorter than MinHeight. -->
+    <ScrollViewer x:Name="DiagnosticsViewport" Margin="16" VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
+    <Grid Style="{StaticResource WindowViewportContent}" MinHeight="408"
+          Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.Resources>
+            <Style x:Key="SectionButton" TargetType="RadioButton" BasedOn="{StaticResource AppSectionTabButtonStyle}">
+                <Setter Property="Padding" Value="8,5" />
+                <Setter Property="GroupName" Value="Section" />
+                <EventSetter Event="Checked" Handler="Section_Checked" />
+            </Style>
+            <Style x:Key="SectionHeading" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,14,0,6" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Focusable" Value="True" />
+                <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
+            </Style>
+            <DataTemplate x:Key="HealthRowTemplate">
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="170" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Key, Mode=OneTime}" Margin="0,0,8,0" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap" />
+                    <TextBox x:Name="DiagnosticValue" Grid.Column="1" Text="{Binding Value, Mode=OneTime}" Style="{DynamicResource AppSelectableTextStyle}" AutomationProperties.Name="{Binding Key, Mode=OneTime}" />
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="OverviewRowTemplate">
+                <Grid Margin="0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="148" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Key, Mode=OneTime}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <TextBox x:Name="DiagnosticValue" Grid.Column="1" Text="{Binding Value, Mode=OneTime}" VerticalAlignment="Center"
+                             Style="{DynamicResource AppSelectableTextStyle}" AutomationProperties.Name="{Binding Key, Mode=OneTime}" />
+                    <Button Grid.Column="2" Content="›" FontSize="16" Height="26" VerticalAlignment="Center" Padding="6,0" MinWidth="28" Margin="8,0,0,0" Click="OpenStatus_Click"
+                            AutomationProperties.Name="{Binding Key, Mode=OneTime}" AutomationProperties.HelpText="{Binding Value, Mode=OneTime}" />
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="OperationTemplate">
+                <Grid Margin="3,5">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="72" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding LocalTime, Mode=OneTime}" TextWrapping="Wrap" />
+                    <StackPanel Grid.Column="1">
+                        <DockPanel>
+                            <Path Tag="{Binding Indicator, Mode=OneTime}" Style="{StaticResource RoutineListStatusIcon}" />
+                            <TextBlock Text="{loc:LocBinding HeadingPresentation}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        </DockPanel>
+                        <TextBlock Text="{loc:LocBinding ContextPresentation}" FontSize="12" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="AdviceTemplate">
+                <StackPanel Margin="0,6,0,8">
+                    <TextBlock Text="{loc:LocBinding Summary, Message=True}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{loc:LocBinding NextStep, Message=True}" Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <Button x:Name="ReviewAdviceButton" Content="{loc:Loc Ui_ReviewSetting}" Click="ReviewSetting_Click" HorizontalAlignment="Left" Margin="0,8,0,0" Visibility="Collapsed" />
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding CanReview}" Value="True"><Setter TargetName="ReviewAdviceButton" Property="Visibility" Value="Visible" /></DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            <RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,10">
+            <Button x:Name="RefreshButton" AutomationProperties.AcceleratorKey="F5" DockPanel.Dock="Right" Content="{loc:Loc Ui_Refresh}" Click="Refresh_Click" Margin="8,0,0,0" VerticalAlignment="Bottom"
+                    AutomationProperties.HelpText="{loc:Loc Ui_UpdatesThisSnapshotUsingTheLatestRecordedInformation}" />
+            <Button x:Name="FindButton" DockPanel.Dock="Right" Content="{loc:Loc Ui_Search}" Command="ApplicationCommands.Find" Margin="8,0,0,0"
+                    AutomationProperties.AcceleratorKey="Ctrl+F" VerticalAlignment="Bottom">
+                <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_Find}" /></i:Interaction.Behaviors>
+            </Button>
+            <StackPanel>
+                <TextBlock Text="{loc:Loc Ui_Diagnostics}" FontSize="18" FontWeight="SemiBold" />
+                <TextBlock x:Name="BuildSummary" Style="{StaticResource AppSecondaryTextStyle}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </DockPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,6" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once">
+            <RadioButton x:Name="OverviewTab" Style="{StaticResource SectionButton}" Content="{loc:Loc Ui_Overview}" AutomationProperties.AcceleratorKey="Ctrl+1" />
+            <RadioButton x:Name="ActivityTab" Style="{StaticResource SectionButton}" Content="{loc:Loc Diag_Activity}" AutomationProperties.AcceleratorKey="Ctrl+2" />
+            <RadioButton x:Name="AutomationTab" Style="{StaticResource SectionButton}" Content="{loc:Loc Diag_Automation}" AutomationProperties.AcceleratorKey="Ctrl+3" />
+            <RadioButton x:Name="SystemTab" Style="{StaticResource SectionButton}" Content="{loc:Loc Diag_System}" AutomationProperties.AcceleratorKey="Ctrl+4" />
+        </WrapPanel>
+        <Grid x:Name="FindBar" Grid.Row="2" Margin="0,0,0,8" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SectionSearch" TextChanged="SectionSearch_TextChanged" AutomationProperties.Name="{loc:Loc Diag_Find}" />
+            <TextBlock x:Name="FindStatus" Grid.Column="1" Margin="8,0" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+            <Button x:Name="FindPrevious" Grid.Column="2" Width="30" Padding="0" Margin="0,0,4,0"
+                    IsEnabled="False" Click="FindPrevious_Click" AutomationProperties.AcceleratorKey="Shift+F3"
+                    AutomationProperties.Name="{loc:Loc Diag_FindPrevious}">
+                <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_FindPrevious}" /></i:Interaction.Behaviors>
+                <Path Data="{x:Static glyphs:AppMenuGlyphs.MoveUp}" Width="14" Height="14" Stretch="Uniform"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.25" IsHitTestVisible="False" />
+            </Button>
+            <Button x:Name="FindNext" Grid.Column="3" Width="30" Padding="0" Margin="0,0,6,0"
+                    IsEnabled="False" Click="FindNext_Click" AutomationProperties.AcceleratorKey="F3"
+                    AutomationProperties.Name="{loc:Loc Diag_FindNext}">
+                <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_FindNext}" /></i:Interaction.Behaviors>
+                <Path Data="{x:Static glyphs:AppMenuGlyphs.MoveDown}" Width="14" Height="14" Stretch="Uniform"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.25" IsHitTestVisible="False" />
+            </Button>
+            <Button Grid.Column="4" Content="×" MinWidth="30" Padding="6,2" Click="CloseFind_Click"
+                    AutomationProperties.Name="{loc:Loc Ui_Close}">
+                <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Ui_Close}" /></i:Interaction.Behaviors>
+            </Button>
+        </Grid>
+        <ScrollViewer x:Name="HealthScrollViewer" Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      AutomationProperties.Name="{loc:Loc Ui_Overview}">
+            <StackPanel Margin="0,0,8,0">
+                <WrapPanel Margin="0,2,0,6">
+                    <Button x:Name="ExplainAudio" Content="{loc:Loc AudioState_Title}" Click="ExplainAudio_Click" Margin="0,0,6,4"
+                            Tag="{x:Static glyphs:AppMenuGlyphs.QuickMixer}" ContentTemplate="{DynamicResource LabeledActionContent}" />
+                    <Button x:Name="RecentChanges" Content="{loc:Loc AudioState_Changes}" Click="RecentChanges_Click" Margin="0,0,0,4"
+                            Tag="{x:Static glyphs:AppMenuGlyphs.Clock}" ContentTemplate="{DynamicResource LabeledActionContent}" />
+                </WrapPanel>
+                <StackPanel x:Name="GuidanceDetails" Margin="0,0,0,8" Visibility="Collapsed">
+                    <TextBlock x:Name="GuidanceHeader" FontWeight="SemiBold" />
+                    <ItemsControl x:Name="AdviceRows" ItemTemplate="{StaticResource AdviceTemplate}" />
+                </StackPanel>
+                <Border Padding="10" Margin="0,0,0,12" Background="{DynamicResource ControlBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc Diag_Status}" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <ItemsControl x:Name="HealthRows" ItemTemplate="{StaticResource OverviewRowTemplate}" />
+                        <TextBlock x:Name="NoAdvice" Text="{loc:Loc Ui_NoActionsSuggestedByThisSnapshot}" Style="{StaticResource AppSecondaryTextStyle}"
+                                   TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{loc:Loc Diag_ViewActivity}" Click="ViewActivity_Click" />
+                    <TextBlock x:Name="RecentHeading" Text="{loc:Loc Diag_RecentIssues}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </DockPanel>
+                <ItemsControl x:Name="RecentIssues">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button HorizontalContentAlignment="Left" Margin="0,5,0,0" Click="ViewActivity_Click" AutomationProperties.HelpText="{loc:LocBinding ContextPresentation}">
+                                <TextBlock Text="{loc:LocBinding AccessibleHeading}" TextWrapping="Wrap" />
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+        <Grid x:Name="ActivityPage" Grid.Row="3" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,4">
+                <StackPanel Orientation="Horizontal" KeyboardNavigation.TabNavigation="Once">
+                    <RadioButton x:Name="OperationsMode" Style="{StaticResource AppSectionTabButtonStyle}" Padding="8,4" GroupName="ActivityMode"
+                                 Content="{loc:Loc Diag_Operations}" Checked="ActivityMode_Checked" />
+                    <RadioButton x:Name="LiveMode" Style="{StaticResource AppSectionTabButtonStyle}" Padding="8,4" GroupName="ActivityMode"
+                                 Content="{loc:Loc Diag_LiveLog}" Checked="ActivityMode_Checked" AutomationProperties.HelpText="{loc:Loc Diag_LogHelp}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_LogHelp}" /></i:Interaction.Behaviors>
+                    </RadioButton>
+                </StackPanel>
+                <TextBlock x:Name="LiveCount" Visibility="Collapsed" Style="{StaticResource AppSecondaryTextStyle}" TextTrimming="CharacterEllipsis"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" Margin="4,0,0,4" />
+            </DockPanel>
+            <Grid x:Name="OperationsPage" Grid.Row="1">
+                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,6">
+                    <ComboBox x:Name="HistoryFilter" DockPanel.Dock="Right" SelectedIndex="0" MinWidth="100" Margin="8,0,0,0" SelectionChanged="HistoryFilter_SelectionChanged" AutomationProperties.Name="{loc:Loc Ui_FilterRecentOperations}" Visibility="Collapsed">
+                        <ComboBoxItem Content="{loc:Loc Ui_All}" /><ComboBoxItem Content="{loc:Loc Ui_Issues}" /><ComboBoxItem Content="{loc:Loc Common_Routines}" />
+                        <ComboBoxItem Content="{loc:Loc Diag_Switches}" /><ComboBoxItem Content="{loc:Loc Diag_Other}" />
+                    </ComboBox>
+                    <Button DockPanel.Dock="Right" Content="×" Padding="6,1" MinWidth="30" Margin="4,0,0,0" Click="ClearHistorySearch_Click"
+                            AutomationProperties.Name="{loc:Loc Ui_Clear}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Ui_Clear}" /></i:Interaction.Behaviors>
+                    </Button>
+                    <TextBlock Text="{loc:Loc Ui_Search}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="ActivitySearch" AutomationProperties.AcceleratorKey="Ctrl+F" TextChanged="HistorySearch_TextChanged" AutomationProperties.Name="{loc:Loc Diag_ActivityFind}" />
+                </DockPanel>
+                <TextBlock Grid.Row="1" x:Name="OperationsHint" Text="{loc:Loc Ui_UpTo30RecentOperationsFromThisSession}" Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed" />
+                <TextBlock Grid.Row="2" x:Name="EmptyOperations" Text="{loc:Loc Ui_NoSnapshotAvailable}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                <Grid x:Name="ActivitySplit" Grid.Row="2" SizeChanged="ActivitySplit_SizeChanged">
+                    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition x:Name="DetailColumn" Width="0" /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition /><RowDefinition x:Name="DetailRow" Height="*" /></Grid.RowDefinitions>
+                    <ListBox x:Name="OperationsList" ItemTemplate="{StaticResource OperationTemplate}" HorizontalContentAlignment="Stretch" Margin="0,0,0,8"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OperationsList_SelectionChanged" AutomationProperties.Name="{loc:Loc Ui_RecentOperations}"
+                             PreviewKeyDown="OperationsList_PreviewKeyDown" MouseDoubleClick="OperationsList_MouseDoubleClick" Visibility="Collapsed"
+                             AutomationProperties.HelpText="{loc:Loc Ui_SelectAnOperationAndPressEnterToInspect}">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                <Setter Property="AutomationProperties.Name" Value="{loc:LocBinding AccessibleHeading}" />
+                                <Setter Property="AutomationProperties.HelpText" Value="{loc:LocBinding ContextPresentation}" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
+                    <ScrollViewer x:Name="OperationDetails" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  AutomationProperties.Name="{loc:Loc Ui_OperationDetails}" Visibility="Collapsed">
+                        <StackPanel Margin="0,0,6,0">
+                            <WrapPanel>
+                                <Button x:Name="CopyOperationButton" Content="{loc:Loc Ui_CopyOperation}" Click="CopyOperation_Click" IsEnabled="False" HorizontalAlignment="Left" Margin="0,6,6,8"
+                                    AutomationProperties.HelpText="{loc:Loc Ui_CopiesOnlyTheSelectedRedactedOperationIncludingIts}" />
+                                <Button x:Name="ReviewUndo" Content="{loc:Loc AudioState_Undo}" Click="ReviewUndo_Click" Margin="0,6,6,8" Visibility="Collapsed" />
+                                <Button x:Name="ReviewOperation" Content="{loc:Loc Diag_ReviewRoutine}" Click="ReviewOperation_Click" Margin="0,6,0,8" Visibility="Collapsed" />
+                            </WrapPanel>
+                            <ContentControl x:Name="OperationAdvice" ContentTemplate="{StaticResource AdviceTemplate}" />
+                            <TextBox x:Name="Report" Style="{DynamicResource AppSelectableTextStyle}" MinHeight="70" Padding="0,4"
+                                     HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{loc:Loc Ui_RedactedOperationDetails}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+            <Grid x:Name="LivePage" Grid.Row="1" Visibility="Collapsed" IsVisibleChanged="LivePage_IsVisibleChanged">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="0.85*" MinWidth="142" MaxWidth="146" /><ColumnDefinition Width="1.1*" MinWidth="148" MaxWidth="176" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="LiveSearch" b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_Search}" TextChanged="LiveFilter_Changed" AutomationProperties.Name="{loc:Loc Diag_LogSearch}" AutomationProperties.AcceleratorKey="Ctrl+F" />
+                    <Button Grid.Column="1" Content="×" Padding="6,1" MinWidth="30" Margin="4,0,0,0" Click="ClearLiveSearch_Click" AutomationProperties.Name="{loc:Loc Ui_Clear}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Ui_Clear}" /></i:Interaction.Behaviors>
+                    </Button>
+                    <ComboBox x:Name="LiveLevel" Grid.Column="2" SelectedIndex="0" Margin="8,0,0,0" SelectionChanged="LiveFilter_Changed" AutomationProperties.Name="{loc:Loc Diag_LogLevel}">
+                        <ComboBoxItem Content="{loc:Loc Diag_LogLevel}" />
+                        <ComboBoxItem Content="{loc:Loc Enum_LogLevel_Trace}" /><ComboBoxItem Content="{loc:Loc Enum_LogLevel_Debug}" />
+                        <ComboBoxItem Content="{loc:Loc Enum_LogLevel_Info}" /><ComboBoxItem Content="{loc:Loc Enum_LogLevel_Warning}" />
+                        <ComboBoxItem Content="{loc:Loc Enum_LogLevel_Error}" /><ComboBoxItem Content="{loc:Loc Enum_LogLevel_Fatal}" />
+                    </ComboBox>
+                    <ComboBox x:Name="LiveSource" Grid.Column="3" SelectedIndex="0" Margin="8,0,0,0" SelectionChanged="LiveFilter_Changed" AutomationProperties.Name="{loc:Loc Diag_LogSource}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate><TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" /></DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <i:Interaction.Behaviors><b:TrimmedTextPopupBehavior /></i:Interaction.Behaviors>
+                        <ComboBoxItem Content="{loc:Loc Diag_LogSource}" />
+                    </ComboBox>
+                </Grid>
+                <ListBox x:Name="LiveList" Grid.Row="1" SelectionMode="Extended" HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="True"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                         VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.ScrollChanged="LiveList_ScrollChanged"
+                         PreviewKeyDown="LiveList_PreviewKeyDown" AutomationProperties.Name="{loc:Loc Diag_LiveLog}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                            <Setter Property="AutomationProperties.Name" Value="{Binding DisplayText, Mode=OneTime}" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="4,4,6,5">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="94" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TimeLabel" Text="{Binding Time, Mode=OneTime}" FontFamily="Consolas" FontSize="12" Margin="0,2,0,0" Foreground="{DynamicResource MutedTextBrush}" />
+                                <StackPanel Grid.Column="1">
+                                    <DockPanel>
+                                        <TextBlock x:Name="LevelLabel" Text="{loc:LocBinding Level, OneTime=True}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" Margin="0,0,10,0" />
+                                        <TextBlock x:Name="SourceLabel" Text="{Binding Source, Mode=OneTime}" Foreground="{DynamicResource MutedTextBrush}" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Message, Mode=OneTime}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Level, Mode=OneTime}" Value="Warning"><Setter TargetName="LevelLabel" Property="Foreground" Value="{DynamicResource DialogWarningBrush}" /></DataTrigger>
+                                <DataTrigger Binding="{Binding Level, Mode=OneTime}" Value="Error"><Setter TargetName="LevelLabel" Property="Foreground" Value="{DynamicResource DialogErrorBrush}" /></DataTrigger>
+                                <DataTrigger Binding="{Binding Level, Mode=OneTime}" Value="Fatal"><Setter TargetName="LevelLabel" Property="Foreground" Value="{DynamicResource DialogErrorBrush}" /></DataTrigger>
+                                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                    <Setter TargetName="TimeLabel" Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                                    <Setter TargetName="LevelLabel" Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                                    <Setter TargetName="SourceLabel" Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="LiveEmpty" Grid.Row="1" Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" TextAlignment="Center"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="14,0" IsHitTestVisible="False" />
+                <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button x:Name="LivePause" Click="LivePause_Click" Content="{loc:Loc Ui_Pause}" />
+                        <Button x:Name="LiveClear" Click="LiveClear_Click" Content="{loc:Loc Ui_Clear}" Margin="6,0,0,0" AutomationProperties.HelpText="{loc:Loc Diag_LogClearHelp}">
+                            <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_LogClearHelp}" /></i:Interaction.Behaviors>
+                        </Button>
+                        <Button x:Name="LiveCopy" Click="LiveCopy_Click" Content="{loc:Loc Ui_Copy}" Margin="6,0,0,0" AutomationProperties.HelpText="{loc:Loc Diag_LogCopyHelp}">
+                            <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_LogCopyHelp}" /></i:Interaction.Behaviors>
+                        </Button>
+                    </StackPanel>
+                    <CheckBox x:Name="LiveFollow" Content="{loc:Loc Diag_LogFollow}" IsChecked="True" Click="LiveFollow_Click" VerticalAlignment="Center" AutomationProperties.HelpText="{loc:Loc Diag_LogFollowHelp}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Diag_LogFollowHelp}" /></i:Interaction.Behaviors>
+                    </CheckBox>
+                </DockPanel>
+            </Grid>
+        </Grid>
+        <ScrollViewer x:Name="AutomationScrollViewer" Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      AutomationProperties.Name="{loc:Loc Diag_Automation}" Visibility="Collapsed">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock x:Name="RoutineHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Diag_RoutineActivity}" Margin="0,0,0,6" />
+                <WrapPanel>
+                    <Button Content="{loc:Loc Diag_ReviewRoutines}" Margin="0,0,6,4" Click="OpenRoutines_Click" />
+                    <Button Content="{loc:Loc Diag_Attention}" Margin="0,0,0,4" Click="ReviewAttention_Click" />
+                </WrapPanel>
+                <StackPanel x:Name="SpeechGroup" Margin="0,6,0,4" Visibility="Collapsed">
+                    <TextBlock x:Name="SpeechStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                    <Button x:Name="StopSpeech" Click="StopSpeech_Click" Margin="0,6,0,0" HorizontalAlignment="Left"
+                            Content="{loc:Loc Routine_SpeechRevoke}" Tag="{x:Static glyphs:AppMenuGlyphs.MicrophonePrivacy}"
+                            ContentTemplate="{DynamicResource LabeledActionContent}" />
+                </StackPanel>
+                <StackPanel x:Name="RoutineActivityGroup" Margin="0,10,0,4" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource AppSecondaryTextStyle}" Text="{loc:Loc Diag_RoutineActivityHint}" TextWrapping="Wrap" Margin="0,2,0,6" />
+                    <ListBox x:Name="RoutineActivityList" MaxHeight="210" HorizontalContentAlignment="Stretch"
+                             AutomationProperties.Name="{loc:Loc Diag_RoutineActivity}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                <Setter Property="AutomationProperties.Name" Value="{loc:LocBinding Title}" />
+                                <Setter Property="AutomationProperties.HelpText" Value="{loc:LocBinding Description}" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="3,4">
+                                    <Button DockPanel.Dock="Right" Content="{loc:Loc Diag_ReviewRoutine}" VerticalAlignment="Center"
+                                            Margin="10,0,0,0" Click="ReviewRoutine_Click" AutomationProperties.HelpText="{loc:LocBinding Title}" />
+                                    <Path Tag="{Binding Indicator, Mode=OneTime}" Style="{StaticResource RoutineListStatusIcon}" Margin="0,0,8,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{loc:LocBinding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{loc:LocBinding Description}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+                <TextBlock Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_AutomationAndProcessMonitor}" />
+                <ItemsControl x:Name="AutomationRows" ItemTemplate="{StaticResource HealthRowTemplate}" Margin="0,6,0,0" />
+                <TextBlock Text="{loc:Loc Ui_ComponentsStartOnlyWhenNeededInactiveMonitoringCan}"
+                           Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,8,0,10" />
+                <Button x:Name="TestProcessMonitorButton" Content="{loc:Loc Ui_TestProcessMonitor}" Click="TestProcessMonitor_Click" HorizontalAlignment="Left" />
+                <TextBox x:Name="ProcessMonitorReport" Text="{loc:Loc Ui_NotTestedInThisWindow}" Style="{DynamicResource AppSelectableTextStyle}" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{loc:Loc Ui_AutomationAndProcessMonitor}" />
+                <TextBlock x:Name="HotkeyHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_HotkeyRegistration}" />
+                <ItemsControl x:Name="DetailRows" ItemTemplate="{StaticResource HealthRowTemplate}" Margin="0,6,0,0" />
+                <TextBlock Text="{loc:Loc Ui_LastRegistrationAttemptsShortcutDeliveryIsNotTested}" Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                <WrapPanel Margin="0,8,0,0">
+                    <Button Content="{loc:Loc Diag_ReviewShortcuts}" Margin="0,0,6,4" Click="OpenShortcuts_Click" />
+                    <Button x:Name="ControllerDetails" Content="{loc:Loc Hardware_Title}" Click="ControllerDetails_Click"
+                            Margin="0,0,6,4" Tag="{x:Static glyphs:AppMenuGlyphs.Gamepad}" ContentTemplate="{DynamicResource LabeledActionContent}" />
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer x:Name="SystemScrollViewer" Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      AutomationProperties.Name="{loc:Loc Diag_System}" Visibility="Collapsed">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock x:Name="AudioHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_AudioDefaults}" Margin="0,0,0,6" />
+                <ItemsControl x:Name="AudioRows" ItemTemplate="{StaticResource HealthRowTemplate}" />
+                <TextBlock Text="{loc:Loc Ui_TheSnapshotShowsCachedWindowsDefaultsDifferentDefaults}" Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,6,0,8" />
+                <Button x:Name="CheckAudioDefaultsButton" Content="{loc:Loc Ui_CheckAudioDefaults}" Click="CheckAudioDefaults_Click" HorizontalAlignment="Left" Margin="0,0,0,8"
+                        AutomationProperties.HelpText="{loc:Loc Ui_ReadsTheCurrentWindowsDefaultsForAudioPilotS}" />
+                <TextBox x:Name="AudioDefaultsCheckStatus" Style="{DynamicResource AppSelectableTextStyle}" Margin="0,0,0,10" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite" AutomationProperties.Name="{loc:Loc Ui_AudioDefaults}" />
+                <TextBlock x:Name="SettingsHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Common_Settings}" />
+                <ItemsControl x:Name="SettingsRows" ItemTemplate="{StaticResource HealthRowTemplate}" />
+                <WrapPanel>
+                    <Button x:Name="SettingsFolderButton" Tag="{x:Static glyphs:AppMenuGlyphs.Folder}" ContentTemplate="{DynamicResource LabeledActionContent}"
+                            Content="{loc:Loc Ui_OpenSettingsFolder}" Click="OpenFolder_Click" HorizontalAlignment="Left" Margin="0,6,0,0"
+                            AutomationProperties.HelpText="{loc:Loc Ui_OpenTheActiveSettingsFolderIncludingItsSettings}" />
+                    <Button Content="{loc:Loc Diag_ReviewSettings}" Click="OpenSettings_Click" Margin="6,6,0,0" />
+                    <Button x:Name="ReviewReferencesButton" Content="{loc:Loc Repair_Review}" Click="ReviewReferences_Click"
+                            Tag="{x:Static glyphs:AppMenuGlyphs.Search}" ContentTemplate="{DynamicResource LabeledActionContent}"
+                            Margin="6,6,0,0" Visibility="Collapsed" />
+                </WrapPanel>
+                <TextBlock x:Name="LoggingHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_Logging}" />
+                <ItemsControl x:Name="LoggingRows" ItemTemplate="{StaticResource HealthRowTemplate}" />
+                <WrapPanel>
+                    <Button x:Name="LogsFolderButton" Tag="{x:Static glyphs:AppMenuGlyphs.Folder}" ContentTemplate="{DynamicResource LabeledActionContent}"
+                            Content="{loc:Loc Ui_OpenLogsFolder}" Click="OpenFolder_Click" HorizontalAlignment="Left" Margin="0,6,0,0"
+                            AutomationProperties.HelpText="{loc:Loc Ui_OpenTheLoggerSActualFolderIncludingIts}" />
+                    <Button x:Name="OpenLiveLog" Content="{loc:Loc Diag_LiveLog}" Click="OpenLiveLog_Click" Margin="6,6,0,0" />
+                    <Button Content="{loc:Loc Diag_ReviewLogging}" Click="OpenLogging_Click" Margin="6,6,0,0" />
+                </WrapPanel>
+                <TextBlock x:Name="RecoveryHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_SleepResumeRecovery}" />
+                <ItemsControl x:Name="RecoveryRows" ItemTemplate="{StaticResource HealthRowTemplate}" />
+                <TextBlock x:Name="ProcessHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_AppResources}" />
+                <ItemsControl x:Name="ProcessRows" ItemTemplate="{StaticResource HealthRowTemplate}" Margin="0,6,0,0" />
+                <TextBlock x:Name="ResourceComparison" Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                <TextBlock Text="{loc:Loc Ui_SampledOnOpenAndRefreshWithoutPollingOr}"
+                           Style="{StaticResource AppSecondaryTextStyle}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                <TextBlock x:Name="BuildHeading" Style="{StaticResource SectionHeading}" Text="{loc:Loc Ui_AppAndBuild}" />
+                <ItemsControl x:Name="BuildRows" ItemTemplate="{StaticResource HealthRowTemplate}" Margin="0,6,0,0" />
+                <Button x:Name="CopyBuildInfoButton" Content="{loc:Loc Ui_CopyBuildInfo}" Click="CopyBuildInfo_Click" HorizontalAlignment="Left" Margin="0,10,0,4" />
+            </StackPanel>
+        </ScrollViewer>
+        <TextBlock x:Name="Status" Grid.Row="4" Margin="0,8" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" AutomationProperties.LiveSetting="Polite" />
+        <WrapPanel Grid.Row="5" HorizontalAlignment="Right">
+            <WrapPanel.Resources>
+                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                    <Setter Property="Padding" Value="6,3" />
+                </Style>
+            </WrapPanel.Resources>
+            <Button x:Name="CopyDiagnosticsButton" Content="{loc:Loc Ui_CopyDiagnostics}" Click="CopyDiagnostics_Click" IsEnabled="False" Margin="0,0,8,4"
+                    AutomationProperties.HelpText="{loc:Loc Diag_CopyAll}" />
+            <Button x:Name="ExportButton" Content="{loc:Loc Ui_SaveSupportBundle}" Click="Export_Click" Margin="0,0,8,4" />
+            <Button Content="{loc:Loc Ui_Close}" IsCancel="True" Margin="0,0,0,4" />
+        </WrapPanel>
+    </Grid>
+    </ScrollViewer>
+</Window>

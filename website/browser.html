@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Browser extension setup | AudioPilot</title>
+    <link rel="canonical" href="https://haanuwaa.github.io/AudioPilot/browser.html" />
+    <link rel="icon" href="assets/audiopilot.svg" />
+    <link rel="stylesheet" href="styles.css?v=@@STYLE_VERSION@@" />
+  </head>
+  <body>
+    <main class="wrap privacy-notice">
+      <a href="./" class="brand">
+        <img src="assets/audiopilot.svg" width="28" height="28" alt="" />
+        <span class="brand-name">AudioPilot</span>
+      </a>
+      <article>
+        <h1>Browser extension setup</h1>
+        <p>
+          Pin a tab to control its media while working in another app. The optional extension
+          requires the <a href="./#download">Windows installer</a> with Browser connection.
+          Ordinary media shortcuts work without it, including in the portable edition.
+        </p>
+        <h2 id="chrome">Chrome</h2>
+        <p>The extension is not yet available in the Chrome Web Store. This listing will also serve Edge.</p>
+        <h2 id="firefox">Firefox</h2>
+        <p>The extension is not yet available on Mozilla Add-ons. This listing will also serve Floorp.</p>
+        <h2>Connect a tab</h2>
+        <p>
+          Once the extension is installed, open AudioPilot and select
+          <strong>Settings → Global shortcuts → Media → Browser connection → Enable</strong>.
+          Run both apps normally under the same Windows account.
+        </p>
+        <p>
+          Start a video in a regular tab. Open the AudioPilot extension and choose
+          <strong>Pin this tab to AudioPilot</strong>. Check the selected site in Quick Mixer.
+          Leave <strong>Always share tabs from this site</strong> off to share just this page.
+          If the page closes, pin a new tab or clear the pin before controlling another player.
+        </p>
+        <p>
+          A site can play sound without exposing playback controls. On Spotify Web,
+          check which device is playing. If the tab has no accessible player, clear
+          the pin and try the browser’s Windows media session or Spotify Desktop.
+          <a href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/BROWSER.md">Check player support</a>.
+        </p>
+        <p>
+          To stop sharing, unpin the tab and clear any automatic site permission.
+          Open <strong>Manage shared sites</strong> in the extension to remove a
+          site's access without visiting it again.
+          You can disconnect all browsers in AudioPilot by choosing <strong>Disable</strong>.
+          <a href="browser-privacy.html">Read the extension privacy notice</a>.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

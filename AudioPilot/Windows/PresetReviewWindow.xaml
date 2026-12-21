@@ -1,0 +1,52 @@
+<Window
+    x:Class="AudioPilot.PresetReviewWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    Title="{loc:Loc Preset_Review}"
+    Width="530" Height="535" MinWidth="392" MinHeight="360"
+    Background="{DynamicResource WindowBackgroundBrush}"
+    Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource AppFontFamily}" FontSize="{DynamicResource AppBodyFontSize}"
+    UseLayoutRounding="True" ShowInTaskbar="False" WindowStartupLocation="Manual">
+    <Window.Resources>
+        <Style x:Key="MappingCard" TargetType="Border">
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <DataTemplate x:Key="DeviceLabel">
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="{DynamicResource DeviceChoiceWrapping}">
+                <i:Interaction.Behaviors>
+                    <b:TrimmedTextPopupBehavior />
+                </i:Interaction.Behaviors>
+            </TextBlock>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Name="Intro" TextWrapping="Wrap" Margin="0,0,0,10" Foreground="{DynamicResource MutedTextBrush}" />
+        <ScrollViewer x:Name="ReviewScrollViewer" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <i:Interaction.Behaviors>
+                <b:KeyboardFocusScrollBehavior />
+                <b:KeepScrollOnLanguageChangeBehavior />
+            </i:Interaction.Behaviors>
+            <StackPanel x:Name="Fields" Margin="0,0,12,0" />
+        </ScrollViewer>
+        <TextBlock x:Name="Error" Grid.Row="2" Margin="0,8,0,0" Foreground="{DynamicResource HotkeyConflictBrush}"
+                   TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+        <StackPanel Grid.Row="3" Margin="0,12,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="Approve" Click="Approve_Click" MinWidth="112" Margin="0,0,8,0" Style="{StaticResource AppPrimaryButtonStyle}" />
+            <Button Content="{loc:Loc Ui_Cancel}" MinWidth="80" IsCancel="True" />
+        </StackPanel>
+    </Grid>
+</Window>

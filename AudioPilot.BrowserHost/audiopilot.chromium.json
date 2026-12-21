@@ -1,0 +1,9 @@
+{
+  "name": "com.audiopilot.browser",
+  "description": "AudioPilot browser companion",
+  "path": "AudioPilot.BrowserHost.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://hniclfljlhijggfocndcmmhjfoghnjhf/"
+  ]
+}

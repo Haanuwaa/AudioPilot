@@ -1,0 +1,78 @@
+using AudioPilot.Constants;
+using SessionSnapshot = AudioPilot.Services.UI.MediaOverlay.MediaOverlaySessionSnapshot;
+
+namespace AudioPilot.Services.UI.MediaOverlay
+{
+    internal sealed class MediaOverlayBrowserPendingCorroborationStrategy(
+        Func<string?, long, BrowserSameSourceCommandSummary> getBrowserSameSourceCommandSummary,
+        MediaOverlayTimingProfile timingProfile)
+    {
+        private readonly Func<string?, long, BrowserSameSourceCommandSummary> _getBrowserSameSourceCommandSummary = getBrowserSameSourceCommandSummary;
+        private readonly MediaOverlayTimingProfile _timingProfile = timingProfile;
+
+        public (int InitialDelayMs, int RetryDelayMs) ResolveUnchangedRecoveryCadence(
+            bool hasSingleSourceSamplingContext,
+            string? preferredSourceAppUserModelId)
+        {
+            MediaOverlayRetryTiming unchangedTiming = _timingProfile.UnchangedRecovery;
+            if (!hasSingleSourceSamplingContext
+                || !MediaOverlayBrowserSameSourcePolicy.IsBrowserLikeSource(preferredSourceAppUserModelId))
+            {
+                return (unchangedTiming.InitialDelayMs, unchangedTiming.RetryDelayMs);
+            }
+
+            return (
+                Math.Min(unchangedTiming.InitialDelayMs, AppConstants.MediaOverlay.BrowserSingleSourceUnchangedRecoveryInitialDelayMs),
+                Math.Min(unchangedTiming.RetryDelayMs, AppConstants.MediaOverlay.BrowserSingleSourceUnchangedRecoveryRetryDelayMs));
+        }
+
+        public static int ResolveRetryDelayMs(int retryDelayMs, bool expediteLatePendingCorroborationRetry)
+        {
+            return expediteLatePendingCorroborationRetry
+                ? Math.Min(retryDelayMs, AppConstants.MediaOverlay.BrowserSingleSourceLatePendingCorroborationRetryDelayMs)
+                : retryDelayMs;
+        }
+
+        public bool ShouldExpediteLatePendingRetry(
+            string? preferredSourceAppUserModelId,
+            SessionSnapshot baseline,
+            long commandSequence)
+        {
+            string? browserSource = preferredSourceAppUserModelId ?? baseline.SourceAppUserModelId;
+            if (string.IsNullOrWhiteSpace(browserSource)
+                || MediaOverlayEngine.IsSessionMissing(baseline)
+                || !MediaOverlayEngine.HasTrackData(baseline)
+                || !MediaOverlayBrowserSameSourcePolicy.IsBrowserLikeSource(browserSource))
+            {
+                return false;
+            }
+
+            BrowserSameSourceCommandSummary sameSourceCommandSummary = _getBrowserSameSourceCommandSummary(browserSource, commandSequence);
+            return sameSourceCommandSummary.HasUncontestedPendingCandidate;
+        }
+
+        public bool ShouldAbortConflictedBrowserRecoveryEarly(
+            string? preferredSourceAppUserModelId,
+            SessionSnapshot baseline,
+            long commandSequence)
+        {
+            string? browserSource = preferredSourceAppUserModelId ?? baseline.SourceAppUserModelId;
+            if (string.IsNullOrWhiteSpace(browserSource)
+                || MediaOverlayEngine.IsSessionMissing(baseline)
+                || !MediaOverlayEngine.HasTrackData(baseline)
+                || !MediaOverlayBrowserSameSourcePolicy.IsBrowserLikeSource(browserSource))
+            {
+                return false;
+            }
+
+            BrowserSameSourceCommandSummary sameSourceCommandSummary = _getBrowserSameSourceCommandSummary(browserSource, commandSequence);
+            return sameSourceCommandSummary.ConflictObserved
+                && sameSourceCommandSummary.DistinctCandidateCount > 1
+                && !sameSourceCommandSummary.WinnerElection.HasWinner
+                && (sameSourceCommandSummary.ActiveRivalCount > 0
+                    || sameSourceCommandSummary.ReinforcedRivalCount > 0
+                    || sameSourceCommandSummary.StaleRivalCount > 0)
+                && string.Equals(sameSourceCommandSummary.RivalReasonClasses, "far-position", StringComparison.OrdinalIgnoreCase);
+        }
+    }
+}

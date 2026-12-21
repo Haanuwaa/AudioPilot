@@ -1,0 +1,34 @@
+<Window x:Class="AudioPilot.PauseDurationWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    Title="{loc:Loc Ui_PauseAutomaticRoutines}" Width="420" MinWidth="360" SizeToContent="Height"
+    ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="Manual"
+    FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True"
+    FocusManager.FocusedElement="{Binding ElementName=Minutes}"
+    Background="{DynamicResource WindowBackgroundBrush}" Foreground="{DynamicResource TextBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
+            <StackPanel>
+                <TextBlock x:Name="Heading" Text="{loc:Loc Ui_PauseAutomaticRoutinesText}" TextWrapping="Wrap" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+                <TextBlock Text="{loc:Loc Ui_ManualControlsKeepWorkingAutomaticRoutinesResumeWhen}"
+                           TextWrapping="Wrap" Margin="0,0,0,16" />
+                <WrapPanel>
+                    <Label Content="{loc:Loc Ui_PauseFor}" Target="{Binding ElementName=Minutes}" VerticalAlignment="Center" Padding="0,0,10,0" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="Minutes" Width="80" MaxLength="8" TextChanged="Minutes_TextChanged" AutomationProperties.Name="{loc:Loc Ui_PauseDurationInMinutes}" />
+                        <TextBlock Text="{loc:Loc Ui_Minutes}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+                </WrapPanel>
+                <TextBlock x:Name="DurationHelp" Margin="0,8,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button x:Name="PauseButton" Content="{loc:Loc Ui_PauseText}" IsDefault="True" Click="Pause_Click" MinWidth="80" Margin="0,0,8,0" Style="{DynamicResource AppPrimaryButtonStyle}" />
+            <Button Content="{loc:Loc Ui_Cancel}" IsCancel="True" MinWidth="80" />
+        </StackPanel>
+    </Grid>
+</Window>

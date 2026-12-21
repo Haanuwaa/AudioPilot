@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="pt-BR">
+  <String Id="Language" Value="1046" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="Clique em Avançar para usar esta pasta ou em Alterar para escolher outra." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="Clique em Avançar para ver as opções de remoção do [ProductName] ou em Cancelar para sair sem fazer alterações." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}Remover [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Clique em Remover para escolher se deseja manter os dados salvos." />
+  <String Id="SwitchValueRange" Value="deve ser 0 ou 1, quando especificado." />
+  <String Id="InvalidDataFolder" Value="O AudioPilot não pôde verificar uma pasta segura e exclusiva para os dados. Para instalar, escolha uma pasta local vazia com permissão de gravação. Para desinstalar, mantenha os dados salvos." />
+  <String Id="LaunchRequire64Bit" Value="O [ProductName] requer uma versão compatível do Windows de 64 bits." />
+  <String Id="LaunchRequireWindows10" Value="O [ProductName] requer o Windows 10 versão 2004 (build 19041) ou posterior." />
+  <String Id="LaunchPerUserOnly" Value="O instalador do [ProductName] é por usuário e não permite a instalação para todos os usuários (ALLUSERS)." />
+  <String Id="ExitLaunchAudioPilot" Value="Iniciar AudioPilot" />
+  <String Id="SetupDialogTitle" Value="Instalação do [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Recursos opcionais" />
+  <String Id="CliOptionsDescription" Value="Escolha as opções adicionais de instalação." />
+  <String Id="CliOptionsDesktopShortcut" Value="Criar atalho na área de trabalho" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Criar atalhos no menu Iniciar" />
+  <String Id="CliOptionsAddToPath" Value="Adicionar a CLI do AudioPilot ao PATH (recomendado para automação)" />
+  <String Id="CliOptionsInfo" Value="Com a CLI no PATH, você pode executar 'AudioPilot.Cli.exe' em um novo terminal após a instalação. As opções valem apenas para sua conta do Windows. A desinstalação mantém configurações e logs, a menos que você opte por excluí-los." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}Remover [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="Escolha se deseja excluir os dados salvos do AudioPilot." />
+  <String Id="CleanUninstallBody" Value="Por padrão, a desinstalação preserva configurações, logs, backups, referências de dispositivos e posição da janela para uso em uma futura instalação." />
+  <String Id="CleanUninstallDeleteData" Value="Excluir também os dados salvos do AudioPilot" />
+  <String Id="CleanUninstallWarning" Value="Exclui configurações, backups, logs locais, referências de dispositivos e posição da janela do usuário atual do Windows. Não é possível desfazer esta ação." />
+  <String Id="CloseRunningDescription" Value="O [ProductName] está em execução. Feche-o antes de continuar a instalação." />
+  <String Id="DowngradeErrorMessage" Value="Uma versão mais recente do [ProductName] já está instalada." />
+  <String Id="SameVersionErrorMessage" Value="Esta versão do [ProductName] já está instalada. Desinstale a cópia atual antes de instalar outro pacote com a mesma versão." />
+  <String Id="UninstallShortcutName" Value="Desinstalar AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="Desinstalar AudioPilot e excluir configurações" />
+  <String Id="CleanUninstallShortcutDescription" Value="Desinstalar AudioPilot e excluir configurações, logs e backups" />
+  <String Id="CliPathFeatureTitle" Value="Adicionar CLI ao PATH" />
+  <String Id="CliPathFeatureDescription" Value="Adicionar a CLI do AudioPilot à variável de ambiente PATH do usuário" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="&amp;Pasta:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Voltar" />
+</WixLocalization>

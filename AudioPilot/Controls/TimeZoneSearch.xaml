@@ -1,0 +1,26 @@
+<UserControl x:Class="AudioPilot.Controls.TimeZoneSearch"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    Focusable="False" IsTabStop="False">
+    <DockPanel>
+        <TextBox x:Name="Query" DockPanel.Dock="Top" Margin="4" Height="30" MaxLength="120"
+                 VerticalContentAlignment="Center" TextChanged="QueryChanged"
+                 b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_SearchTimeZones}"
+                 b:TextBoxPlaceholderBehavior.ShowWhileFocused="True"
+                 AutomationProperties.Name="{loc:Loc Ui_SearchTimeZones}" />
+        <Grid>
+            <ContentPresenter x:Name="Original" />
+            <!-- Limit row creation while typing. The unfiltered list keeps the full dropdown height. -->
+            <ListBox x:Name="Matches" MaxHeight="250" Visibility="Collapsed" Background="Transparent" BorderThickness="0"
+                     AutomationProperties.Name="{loc:Loc Ui_SearchTimeZones}" IsTextSearchEnabled="False"
+                     ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True"
+                     VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.CacheLength="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     PreviewMouseLeftButtonUp="ChooseResult" />
+            <TextBlock x:Name="Empty" Visibility="Collapsed" Margin="8" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedTextBrush}" Text="{loc:Loc Settings_FindNoMatches}" />
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "AudioPilot",
+    "version": "1.0.2",
+    "description": "__MSG_description__",
+    "default_locale": "en",
+    "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" },
+    "incognito": "not_allowed",
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "AudioPilot"
+    },
+    "commands": {
+        "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+Y" } }
+    },
+    "permissions": ["activeTab", "scripting", "nativeMessaging", "alarms"],
+    "optional_host_permissions": ["https://*/*", "http://*/*"],
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5f1ItU3ypVs9GegscnzDQ8k6yYFAH9D/KI29KWg/gXX6tMA+tBNpsFG5Wxtn7JsbnKKAZwHrx0cV3Ow2SnW5ehUeJ6s98jLtfS+uZJ7OH3yuA+cJ9BNvfh48G0i4rs1zt81Dw4iOrVgsejoMpBwckuZ5r1oFQg19ZqPfLWhnkMuga0c/TkhLytsdu9yEw43ALdtJHB2xzsp4sD68Gh3yXwQE6j80LhY72t3Modo0azsrGZMfvjaMpdnk5B3/7r9VEU7ANV7HgOr3uu4Mfv24zGN+/EMidaFQygo+IFjqUCvPvEyX9ov2KJjxNWsDbCZ8agZPccEDXkKaxhvN5GRPTQIDAQAB"
+}

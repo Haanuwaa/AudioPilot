@@ -1,0 +1,69 @@
+<UserControl x:Class="AudioPilot.Controls.BrowserConnectionPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    Loaded="OnLoaded">
+    <StackPanel>
+        <Expander x:Name="Connection" Visibility="Collapsed" Style="{DynamicResource SettingsExpanderStyle}"
+                  AutomationProperties.Name="{loc:Loc Browser_Connection}">
+            <Expander.Header>
+                <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="{loc:Loc Browser_Connection}" />
+            </Expander.Header>
+            <StackPanel>
+                <StackPanel AutomationProperties.LiveSetting="Polite">
+                    <TextBlock x:Name="Off" Foreground="{DynamicResource MutedTextBrush}" Text="{loc:Loc Browser_Off}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="Waiting" Text="{loc:Loc Browser_Waiting}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="ElevationWarning" Visibility="Collapsed" Foreground="{DynamicResource DialogWarningBrush}"
+                               Text="{loc:Loc Browser_Elevated}" TextWrapping="Wrap" Margin="0,5,0,0" />
+                    <TextBlock x:Name="Connected" Foreground="{DynamicResource AccentTextBrush}" Text="{loc:Loc Browser_Connected}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="Incomplete" Text="{loc:Loc Browser_Incomplete}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="Conflict" Text="{loc:Loc Browser_Conflict}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="Failed" Text="{loc:Loc Browser_Failed}" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock x:Name="Consent" TextWrapping="Wrap" Margin="0,5,0,0" Text="{loc:Loc Browser_Consent}" />
+                <StackPanel x:Name="Setup" Margin="0,5,0,0">
+                    <TextBlock x:Name="Instructions" TextWrapping="Wrap" Text="{loc:Loc Browser_Setup}"
+                               Foreground="{DynamicResource MutedTextBrush}" />
+                    <WrapPanel Margin="0,2,0,0">
+                        <TextBlock x:Name="ChromiumLink" Margin="0,2,14,2">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Browser_StoreHelp}" />
+                            </i:Interaction.Behaviors>
+                            <Hyperlink x:Name="ChromiumStore" Style="{DynamicResource SettingsLinkStyle}"
+                                       AutomationProperties.Name="Chrome"
+                                       AutomationProperties.HelpText="{loc:Loc Browser_StoreHelp}"
+                                       PreviewKeyDown="LinkKeyDown" Click="OpenExtensionLink">Chrome</Hyperlink>
+                        </TextBlock>
+                        <TextBlock x:Name="FirefoxLink" Margin="0,2,14,2">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Browser_StoreHelp}" />
+                            </i:Interaction.Behaviors>
+                            <Hyperlink x:Name="FirefoxStore" Style="{DynamicResource SettingsLinkStyle}"
+                                       AutomationProperties.Name="Firefox"
+                                       AutomationProperties.HelpText="{loc:Loc Browser_StoreHelp}"
+                                       PreviewKeyDown="LinkKeyDown" Click="OpenExtensionLink">Firefox</Hyperlink>
+                        </TextBlock>
+                        <TextBlock x:Name="PrivacyLink" Margin="0,2,0,2">
+                            <Hyperlink x:Name="Privacy" AutomationProperties.Name="{loc:Loc Browser_Privacy}" Style="{DynamicResource SettingsLinkStyle}"
+                                       PreviewKeyDown="LinkKeyDown" Click="OpenExtensionLink"><Run Text="{loc:Loc Browser_Privacy}" /></Hyperlink>
+                        </TextBlock>
+                    </WrapPanel>
+                    <TextBlock x:Name="LinkError" Visibility="Collapsed" Text="{loc:Loc Ui_AboutLinkCouldNotBeOpened}"
+                               TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Margin="0,4,0,0" />
+                </StackPanel>
+                <TextBlock x:Name="Permissions" TextWrapping="Wrap" Margin="0,5,0,0" Text="{loc:Loc Browser_Permissions}"
+                           Foreground="{DynamicResource MutedTextBrush}" />
+                <WrapPanel Margin="0,4,0,0">
+                    <Button x:Name="EnableButton" Content="{loc:Loc Browser_Enable}" Click="ChangeConnection" Margin="0,3,6,0" />
+                    <Button x:Name="DisableButton" Content="{loc:Loc Browser_Disable}" Click="ChangeConnection" Margin="0,3,6,0"
+                            AutomationProperties.HelpText="{loc:Loc Browser_Permissions}" />
+                    <Button x:Name="RefreshButton" Content="{loc:Loc Ui_Refresh}" Click="ChangeConnection" Margin="0,3,0,0" />
+                </WrapPanel>
+            </StackPanel>
+        </Expander>
+        <controls:BrowserPlayerPanel x:Name="Players" />
+    </StackPanel>
+</UserControl>

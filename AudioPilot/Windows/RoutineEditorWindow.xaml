@@ -1,0 +1,2214 @@
+<Window
+    x:Class="AudioPilot.RoutineEditorWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    xmlns:h="clr-namespace:AudioPilot.Helpers"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    xmlns:models="clr-namespace:AudioPilot.Models;assembly=AudioPilot.Core"
+    Title="{loc:Loc Ui_RoutineEditor}"
+    Width="880"
+    Height="720"
+    MinWidth="440"
+    MinHeight="480"
+    Background="{DynamicResource WindowBackgroundBrush}"
+    FocusManager.FocusedElement="{Binding ElementName=RoutineNameTextBox}"
+    FontFamily="Segoe UI"
+    FontSize="13"
+    Foreground="{DynamicResource TextBrush}"
+    ResizeMode="CanResizeWithGrip"
+    UseLayoutRounding="True"
+    WindowStartupLocation="Manual">
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Help" Executed="OpenHelp_Executed" />
+        <CommandBinding Command="ApplicationCommands.Save" CanExecute="ApplyDraft_CanExecute" Executed="Save_Click" />
+    </Window.CommandBindings>
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="ApplicationCommands.Help" />
+        <KeyBinding Key="S" Modifiers="Control" Command="ApplicationCommands.Save" />
+    </Window.InputBindings>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/AudioPilot;component/Themes/RoutineEditorResources.xaml" />
+                <ResourceDictionary Source="/AudioPilot;component/Themes/RoutineStatusIcons.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="TargetDeviceTemplate">
+                <TextBlock Text="{loc:LocBinding ChoiceLabel}" TextTrimming="CharacterEllipsis" TextWrapping="{DynamicResource DeviceChoiceWrapping}" />
+            </DataTemplate>
+            <DataTemplate x:Key="ReadinessDescriptionTemplate">
+                <Grid Margin="0,2,0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Path Tag="{Binding Indicator, Mode=OneTime}" Style="{StaticResource RoutineStatusIcon}" Margin="0,0,3,0" VerticalAlignment="Top" />
+                    <TextBlock x:Name="PreviewBullet" Text="•" Foreground="{DynamicResource MutedTextBrush}" Visibility="Collapsed" />
+                    <TextBlock
+                        x:Name="CheckDescription"
+                        Grid.Column="1"
+                        FontSize="12"
+                        Foreground="{DynamicResource TextBrush}"
+                        Text="{loc:LocBinding DescriptionPresentation, OneTime=True}"
+                        TextWrapping="Wrap" />
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Status, Mode=OneTime}" Value="preview">
+                        <Setter TargetName="PreviewBullet" Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Status, Mode=OneTime}" Value="preview-heading">
+                        <Setter TargetName="CheckDescription" Property="Grid.Column" Value="0" />
+                        <Setter TargetName="CheckDescription" Property="Grid.ColumnSpan" Value="2" />
+                        <Setter TargetName="CheckDescription" Property="FontWeight" Value="SemiBold" />
+                        <Setter TargetName="CheckDescription" Property="Margin" Value="0,4,0,0" />
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <DataTemplate x:Key="ValidationIssueTemplate">
+                <Button
+                    AutomationProperties.HelpText="{loc:Loc Routine_ValidationJumpHelp}"
+                    AutomationProperties.Name="{loc:LocBinding MessagePresentation, OneTime=True}"
+                    Click="ValidationIssue_Click"
+                    Style="{StaticResource RoutineValidationLinkButtonStyle}">
+                    <i:Interaction.Behaviors>
+                        <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ValidationJumpHelp}" />
+                    </i:Interaction.Behaviors>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Margin="4,0,0,0" FontWeight="Bold" Text="›" />
+                        <TextBlock FontSize="12" Text="{loc:LocBinding MessagePresentation, OneTime=True}" TextWrapping="Wrap" />
+                    </DockPanel>
+                </Button>
+            </DataTemplate>
+            <DataTemplate x:Key="ReadinessLinkTemplate">
+                <Button
+                    HorizontalAlignment="Stretch"
+                    AutomationProperties.HelpText="{loc:Loc Routine_ValidationJumpHelp}"
+                    AutomationProperties.Name="{loc:LocBinding DescriptionPresentation, OneTime=True}"
+                    Click="ReadinessIssue_Click"
+                    Style="{StaticResource RoutineValidationLinkButtonStyle}">
+                    <i:Interaction.Behaviors>
+                        <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ValidationJumpHelp}" />
+                    </i:Interaction.Behaviors>
+                    <DockPanel>
+                        <Path Tag="{Binding Indicator, Mode=OneTime}" Style="{StaticResource RoutineStatusIcon}" Margin="0,0,3,0" VerticalAlignment="Top" />
+                        <TextBlock DockPanel.Dock="Right" Margin="4,0,0,0" FontWeight="Bold" Text="›" />
+                        <TextBlock FontSize="12" Text="{loc:LocBinding DescriptionPresentation, OneTime=True}" TextWrapping="Wrap" />
+                    </DockPanel>
+                </Button>
+            </DataTemplate>
+            <Style x:Key="ReadinessCheckStyle" TargetType="ContentPresenter">
+                <Setter Property="ContentTemplate" Value="{StaticResource ReadinessDescriptionTemplate}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding CanNavigate, Mode=OneTime}" Value="True">
+                        <Setter Property="ContentTemplate" Value="{StaticResource ReadinessLinkTemplate}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <!-- Windows can clamp the dialog below MinHeight on a scaled display.
+         Keep the form bounded so its own scrollbar still works in the fallback viewport. -->
+    <ScrollViewer x:Name="EditorViewport" Margin="16" VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled" IsTabStop="False">
+    <Grid x:Name="EditorRootGrid" Style="{StaticResource WindowViewportContent}"
+          MinHeight="396" SizeChanged="RoutineEditorWindow_SizeChanged">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header: Title, Enabled toggle, Routine Name, Section Navigation -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <Grid Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock
+                        FontSize="19"
+                        FontWeight="Bold"
+                        Text="{loc:Loc Ui_RoutineEditor}" />
+                    <TextBlock
+                        x:Name="EditorIntroduction"
+                        Margin="0,2,0,0"
+                        Foreground="{DynamicResource MutedTextBrush}"
+                        Text="{loc:Loc Ui_ChooseAudioActionsThenWhenThisRoutineShould}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <CheckBox
+                    x:Name="RoutineEnabledCheckBox"
+                    Grid.Column="1"
+                    Margin="12,0,0,0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.HelpText="{loc:Loc Routine_EnabledToggleHelp}"
+                    Content="{loc:Loc Routine_EnabledToggle}"
+                    IsChecked="{Binding Enabled, Mode=TwoWay}">
+                    <i:Interaction.Behaviors>
+                        <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_EnabledToggleHelp}" />
+                    </i:Interaction.Behaviors>
+                </CheckBox>
+            </Grid>
+
+            <Grid Margin="0,0,0,8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{loc:Loc Ui_RoutineName}" />
+                    <TextBlock
+                        x:Name="RoutineNameRemainingText"
+                        Grid.Column="1"
+                        Foreground="{DynamicResource MutedTextBrush}"
+                        Text="{loc:LocBinding RoutineNameCharactersRemainingText}" />
+                </Grid>
+                <TextBox
+                    x:Name="RoutineNameTextBox"
+                    Grid.Row="1"
+                    Height="32"
+                    AutomationProperties.Name="{loc:Loc Ui_RoutineName}"
+                    MaxLength="{x:Static models:AudioRoutine.MaxNameLength}"
+                    Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </Grid>
+
+            <!-- Quick Starter Templates (new routines only, dismissible) -->
+            <Border
+                x:Name="StarterTemplatesBar"
+                Margin="0,0,0,8"
+                Padding="8,6"
+                Background="{DynamicResource PanelBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Visibility="{Binding ShowStarterTemplates, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
+                        <TextBlock
+                            x:Name="QuickStartLabel"
+                            Margin="0,0,8,0"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{loc:Loc Routine_StarterTemplatesLabel}" />
+                        <StackPanel x:Name="StarterShortcuts" Orientation="Horizontal">
+                            <Button
+                                x:Name="TemplateGamingButton"
+                                Height="26"
+                                Margin="0,2,6,2"
+                                Padding="8,2"
+                                Click="StartFromPreset_Click" Tag="SteamBigPicture"
+                                Content="{loc:Loc Routine_TemplateGaming}"
+                                FontSize="12" />
+                            <Button
+                                x:Name="TemplateWorkButton"
+                                Height="26"
+                                Margin="0,2,6,2"
+                                Padding="8,2"
+                                Click="StartFromPreset_Click" Tag="WorkCalls"
+                                Content="{loc:Loc Routine_TemplateWork}"
+                                FontSize="12" />
+                            <Button
+                                x:Name="TemplateNightButton"
+                                Height="26"
+                                Margin="0,2,6,2"
+                                Padding="8,2"
+                                Click="StartFromPreset_Click" Tag="NightVolume"
+                                Content="{loc:Loc Routine_TemplateNight}"
+                                AutomationProperties.HelpText="{loc:Loc Routine_NightStarterHelp}"
+                                FontSize="12">
+                                <i:Interaction.Behaviors>
+                                    <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_NightStarterHelp}" />
+                                </i:Interaction.Behaviors>
+                            </Button>
+                            <Button
+                                x:Name="TemplatePerAppButton"
+                                Height="26"
+                                Margin="0,2,0,2"
+                                Padding="8,2"
+                                Click="StartFromPreset_Click" Tag="PerAppRouting"
+                                Content="{loc:Loc Routine_TemplatePerApp}"
+                                FontSize="12" />
+                        </StackPanel>
+                        <Button
+                            x:Name="MoreStartersButton"
+                            Height="26"
+                            Margin="6,2,0,2"
+                            Padding="8,2"
+                            AutomationProperties.Name="{loc:Loc Routine_TemplateMenu}"
+                            Click="MoreStarters_Click"
+                            FontSize="12">
+                            <Button.ContextMenu>
+                                <ContextMenu Placement="Bottom" Style="{DynamicResource AppContextMenuStyle}">
+                                    <MenuItem x:Name="StarterGamingItem" Icon="{StaticResource AppMenuGamepadIcon}" Header="{loc:Loc Routine_TemplateGaming}" Click="StartFromPreset_Click" Tag="SteamBigPicture"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem x:Name="StarterWorkItem" Icon="{StaticResource AppMenuHeadsetIcon}" Header="{loc:Loc Routine_TemplateWork}" Click="StartFromPreset_Click" Tag="WorkCalls"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem x:Name="StarterNightItem" Icon="{StaticResource AppMenuMoonIcon}" Header="{loc:Loc Routine_TemplateNight}" Click="StartFromPreset_Click" Tag="NightVolume"
+                                              AutomationProperties.HelpText="{loc:Loc Routine_NightStarterHelp}" Style="{DynamicResource AppContextMenuItemStyle}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_NightStarterHelp}" />
+                                        </i:Interaction.Behaviors>
+                                    </MenuItem>
+                                    <MenuItem x:Name="StarterPerAppItem" Icon="{StaticResource AppMenuRoutingIcon}" Header="{loc:Loc Routine_TemplatePerApp}" Click="StartFromPreset_Click" Tag="PerAppRouting"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <Separator x:Name="StarterSeparator" Style="{DynamicResource AppContextMenuSeparatorStyle}" />
+                                    <MenuItem Header="{loc:Loc Preset_Call}" Tag="Call" Icon="{StaticResource AppMenuDuckingIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem Header="{loc:Loc Routine_TemplateConversation}" Tag="Conversation" Icon="{StaticResource AppMenuHeadsetIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem Header="{loc:Loc Routine_TemplateSpeaking}" Tag="Speaking" Icon="{StaticResource AppMenuInputIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem Header="{loc:Loc Preset_Headset}" Tag="Headset" Icon="{StaticResource AppMenuHeadphonesIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem Header="{loc:Loc Preset_HeadsetDisconnected}" Tag="HeadsetDisconnected" Icon="{StaticResource AppMenuHeadphonesDisconnectedIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem Header="{loc:Loc Preset_MuteOnLock}" Tag="MuteOnLock" Icon="{StaticResource AppMenuInputMutedIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                    <MenuItem Header="{loc:Loc Preset_Night}" Tag="Night" Icon="{StaticResource AppMenuClockIcon}" Click="StartFromPreset_Click"
+                                              Style="{DynamicResource AppContextMenuItemStyle}" />
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                        <Button
+                            x:Name="ImportPresetButton"
+                            Height="26"
+                            Margin="6,2,0,2"
+                            Padding="8,2"
+                            Click="StartFromPreset_Click"
+                            Content="{loc:Loc Preset_Import}"
+                            FontSize="12"
+                            Tag="ImportRoutine" />
+                    </WrapPanel>
+                    <Button
+                        x:Name="DismissStarterTemplatesButton"
+                        Grid.Column="1"
+                        Width="24"
+                        Height="24"
+                        Margin="6,0,0,0"
+                        Padding="0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{loc:Loc Routine_DismissTemplates}"
+                        Click="DismissStarterTemplates_Click">
+                        <i:Interaction.Behaviors>
+                            <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_DismissTemplates}" />
+                        </i:Interaction.Behaviors>
+                        <Path
+                            Width="8"
+                            Height="8"
+                            Data="{x:Static controls:AppMenuGlyphs.Close}"
+                            Focusable="False"
+                            IsHitTestVisible="False"
+                            Stretch="Uniform"
+                            Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                            StrokeEndLineCap="Round"
+                            StrokeStartLineCap="Round"
+                            StrokeThickness="1.5" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <WrapPanel x:Name="SectionTabsPanel" Orientation="Horizontal">
+                <RadioButton
+                    x:Name="ActionsSectionTab"
+                    GroupName="RoutineEditorSections"
+                    IsChecked="{Binding IsActionsSectionSelected, Mode=TwoWay}"
+                    Style="{StaticResource RoutineSectionTabButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{loc:Loc Routine_SectionActions}" />
+                        <TextBlock
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="11"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{Binding ConfiguredActionsCount, StringFormat=({0})}" />
+                        <Ellipse
+                            Width="6"
+                            Height="6"
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource DialogWarningBrush}"
+                            Visibility="{Binding HasActionsValidationIssue, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton
+                    x:Name="TriggersSectionTab"
+                    GroupName="RoutineEditorSections"
+                    IsChecked="{Binding IsTriggersSectionSelected, Mode=TwoWay}"
+                    Style="{StaticResource RoutineSectionTabButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{loc:Loc Routine_SectionTriggers}" />
+                        <TextBlock
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="11"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{Binding ConfiguredTriggersCount, StringFormat=({0})}" />
+                        <Ellipse
+                            Width="6"
+                            Height="6"
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource DialogWarningBrush}"
+                            Visibility="{Binding HasTriggersValidationIssue, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton
+                    x:Name="ConditionsSectionTab"
+                    GroupName="RoutineEditorSections"
+                    IsChecked="{Binding IsConditionsSectionSelected, Mode=TwoWay}"
+                    Style="{StaticResource RoutineSectionTabButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{loc:Loc Routine_SectionConditions}" />
+                        <TextBlock
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            FontSize="11"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{Binding ConfiguredConditionsCount, StringFormat=({0})}" />
+                        <Ellipse
+                            Width="6"
+                            Height="6"
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource DialogWarningBrush}"
+                            Visibility="{Binding HasConditionsValidationIssue, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </RadioButton>
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- Main 2-Pane Workspace -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="PreviewRailSpacerColumn" Width="14" />
+                <ColumnDefinition x:Name="PreviewRailColumn" Width="300" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Pane: Active Section Form -->
+            <ScrollViewer
+                x:Name="RoutineEditorScrollViewer"
+                Grid.Column="0"
+                CanContentScroll="False"
+                HorizontalScrollBarVisibility="Disabled"
+                VerticalScrollBarVisibility="Auto">
+                <i:Interaction.Behaviors>
+                    <b:KeyboardFocusScrollBehavior />
+                    <b:KeepScrollOnLanguageChangeBehavior />
+                </i:Interaction.Behaviors>
+                <StackPanel Margin="0,0,10,0">
+
+                    <!-- SECTION 1: ACTIONS -->
+                    <StackPanel x:Name="ActionsSectionPanel" Visibility="{Binding IsActionsSectionSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Text="{loc:Loc Ui_RouteDevicesFor}"
+                                TextWrapping="Wrap" />
+                            <Button
+                                x:Name="CaptureCurrentSetupButton"
+                                Grid.Column="1"
+                                Height="28"
+                                Padding="10,2"
+                                AutomationProperties.HelpText="{loc:Loc Routine_CaptureCurrentSetupHelp}"
+                                Click="CaptureCurrentSetup_Click"
+                                Content="{loc:Loc Routine_CaptureCurrentSetup}"
+                                FontSize="12"
+                                Visibility="{Binding CanCaptureCurrentAudioSetup, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <i:Interaction.Behaviors>
+                                    <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_CaptureCurrentSetupHelp}" />
+                                </i:Interaction.Behaviors>
+                            </Button>
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="CaptureSetupFeedbackText"
+                            Margin="0,-4,0,10"
+                            FontSize="12"
+                            Text="{loc:LocBinding CaptureSetupFeedback}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HasCaptureSetupFeedback, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource DialogSuccessBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCaptureSetupFeedbackError}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource DialogWarningBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                        <!-- Routing Scope -->
+                        <StackPanel Margin="0,0,0,6">
+                            <WrapPanel Orientation="Horizontal">
+                                <RadioButton
+                                    x:Name="SystemRoutingOption"
+                                    Margin="0,0,8,4"
+                                    Click="SystemRoutingOption_Click"
+                                    Content="{loc:Loc Ui_SystemDefaults}"
+                                    GroupName="RoutineRoutingScope"
+                                    IsChecked="{Binding IsSystemRouting, Mode=OneWay}"
+                                    Style="{StaticResource RoutineScopeToggleStyle}" />
+                                <RadioButton
+                                    x:Name="ApplicationRoutingOption"
+                                    Margin="0,0,0,4"
+                                    h:AppHelp.Topic="ApplicationRouting"
+                                    Click="ApplicationRoutingOption_Click"
+                                    Content="{loc:Loc Ui_AnApplication}"
+                                    GroupName="RoutineRoutingScope"
+                                    IsChecked="{Binding RouteToApplication, Mode=OneWay}"
+                                    Style="{StaticResource RoutineScopeToggleStyle}" />
+                            </WrapPanel>
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                FontSize="12"
+                                Foreground="{DynamicResource DialogWarningBrush}"
+                                Text="{loc:Loc Routine_ClearedCommsForAppRouting}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding ClearedCommunicationsForAppRouting, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Foreground="{DynamicResource MutedTextBrush}"
+                                Text="{loc:Loc Routine_PerAppScopeHelp}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding RouteToApplication, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            <StackPanel Margin="0,8,0,0" Visibility="{Binding RouteToApplication, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_TargetApplicationExePathOrAUMID}" />
+                                <controls:AppTargetPickerControl
+                                    x:Name="RoutingTargetApplicationPicker"
+                                    BrowseAutomationName="{loc:Loc Ui_BrowseRoutingTargetApplication}"
+                                    BrowseRequested="RoutingTargetApp_BrowseRequested"
+                                    ButtonRowTopMargin="0,12,0,0"
+                                    HasResolvedApp="{Binding HasResolvedRoutingApplication, Mode=OneWay}"
+                                    InputAutomationName="{loc:Loc Ui_RoutingTargetApplication}"
+                                    InputHelpText="{loc:Loc Ui_PasteAFullExePathOrPackagedApp}"
+                                    PackagedAppRequested="RoutingTargetApp_PackagedAppRequested"
+                                    PickAppAutomationName="{loc:Loc Ui_PickPackagedRoutingTargetApplication}"
+                                    PlaceholderText="{loc:Loc Ui_EGCAppsGameGameExe}"
+                                    ResolvedAppName="{Binding ResolvedRoutingApplicationName, Mode=OneWay}"
+                                    RunningAppRequested="RoutingTargetApp_RunningAppRequested"
+                                    RunningAppsAutomationName="{loc:Loc Ui_SelectRunningApp}"
+                                    TargetPath="{Binding TargetAppPath, Mode=TwoWay}" />
+                                <TextBlock
+                                    Margin="0,4,0,0"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_TheAppMustBeRunning}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Playback & Recording Targets -->
+                        <StackPanel Margin="0,0,0,8">
+                            <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_PlaybackTarget}" />
+                            <ComboBox
+                                x:Name="OutputDeviceBox"
+                                Height="32"
+                                AutomationProperties.Name="{loc:Loc Ui_OutputTarget}"
+                                ItemTemplate="{StaticResource TargetDeviceTemplate}"
+                                ItemsSource="{Binding OutputDevices}"
+                                SelectedIndex="{Binding SelectedOutputIndex, Mode=TwoWay}">
+                                <i:Interaction.Behaviors>
+                                    <b:TrimmedTextPopupBehavior />
+                                </i:Interaction.Behaviors>
+                            </ComboBox>
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Foreground="{DynamicResource DialogWarningBrush}"
+                                Text="{loc:Loc Ui_ThisDeviceIsUnavailableTheRoutineWillKeep}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding IsSelectedOutputUnavailable, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_MicrophoneTarget}" />
+                            <ComboBox
+                                x:Name="InputDeviceBox"
+                                Height="32"
+                                AutomationProperties.Name="{loc:Loc Ui_InputTarget}"
+                                ItemTemplate="{StaticResource TargetDeviceTemplate}"
+                                ItemsSource="{Binding InputDevices}"
+                                SelectedIndex="{Binding SelectedInputIndex, Mode=TwoWay}">
+                                <i:Interaction.Behaviors>
+                                    <b:TrimmedTextPopupBehavior />
+                                </i:Interaction.Behaviors>
+                            </ComboBox>
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Foreground="{DynamicResource DialogWarningBrush}"
+                                Text="{loc:Loc Ui_ThisDeviceIsUnavailableTheRoutineWillKeep}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding IsSelectedInputUnavailable, Converter={StaticResource BoolToVisibilityConverter}}" />
+                        </StackPanel>
+
+                        <!-- Communications Targets (hidden when per-app routing) -->
+                        <Expander
+                            x:Name="CommunicationsExpander"
+                            Margin="0,0,0,8"
+                            h:AppHelp.Topic="Routines"
+                            AutomationProperties.HelpText="{loc:Loc Ui_CommunicationsTargetsRequireSystemDefaultsRouting}"
+                            AutomationProperties.ItemStatus="{loc:LocBinding CommunicationsSummaryPresentation, Observe=CommunicationsSummary}"
+                            AutomationProperties.Name="{loc:Loc Ui_CommunicationsDevices}"
+                            IsEnabled="{Binding IsSystemRouting}"
+                            IsExpanded="{Binding IsCommunicationsExpanded, Mode=TwoWay}"
+                            Style="{StaticResource AppExpanderStyle}"
+                            Visibility="{Binding IsSystemRouting, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Expander.Header>
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="{loc:Loc Ui_CommunicationsDevices}" />
+                                    <Border Visibility="{Binding CanRoutePerApp, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource RoutineSectionSummaryStyle}" Text="{loc:LocBinding CommunicationsSummaryPresentation, Observe=CommunicationsSummary}">
+                                            <i:Interaction.Behaviors>
+                                                <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding CommunicationsSummaryPresentation, Observe=CommunicationsSummary}" />
+                                            </i:Interaction.Behaviors>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                            </Expander.Header>
+                            <StackPanel Margin="0,8,0,0">
+                                <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_CommunicationsPlayback}" />
+                                <ComboBox
+                                    x:Name="CommunicationsOutputBox"
+                                    Height="32"
+                                    Margin="0,0,0,8"
+                                    AutomationProperties.Name="{loc:Loc Ui_CommunicationsPlaybackTarget}"
+                                    ItemTemplate="{StaticResource TargetDeviceTemplate}"
+                                    ItemsSource="{Binding CommunicationsOutputDevices}"
+                                    SelectedIndex="{Binding SelectedCommunicationsOutputIndex, Mode=TwoWay}">
+                                    <i:Interaction.Behaviors>
+                                        <b:TrimmedTextPopupBehavior />
+                                    </i:Interaction.Behaviors>
+                                </ComboBox>
+                                <TextBlock
+                                    Margin="0,-4,0,8"
+                                    Foreground="{DynamicResource DialogWarningBrush}"
+                                    Text="{loc:Loc Ui_ThisDeviceIsUnavailableTheRoutineWillKeep}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding IsSelectedCommunicationsOutputUnavailable, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_CommunicationsMicrophone}" />
+                                <ComboBox
+                                    x:Name="CommunicationsInputBox"
+                                    Height="32"
+                                    AutomationProperties.Name="{loc:Loc Ui_CommunicationsMicrophoneTarget}"
+                                    ItemTemplate="{StaticResource TargetDeviceTemplate}"
+                                    ItemsSource="{Binding CommunicationsInputDevices}"
+                                    SelectedIndex="{Binding SelectedCommunicationsInputIndex, Mode=TwoWay}">
+                                    <i:Interaction.Behaviors>
+                                        <b:TrimmedTextPopupBehavior />
+                                    </i:Interaction.Behaviors>
+                                </ComboBox>
+                                <TextBlock
+                                    Margin="0,4,0,0"
+                                    Foreground="{DynamicResource DialogWarningBrush}"
+                                    Text="{loc:Loc Ui_ThisDeviceIsUnavailableTheRoutineWillKeep}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding IsSelectedCommunicationsInputUnavailable, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <TextBlock
+                                    Margin="0,8,0,0"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_VolumeAndMuteBelowApplyToTheMain}"
+                                    TextWrapping="Wrap">
+                                    <i:Interaction.Behaviors>
+                                        <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_CommunicationsDevicesRequireSystemDefaultsRoutingTheyDo}" />
+                                    </i:Interaction.Behaviors>
+                                </TextBlock>
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- Volume and Mute Targets -->
+                        <Expander
+                            x:Name="VolumeTargetsExpander"
+                            Margin="0,0,0,8"
+                            AutomationProperties.ItemStatus="{loc:LocBinding VolumeTargetsSummaryPresentation, Observe=VolumeTargetsSummary}"
+                            AutomationProperties.Name="{loc:Loc Routine_VolumeMuteAndMonitoring}"
+                            IsExpanded="{Binding IsVolumeTargetsExpanded, Mode=TwoWay}"
+                            Style="{StaticResource AppExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="{loc:Loc Routine_VolumeMuteAndMonitoring}" />
+                                    <Border Visibility="{Binding HasConfiguredVolumeTargets, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource RoutineSectionSummaryStyle}" Text="{loc:LocBinding VolumeTargetsSummaryPresentation, Observe=VolumeTargetsSummary}">
+                                            <i:Interaction.Behaviors>
+                                                <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding VolumeTargetsSummaryPresentation, Observe=VolumeTargetsSummary}" />
+                                            </i:Interaction.Behaviors>
+                                        </TextBlock>
+                                    </Border>
+                                </StackPanel>
+                            </Expander.Header>
+                            <StackPanel Margin="0,8,0,0">
+                                <!-- Per-App Playback Volume & Mute (only when Specific application routing is selected) -->
+                                <StackPanel
+                                    x:Name="AppAudioTargetsPanel"
+                                    Margin="0,0,0,12"
+                                    Visibility="{Binding RouteToApplication, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock Margin="0,0,0,4" FontWeight="SemiBold" Text="{loc:Loc Routine_AppAudioHeading}" />
+                                    <TextBlock
+                                        Margin="0,0,0,8"
+                                        Foreground="{DynamicResource MutedTextBrush}"
+                                        Text="{loc:Loc Routine_AppAudioHelp}"
+                                        TextWrapping="Wrap" />
+                                    <CheckBox
+                                        x:Name="SetAppVolumeCheckBox"
+                                        Margin="0,0,0,4"
+                                        Content="{loc:Loc Routine_SetAppVolume}"
+                                        IsChecked="{Binding SetAppVolumeEnabled, Mode=TwoWay}" />
+                                    <Grid Margin="20,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Slider
+                                            x:Name="AppVolumeSlider"
+                                            Grid.Column="0"
+                                            Margin="0,0,10,0"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.Name="{loc:Loc Routine_AppVolumePercent}"
+                                            IsEnabled="{Binding SetAppVolumeEnabled}"
+                                            IsSnapToTickEnabled="True"
+                                            Maximum="100"
+                                            Minimum="0"
+                                            TickFrequency="1"
+                                            Value="{Binding AppVolumeSliderValue, Mode=TwoWay}" />
+                                        <TextBox
+                                            x:Name="AppVolumeTextBox"
+                                            Grid.Column="1"
+                                            Width="64"
+                                            MinWidth="64"
+                                            Height="30"
+                                            Padding="6,0"
+                                            VerticalContentAlignment="Center"
+                                            b:TextBoxPlaceholderBehavior.Text="50"
+                                            AutomationProperties.Name="{loc:Loc Routine_AppVolumePercent}"
+                                            InputScope="Number"
+                                            Text="{Binding AppVolumePercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <i:Interaction.Behaviors>
+                                                <b:NumericOnlyBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Margin="6,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Text="%" />
+                                    </Grid>
+                                    <StackPanel Margin="0,0,0,10">
+                                        <Label Padding="0,0,0,4" Content="{loc:Loc Routine_AppMute}" Target="{Binding ElementName=AppMuteActionBox}" />
+                                        <ComboBox
+                                            x:Name="AppMuteActionBox"
+                                            Height="32"
+                                            AutomationProperties.Name="{loc:Loc Routine_AppMuteAction}"
+                                            ItemsSource="{Binding MuteActions}"
+                                            SelectedValue="{Binding AppMuteAction, Mode=TwoWay}"
+                                            SelectedValuePath="Key">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{loc:LocBinding Value, Choice=True}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <Border
+                                        Height="1"
+                                        Margin="0,2,0,10"
+                                        Background="{DynamicResource BorderBrush}" />
+                                    <TextBlock Margin="0,0,0,2" FontWeight="SemiBold" Text="{loc:Loc Routine_DeviceAudioHeading}" />
+                                </StackPanel>
+
+                                <TextBlock
+                                    Margin="0,0,0,10"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_DeviceWideVolumeAndMuteUseTheSelected}"
+                                    TextWrapping="Wrap">
+                                    <i:Interaction.Behaviors>
+                                        <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_VolumeAndMuteAreIndependentTheseActionsAffect}" />
+                                    </i:Interaction.Behaviors>
+                                </TextBlock>
+
+                                <!-- Output Volume -->
+                                <CheckBox
+                                    x:Name="SetMasterVolumeCheckBox"
+                                    Margin="0,0,0,4"
+                                    Content="{loc:Loc Routine_SetOutputVolume}"
+                                    IsChecked="{Binding SetMasterVolumeEnabled, Mode=TwoWay}" />
+                                <Grid Margin="20,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Slider
+                                        x:Name="MasterVolumeSlider"
+                                        Grid.Column="0"
+                                        Margin="0,0,10,0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{loc:Loc Ui_MasterOutputLevelPercent}"
+                                        IsEnabled="{Binding SetMasterVolumeEnabled}"
+                                        IsSnapToTickEnabled="True"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        TickFrequency="1"
+                                        Value="{Binding MasterVolumeSliderValue, Mode=TwoWay}" />
+                                    <TextBox
+                                        x:Name="MasterVolumeTextBox"
+                                        Grid.Column="1"
+                                        Width="64"
+                                        MinWidth="64"
+                                        Height="30"
+                                        Padding="6,0"
+                                        VerticalContentAlignment="Center"
+                                        b:TextBoxPlaceholderBehavior.Text="50"
+                                        AutomationProperties.Name="{loc:Loc Ui_MasterOutputLevelPercent}"
+                                        InputScope="Number"
+                                        Text="{Binding MasterVolumePercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                        <i:Interaction.Behaviors>
+                                            <b:NumericOnlyBehavior />
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Text="%" />
+                                </Grid>
+
+                                <!-- Microphone Volume -->
+                                <CheckBox
+                                    x:Name="SetMicVolumeCheckBox"
+                                    Margin="0,0,0,4"
+                                    Content="{loc:Loc Routine_SetMicVolume}"
+                                    IsChecked="{Binding SetMicVolumeEnabled, Mode=TwoWay}" />
+                                <Grid Margin="20,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Slider
+                                        x:Name="MicVolumeSlider"
+                                        Grid.Column="0"
+                                        Margin="0,0,10,0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{loc:Loc Ui_MicrophoneInputLevelPercent}"
+                                        IsEnabled="{Binding SetMicVolumeEnabled}"
+                                        IsSnapToTickEnabled="True"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        TickFrequency="1"
+                                        Value="{Binding MicVolumeSliderValue, Mode=TwoWay}" />
+                                    <TextBox
+                                        x:Name="MicVolumeTextBox"
+                                        Grid.Column="1"
+                                        Width="64"
+                                        MinWidth="64"
+                                        Height="30"
+                                        Padding="6,0"
+                                        VerticalContentAlignment="Center"
+                                        b:TextBoxPlaceholderBehavior.Text="50"
+                                        AutomationProperties.Name="{loc:Loc Ui_MicrophoneInputLevelPercent}"
+                                        InputScope="Number"
+                                        Text="{Binding MicVolumePercentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                        <i:Interaction.Behaviors>
+                                            <b:NumericOnlyBehavior />
+                                        </i:Interaction.Behaviors>
+                                    </TextBox>
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Text="%" />
+                                </Grid>
+
+                                <StackPanel Margin="0,0,0,8">
+                                    <Label Padding="0,0,0,4" Content="{loc:Loc Ui_OutputMute}" Target="{Binding ElementName=OutputMuteActionBox}" />
+                                    <ComboBox
+                                        x:Name="OutputMuteActionBox"
+                                        Height="32"
+                                        AutomationProperties.Name="{loc:Loc Ui_RoutineOutputMuteAction}"
+                                        ItemsSource="{Binding MuteActions}"
+                                        SelectedValue="{Binding OutputMuteAction, Mode=TwoWay}"
+                                        SelectedValuePath="Key">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{loc:LocBinding Value, Choice=True}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,0,8">
+                                    <Label Padding="0,0,0,4" Content="{loc:Loc Ui_MicrophoneMute}" Target="{Binding ElementName=InputMuteActionBox}" />
+                                    <ComboBox
+                                        x:Name="InputMuteActionBox"
+                                        Height="32"
+                                        AutomationProperties.Name="{loc:Loc Ui_RoutineMicrophoneMuteAction}"
+                                        ItemsSource="{Binding MuteActions}"
+                                        SelectedValue="{Binding InputMuteAction, Mode=TwoWay}"
+                                        SelectedValuePath="Key">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{loc:LocBinding Value, Choice=True}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel>
+                                    <Label Padding="0,0,0,4" Content="{loc:Loc Routine_InputMonitoring}" Target="{Binding ElementName=InputMonitoringActionBox}" />
+                                    <ComboBox
+                                        x:Name="InputMonitoringActionBox"
+                                        Height="32"
+                                        AutomationProperties.Name="{loc:Loc Routine_InputMonitoringAction}"
+                                        ItemsSource="{Binding InputMonitoringActions}"
+                                        SelectedValue="{Binding InputMonitoringAction, Mode=TwoWay}"
+                                        SelectedValuePath="Key">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{loc:LocBinding Value, Choice=True}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+                                </StackPanel>
+                                <TextBlock
+                                    Margin="0,8,0,0"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_MicrophoneMuteActionsAreSkippedWhilePushTo}"
+                                    TextWrapping="Wrap" />
+
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- Per-app playback rules can be used with either routing scope. -->
+                        <Expander
+                            x:Name="AppAudioRulesExpander"
+                            Margin="0,0,0,8"
+                            AutomationProperties.Name="{loc:Loc Routine_AppAudioRulesHeading}"
+                            AutomationProperties.ItemStatus="{Binding AppAudioRuleCount}"
+                            AutomationProperties.HelpText="{loc:LocBinding PendingAppAudioRuleHint}"
+                            IsExpanded="{Binding IsAppAudioRulesExpanded, Mode=TwoWay}"
+                            Style="{StaticResource AppExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock
+                                            DockPanel.Dock="Right"
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            Foreground="{DynamicResource MutedTextBrush}"
+                                            Text="{Binding AppAudioRuleCount}" />
+                                        <TextBlock FontWeight="SemiBold" Text="{loc:Loc Routine_AppAudioRulesHeading}" TextWrapping="Wrap" />
+                                    </DockPanel>
+                                    <Border Visibility="{Binding HasPendingAppAudioRuleDraft, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <TextBlock Style="{StaticResource RoutineSectionSummaryStyle}" Text="{loc:LocBinding PendingAppAudioRuleHint}" TextWrapping="Wrap" />
+                                    </Border>
+                                </StackPanel>
+                            </Expander.Header>
+                            <StackPanel x:Name="AppAudioRulesPanel" Margin="0,8,0,0">
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Routine_AppAudioRulesHelp}"
+                                    TextWrapping="Wrap" />
+                                <ItemsControl
+                                    x:Name="AppAudioRulesList"
+                                    Margin="0,0,0,8"
+                                    ItemsSource="{Binding AppAudioRules}"
+                                    Visibility="{Binding HasAppAudioRules, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border
+                                                Margin="0,0,0,6"
+                                                Padding="8,6"
+                                                Background="{DynamicResource PanelBackgroundBrush}"
+                                                BorderBrush="{DynamicResource BorderBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="4">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                        <TextBlock FontWeight="SemiBold" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Foreground="{DynamicResource MutedTextBrush}" Text="{loc:LocBinding ActionSummaryPresentation, Observe=ActionSummary}" TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                    <Button
+                                                        Grid.Column="1"
+                                                        Margin="0,0,6,0"
+                                                        VerticalAlignment="Center"
+                                                        AutomationProperties.HelpText="{Binding DisplayName}"
+                                                        AutomationProperties.Name="{loc:Loc Ui_EditText}"
+                                                        Click="EditAppAudioRule_Click"
+                                                        Command="{Binding DataContext.EditAppAudioRuleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{loc:Loc Ui_EditText}" />
+                                                    <Button
+                                                        Grid.Column="2"
+                                                        VerticalAlignment="Center"
+                                                        AutomationProperties.HelpText="{Binding DisplayName}"
+                                                        AutomationProperties.Name="{loc:Loc Ui_RemoveText}"
+                                                        Command="{Binding DataContext.RemoveAppAudioRuleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"
+                                                        Content="{loc:Loc Ui_RemoveText}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <controls:AppTargetPickerControl
+                                    x:Name="AppAudioRuleTargetPicker"
+                                    BrowseAutomationName="{loc:Loc Routine_AppAudioRuleBrowse}"
+                                    BrowseRequested="AppAudioRule_BrowseRequested"
+                                    ButtonRowTopMargin="0,8,0,0"
+                                    HasResolvedApp="{Binding HasResolvedNewAppAudioRule, Mode=OneWay}"
+                                    InputAutomationName="{loc:Loc Routine_AppAudioRuleApp}"
+                                    InputHelpText="{loc:Loc Ui_PasteAFullExePathOrPackagedApp}"
+                                    PackagedAppRequested="AppAudioRule_PackagedAppRequested"
+                                    PickAppAutomationName="{loc:Loc Routine_AppAudioRulePickPackaged}"
+                                    PlaceholderText="{loc:Loc Ui_EGCAppsGameGameExe}"
+                                    ResolvedAppName="{Binding ResolvedNewAppAudioRuleName, Mode=OneWay}"
+                                    RunningAppRequested="AppAudioRule_RunningAppRequested"
+                                    RunningAppsAutomationName="{loc:Loc Ui_SelectRunningApp}"
+                                    TargetPath="{Binding NewAppAudioRulePath, Mode=TwoWay}" />
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="8" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <Label Padding="0,0,0,4" Target="{Binding ElementName=RuleOutputDeviceBox}" Content="{loc:Loc Ui_PlaybackTarget}" />
+                                        <ComboBox x:Name="RuleOutputDeviceBox" Height="32"
+                                                  AutomationProperties.Name="{loc:Loc Mixer_OutputDevice}"
+                                                  ItemTemplate="{StaticResource TargetDeviceTemplate}"
+                                                  ItemsSource="{Binding OutputDevices}"
+                                                  SelectedIndex="{Binding NewAppAudioRuleOutputIndex, Mode=TwoWay}">
+                                            <i:Interaction.Behaviors>
+                                                <b:TrimmedTextPopupBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <Label Padding="0,0,0,4" Target="{Binding ElementName=RuleInputDeviceBox}" Content="{loc:Loc Ui_MicrophoneTarget}" />
+                                        <ComboBox x:Name="RuleInputDeviceBox" Height="32"
+                                                  AutomationProperties.Name="{loc:Loc Mixer_InputDevice}"
+                                                  ItemTemplate="{StaticResource TargetDeviceTemplate}"
+                                                  ItemsSource="{Binding InputDevices}"
+                                                  SelectedIndex="{Binding NewAppAudioRuleInputIndex, Mode=TwoWay}">
+                                            <i:Interaction.Behaviors>
+                                                <b:TrimmedTextPopupBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </Grid>
+                                <CheckBox x:Name="RuleOnLaunchBox" Margin="0,8,0,0" HorizontalAlignment="Left"
+                                          Visibility="{Binding CanRouteOnLaunch, Converter={StaticResource BoolToVisibilityConverter}}"
+                                          IsChecked="{Binding NewAppAudioRuleRouteOnLaunch, Mode=TwoWay}"
+                                          AutomationProperties.Name="{loc:Loc Routine_RouteOnLaunch}">
+                                    <TextBlock Text="{loc:Loc Routine_RouteOnLaunch}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <WrapPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,6">
+                                        <Label Padding="0,0,6,0" VerticalAlignment="Center" Content="{loc:Loc Routine_AppAudioRuleVolumeLabel}" Target="{Binding ElementName=NewAppAudioRuleVolumeTextBox}" />
+                                        <TextBox
+                                            x:Name="NewAppAudioRuleVolumeTextBox"
+                                            Width="58"
+                                            MinWidth="58"
+                                            Height="30"
+                                            Padding="6,0"
+                                            VerticalContentAlignment="Center"
+                                            b:TextBoxPlaceholderBehavior.Text="20"
+                                            AutomationProperties.Name="{loc:Loc Routine_AppAudioRuleVolumeName}"
+                                            InputScope="Number"
+                                            Text="{Binding NewAppAudioRuleVolumeText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBox.InputBindings>
+                                                <KeyBinding Key="Return" Command="{Binding AddAppAudioRuleCommand}" />
+                                            </TextBox.InputBindings>
+                                            <i:Interaction.Behaviors>
+                                                <b:NumericOnlyBehavior />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                        <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" Text="%" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,6">
+                                        <Label Padding="0,0,6,0" VerticalAlignment="Center" Content="{loc:Loc Routine_AppAudioRuleMuteLabel}" Target="{Binding ElementName=NewAppAudioRuleMuteBox}" />
+                                        <ComboBox
+                                            x:Name="NewAppAudioRuleMuteBox"
+                                            MinWidth="136"
+                                            Height="30"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.Name="{loc:Loc Routine_AppAudioRuleMuteName}"
+                                            ItemsSource="{Binding MuteActions}"
+                                            SelectedValue="{Binding NewAppAudioRuleMuteAction, Mode=TwoWay}"
+                                            SelectedValuePath="Key">
+                                            <ComboBox.InputBindings>
+                                                <KeyBinding Key="Return" Command="{Binding AddAppAudioRuleCommand}" />
+                                            </ComboBox.InputBindings>
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{loc:LocBinding Value, Choice=True}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </WrapPanel>
+                                <WrapPanel Orientation="Horizontal">
+                                    <CheckBox Content="{loc:Loc Routine_Duck}" VerticalAlignment="Center" Margin="0,0,12,6"
+                                              IsChecked="{Binding NewAppAudioRuleDuck, Mode=TwoWay}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,12,6">
+                                        <Label Padding="0,0,6,0" VerticalAlignment="Center" Content="{loc:Loc Routine_Fade}" Target="{Binding ElementName=NewAppAudioRuleFadeBox}" />
+                                        <TextBox x:Name="NewAppAudioRuleFadeBox" Width="78" Height="30" MaxLength="24"
+                                                 Padding="6,0" VerticalContentAlignment="Center"
+                                                 b:TextBoxPlaceholderBehavior.Text="0"
+                                                 AutomationProperties.HelpText="{loc:Loc Routine_DurationHint}"
+                                                 AutomationProperties.Name="{loc:Loc Routine_Fade}"
+                                                 Text="{Binding NewAppAudioRuleFade, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBox.InputBindings>
+                                                <KeyBinding Key="Return" Command="{Binding AddAppAudioRuleCommand}" />
+                                            </TextBox.InputBindings>
+                                            <i:Interaction.Behaviors>
+                                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_DurationHint}" />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,12,6"
+                                                Visibility="{Binding RestorePreviousAudioOnDeactivate, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Label Padding="0,0,6,0" VerticalAlignment="Center" Content="{loc:Loc Routine_ReturnFade}" Target="{Binding ElementName=NewAppAudioRuleReturnFadeBox}" />
+                                        <TextBox x:Name="NewAppAudioRuleReturnFadeBox" Width="78" Height="30" MaxLength="24"
+                                                 Padding="6,0" VerticalContentAlignment="Center"
+                                                 b:TextBoxPlaceholderBehavior.Text="="
+                                                 AutomationProperties.Name="{loc:Loc Routine_ReturnFade}"
+                                                 AutomationProperties.HelpText="{loc:Loc Routine_ReturnFadeHint}"
+                                                 Text="{Binding NewAppAudioRuleReturnFade, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <TextBox.InputBindings>
+                                                <KeyBinding Key="Return" Command="{Binding AddAppAudioRuleCommand}" />
+                                            </TextBox.InputBindings>
+                                            <i:Interaction.Behaviors>
+                                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ReturnFadeHint}" />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button
+                                            x:Name="AddAppAudioRuleButton"
+                                            Height="30"
+                                            MinWidth="64"
+                                            Margin="0,0,6,6"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding AddAppAudioRuleCommand}"
+                                            Content="{loc:LocBinding AppAudioRuleSubmitLabel}" />
+                                        <Button
+                                            x:Name="CancelAppAudioRuleEditButton"
+                                            Height="30"
+                                            MinWidth="64"
+                                            Margin="0,0,0,6"
+                                            VerticalAlignment="Center"
+                                            Command="{Binding CancelAppAudioRuleEditCommand}"
+                                            Content="{loc:LocBinding AppAudioRuleCancelLabel}" />
+                                    </StackPanel>
+                                </WrapPanel>
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Foreground="{DynamicResource DialogWarningBrush}"
+                                    Text="{loc:LocBinding NewAppAudioRuleValidationMessage}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding HasNewAppAudioRuleValidationMessage, Converter={StaticResource BoolToVisibilityConverter}}" />
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- Feedback (Play sound after applying) -->
+                        <CheckBox
+                            x:Name="PlayCompletionSoundCheckBox"
+                            Margin="2,0,0,2"
+                            AutomationProperties.HelpText="{loc:Loc Routine_PlaySoundAfterApplyingHelp}"
+                            IsChecked="{Binding PlaySoundAfterApplying, Mode=TwoWay}">
+                            <TextBlock Text="{loc:Loc Routine_PlaySoundAfterApplying}" TextWrapping="Wrap" />
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_PlaySoundAfterApplyingHelp}" />
+                            </i:Interaction.Behaviors>
+                        </CheckBox>
+                    </StackPanel>
+
+                    <!-- SECTION 2: TRIGGERS & SHORTCUTS -->
+                    <StackPanel x:Name="TriggersSectionPanel" Visibility="{Binding IsTriggersSectionSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock
+                            Margin="0,0,0,8"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="{loc:Loc Ui_WhenItRuns}" />
+
+                        <!-- Automatic Triggers Card (with Inline Editor) -->
+                        <Border
+                            x:Name="AutomaticTriggersSection"
+                            Margin="0,0,0,10"
+                            Padding="10"
+                            Background="{DynamicResource PanelBackgroundBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <StackPanel>
+                                <TextBlock Margin="0,0,0,4" FontWeight="SemiBold" Text="{loc:Loc Ui_AutomaticTriggers}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_AnyTriggerCanStartTheRoutineManualShortcuts}"
+                                    TextWrapping="Wrap" />
+                                <ItemsControl
+                                    x:Name="AutomaticTriggersItems"
+                                    IsEnabled="{Binding CanSaveRoutine}"
+                                    ItemsSource="{Binding TriggerEntries}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border
+                                                Margin="0,0,0,8"
+                                                Padding="8"
+                                                Background="{DynamicResource WindowBackgroundBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="4"
+                                                MouseLeftButtonDown="TriggerRow_MouseLeftButtonDown">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsBeingEdited}" Value="True">
+                                                                <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <Grid>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock
+                                                        Margin="0,0,8,0"
+                                                        VerticalAlignment="Center"
+                                                        Text="{loc:LocBinding SummaryPresentation, Observe=Summary}"
+                                                        TextWrapping="Wrap" />
+                                                    <Button
+                                                        Grid.Column="1"
+                                                        Padding="8,4"
+                                                        AutomationProperties.HelpText="{loc:LocBinding SummaryPresentation, Observe=Summary}"
+                                                        AutomationProperties.Name="{loc:Loc Ui_EditTrigger}"
+                                                        Click="EditTrigger_Click"
+                                                        Content="{loc:Loc Ui_EditText}" />
+                                                    <Button
+                                                        Grid.Column="2"
+                                                        Margin="6,0,0,0"
+                                                        Padding="8,4"
+                                                        AutomationProperties.HelpText="{loc:LocBinding SummaryPresentation, Observe=Summary}"
+                                                        AutomationProperties.Name="{loc:Loc Ui_RemoveTrigger}"
+                                                        Click="RemoveTrigger_Click"
+                                                        Content="{loc:Loc Ui_RemoveText}" />
+                                                    <TextBlock
+                                                        Grid.Row="1"
+                                                        Grid.ColumnSpan="3"
+                                                        Margin="0,4,0,0"
+                                                        Foreground="{DynamicResource MutedTextBrush}"
+                                                        TextWrapping="Wrap">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding SpeechNoticeKey}" Value="Routine_SpeechPending">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                        <Setter Property="Text" Value="{loc:Loc Routine_SpeechPending}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding SpeechNoticeKey}" Value="Routine_SpeechUnavailable">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                        <Setter Property="Text" Value="{loc:Loc Routine_SpeechUnavailable}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_OptionalAddATriggerToRunThisRoutine}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding ShowTriggerEmptyState, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                <!-- Inline Trigger Editor Card -->
+                                <Border
+                                    x:Name="InlineTriggerEditorCard"
+                                    Margin="0,4,0,10"
+                                    Padding="12"
+                                    Background="{DynamicResource WindowBackgroundBrush}"
+                                    BorderBrush="{DynamicResource AccentBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Visibility="Collapsed">
+                                    <Border.Resources>
+                                        <!-- Reuse the panel between edits without binding its controls to a cleared draft. -->
+                                        <DataTemplate x:Key="TriggerEditorTemplate">
+                                            <controls:RoutineTriggerEditorPanel
+                                                BrowseApplicationRequested="InlineTrigger_BrowseRequested"
+                                                CancelRequested="InlineTrigger_CancelRequested"
+                                                ConfirmRequested="InlineTrigger_ConfirmRequested"
+                                                DataContext="{Binding ActiveTriggerDraft, TargetNullValue={x:Static BindingOperations.DisconnectedSource}}"
+                                                NetworkDropDownOpened="NetworkPicker_DropDownOpened"
+                                                PackagedApplicationRequested="InlineTrigger_PackagedAppRequested"
+                                                RunningApplicationRequested="InlineTrigger_RunningAppRequested"
+                                                ShowActionButtons="True" />
+                                        </DataTemplate>
+                                    </Border.Resources>
+                                </Border>
+
+                                <Button
+                                    x:Name="NewTriggerButton"
+                                    Margin="0,0,0,10"
+                                    Padding="10,4"
+                                    HorizontalAlignment="Left"
+                                    Click="AddTrigger_Click"
+                                    Content="{loc:Loc Ui_AddTrigger}"
+                                    IsEnabled="{Binding CanAddAutomaticTrigger}"
+                                    Visibility="{Binding CanSaveRoutine, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                <StackPanel
+                                    x:Name="TriggerDelayPanel"
+                                    Margin="0,0,0,10"
+                                    Visibility="{Binding HasAutomaticTriggers, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock Margin="0,0,0,4" Text="{loc:Loc Routine_TriggerDelayLabel}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_TriggerDelayHelp}" />
+                                        </i:Interaction.Behaviors>
+                                    </TextBlock>
+                                    <WrapPanel Orientation="Horizontal">
+                                        <TextBox
+                                            x:Name="TriggerDelayTextBox"
+                                            Width="78"
+                                            MinWidth="64"
+                                            Height="30" MaxLength="24"
+                                            Margin="0,2,8,2"
+                                            Padding="6,0"
+                                            VerticalContentAlignment="Center"
+                                            b:TextBoxPlaceholderBehavior.Text="0"
+                                            AutomationProperties.HelpText="{loc:Loc Routine_TriggerDelayHelp}"
+                                            AutomationProperties.Name="{loc:Loc Routine_TriggerDelaySecondsInput}"
+                                            Text="{Binding TriggerDelaySecondsText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                            <i:Interaction.Behaviors>
+                                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_TriggerDelayHelp}" />
+                                            </i:Interaction.Behaviors>
+                                        </TextBox>
+                                        <TextBlock
+                                            Margin="0,2,10,2"
+                                            VerticalAlignment="Center"
+                                            Foreground="{DynamicResource MutedTextBrush}"
+                                            Text="{loc:Loc Routine_TriggerDelayUnit}" />
+                                        <Button
+                                            x:Name="DelayPreset0Button"
+                                            Height="26"
+                                            Margin="0,2,4,2"
+                                            Padding="8,2"
+                                            AutomationProperties.Name="{loc:Loc Routine_DelayPreset0}"
+                                            Click="TriggerDelayPreset_Click"
+                                            Content="0s"
+                                            FontSize="12"
+                                            Tag="0" />
+                                        <Button
+                                            x:Name="DelayPreset2Button"
+                                            Height="26"
+                                            Margin="0,2,4,2"
+                                            Padding="8,2"
+                                            AutomationProperties.Name="{loc:Loc Routine_DelayPreset2}"
+                                            Click="TriggerDelayPreset_Click"
+                                            Content="2s"
+                                            FontSize="12"
+                                            Tag="2" />
+                                        <Button
+                                            x:Name="DelayPreset5Button"
+                                            Height="26"
+                                            Margin="0,2,4,2"
+                                            Padding="8,2"
+                                            AutomationProperties.Name="{loc:Loc Routine_DelayPreset5}"
+                                            Click="TriggerDelayPreset_Click"
+                                            Content="5s"
+                                            FontSize="12"
+                                            Tag="5" />
+                                        <Button
+                                            x:Name="DelayPreset10Button"
+                                            Height="26"
+                                            Margin="0,2,0,2"
+                                            Padding="8,2"
+                                            AutomationProperties.Name="{loc:Loc Routine_DelayPreset10}"
+                                            Click="TriggerDelayPreset_Click"
+                                            Content="10s"
+                                            FontSize="12"
+                                            Tag="10" />
+                                    </WrapPanel>
+                                </StackPanel>
+
+                                <StackPanel Visibility="{Binding IsStatefulTriggerSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <CheckBox x:Name="RestorePreviousAudioCheckBox" IsChecked="{Binding RestorePreviousAudioOnDeactivate, Mode=TwoWay}">
+                                        <TextBlock Text="{loc:Loc Ui_RestorePreviousAudioWhenThisRoutineDeactivates}" TextWrapping="Wrap" />
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_RestoresAffectedDefaultDevicesEndpointLevelsAndMute}" />
+                                        </i:Interaction.Behaviors>
+                                    </CheckBox>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Manual Shortcuts Card -->
+                        <Border
+                            x:Name="ManualShortcutsSection"
+                            Margin="0,0,0,12"
+                            Padding="10"
+                            Background="{DynamicResource PanelBackgroundBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <StackPanel>
+                                <TextBlock Margin="0,0,0,4" FontWeight="SemiBold" Text="{loc:Loc Ui_ManualShortcuts}" />
+                                <TextBlock
+                                    Margin="0,0,0,8"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Ui_ManualRoutineControlsHelp}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_RoutineHotkeyOptional}" />
+                                <controls:HotkeyCaptureBox
+                                    x:Name="RoutineHotkeyBox"
+                                    FieldHeight="32"
+                                    FieldName="{loc:Loc Ui_RoutineHotkey}"
+                                    Hotkey="{Binding EditorHotkey}" />
+                                <TextBlock
+                                    x:Name="HotkeyConflictWarningText"
+                                    Margin="0,6,0,0"
+                                    Foreground="{DynamicResource DialogWarningBrush}"
+                                    Text="{loc:LocBinding HotkeyConflictMessage}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{Binding HasHotkeyConflict, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                <CheckBox
+                                    Margin="0,10,0,10"
+                                    Content="{loc:Loc Ui_ShowThisRoutineInTheTrayMenu}"
+                                    IsChecked="{Binding ShowInTrayMenu, Mode=TwoWay}" />
+                                <Expander
+                                    x:Name="HotkeyCyclingExpander"
+                                    h:AppHelp.Topic="Routines"
+                                    AutomationProperties.ItemStatus="{loc:LocBinding HotkeyCyclingSummaryPresentation, Observe=HotkeyCyclingSummary}"
+                                    AutomationProperties.Name="{loc:Loc Ui_CycleRoutinesWithOneHotkey}"
+                                    IsExpanded="{Binding IsHotkeyCyclingExpanded, Mode=TwoWay}"
+                                    Style="{StaticResource AppExpanderStyle}">
+                                    <Expander.Header>
+                                        <StackPanel>
+                                            <TextBlock FontWeight="SemiBold" Text="{loc:Loc Ui_CycleRoutinesWithOneHotkey}" />
+                                            <TextBlock Style="{StaticResource RoutineSectionSummaryStyle}" Text="{loc:LocBinding HotkeyCyclingSummaryPresentation, Observe=HotkeyCyclingSummary}">
+                                                <i:Interaction.Behaviors>
+                                                    <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding HotkeyCyclingSummaryPresentation, Observe=HotkeyCyclingSummary}" />
+                                                </i:Interaction.Behaviors>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Expander.Header>
+                                    <StackPanel Margin="0,8,0,0">
+                                        <TextBlock
+                                            Margin="0,0,0,6"
+                                            Foreground="{DynamicResource MutedTextBrush}"
+                                            Text="{loc:Loc Ui_HotkeyCycleGroupOptional}"
+                                            TextWrapping="Wrap" />
+                                        <ComboBox
+                                            x:Name="HotkeyCycleGroupBox"
+                                            Height="32"
+                                            b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_TypeAGroupNameOrSelectOne}"
+                                            AutomationProperties.Name="{loc:Loc Ui_HotkeyCycleGroup}"
+                                            IsEditable="True"
+                                            ItemsSource="{Binding HotkeyCycleGroups}"
+                                            Text="{Binding HotkeyCycleGroup, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        <TextBlock
+                                            x:Name="HotkeyCycleGroupPreviewText"
+                                            Margin="0,6,0,0"
+                                            FontSize="12"
+                                            Foreground="{DynamicResource AccentTextBrush}"
+                                            Text="{loc:LocBinding HotkeyCycleGroupPreviewPresentation, Observe=HotkeyCycleGroup}"
+                                            TextWrapping="Wrap"
+                                            Visibility="{Binding HasHotkeyCycleGroupMembers, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- SECTION 3: CONDITIONS -->
+                    <StackPanel x:Name="ConditionsSectionPanel" Visibility="{Binding IsConditionsSectionSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <Expander
+                            x:Name="ConditionsExpander"
+                            Margin="0,0,0,12"
+                            h:AppHelp.Topic="RoutineConditions"
+                            AutomationProperties.ItemStatus="{loc:LocBinding ConditionsSummaryPresentation, Observe=ConditionsSummary}"
+                            AutomationProperties.Name="{loc:Loc Ui_OnlyWhenAllMustPass}"
+                            IsExpanded="{Binding IsConditionsExpanded, Mode=TwoWay}"
+                            Style="{StaticResource AppExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel>
+                                    <TextBlock FontWeight="SemiBold" Text="{loc:Loc Ui_OnlyWhenAllMustPass}" />
+                                    <TextBlock Style="{StaticResource RoutineSectionSummaryStyle}" Text="{loc:LocBinding ConditionsSummaryPresentation, Observe=ConditionsSummary}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding ConditionsSummaryPresentation, Observe=ConditionsSummary}" />
+                                        </i:Interaction.Behaviors>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Expander.Header>
+                            <StackPanel Margin="0,8,0,0">
+                                <StackPanel.Resources>
+                                    <DataTemplate x:Key="ConditionChoice">
+                                        <TextBlock Text="{loc:LocBinding ., Choice=True}" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </StackPanel.Resources>
+                                <TextBlock
+                                    Margin="0,0,0,10"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    Text="{loc:Loc Routine_ConditionsHint}"
+                                    TextWrapping="Wrap" />
+                                <CheckBox
+                                    x:Name="RequireTimeWindowBox"
+                                    Margin="0,0,0,6"
+                                    Content="{loc:Loc Ui_RequireDayAndTime}"
+                                    IsChecked="{Binding RequireTimeWindow}" />
+                                <StackPanel Margin="0,0,0,12" Visibility="{Binding RequireTimeWindow, Converter={StaticResource BoolToVisibilityConverter}, FallbackValue=Collapsed}">
+                                    <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_DaysLeaveBlankForEveryDay}" />
+                                    <controls:DayOfWeekPicker
+                                        x:Name="ConditionDayOfWeekPicker"
+                                        Margin="0,0,0,8"
+                                        AllDay="{Binding ConditionAllDay, Mode=TwoWay}"
+                                        Friday="{Binding ConditionFriday, Mode=TwoWay}"
+                                        Monday="{Binding ConditionMonday, Mode=TwoWay}"
+                                        PresetSelected="ConditionDayOfWeekPicker_PresetSelected"
+                                        Saturday="{Binding ConditionSaturday, Mode=TwoWay}"
+                                        ShowAllDay="True"
+                                        Sunday="{Binding ConditionSunday, Mode=TwoWay}"
+                                        Thursday="{Binding ConditionThursday, Mode=TwoWay}"
+                                        Tuesday="{Binding ConditionTuesday, Mode=TwoWay}"
+                                        Wednesday="{Binding ConditionWednesday, Mode=TwoWay}" />
+                                    <StackPanel Visibility="{Binding ConditionAllDay, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                                        <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_FromInclusive}" />
+                                        <controls:TimeOfDayPicker
+                                            x:Name="ConditionStartTimePicker"
+                                            Margin="0,0,0,8"
+                                            AmPmAutomationName="{loc:Loc Ui_ConditionStartAMOrPM}"
+                                            AmPmIndex="{Binding ConditionStartAmPmIndex, Mode=TwoWay}"
+                                            AmPmOptions="{Binding AmPmOptions}"
+                                            HourAutomationName="{loc:Loc Ui_ConditionStartHour}"
+                                            HourIndex="{Binding ConditionStartHourIndex, Mode=TwoWay}"
+                                            HourOptions="{Binding HourOptions}"
+                                            Is24HourFormat="{Binding Is24HourFormat}"
+                                            MinuteAutomationName="{loc:Loc Ui_ConditionStartMinute}"
+                                            MinuteIndex="{Binding ConditionStartMinuteIndex, Mode=TwoWay}"
+                                            MinuteOptions="{Binding MinuteOptions}" />
+                                        <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_UntilExclusive}" />
+                                        <controls:TimeOfDayPicker
+                                            x:Name="ConditionEndTimePicker"
+                                            AmPmAutomationName="{loc:Loc Ui_ConditionEndAMOrPM}"
+                                            AmPmIndex="{Binding ConditionEndAmPmIndex, Mode=TwoWay}"
+                                            AmPmOptions="{Binding AmPmOptions}"
+                                            HourAutomationName="{loc:Loc Ui_ConditionEndHour}"
+                                            HourIndex="{Binding ConditionEndHourIndex, Mode=TwoWay}"
+                                            HourOptions="{Binding HourOptions}"
+                                            Is24HourFormat="{Binding Is24HourFormat}"
+                                            MinuteAutomationName="{loc:Loc Ui_ConditionEndMinute}"
+                                            MinuteIndex="{Binding ConditionEndMinuteIndex, Mode=TwoWay}"
+                                            MinuteOptions="{Binding MinuteOptions}" />
+                                    </StackPanel>
+                                    <TextBlock
+                                        Margin="0,6,0,0"
+                                        Foreground="{DynamicResource MutedTextBrush}"
+                                        Text="{loc:Loc Ui_OvernightTimeWindowsSupported}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{Binding ConditionAllDay, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                                    <TextBlock Margin="0,6,0,4" Text="{loc:Loc Ui_ScheduledRoutineTimeZone}" />
+                                    <!-- Keep the system zone list unbound until the time condition is laid out. -->
+                                    <ContentPresenter Content="{Binding}">
+                                        <ContentPresenter.ContentTemplate>
+                                            <DataTemplate>
+                                                <controls:TimeZoneComboBox Style="{DynamicResource {x:Type ComboBox}}"
+                                                    x:Name="ConditionTimeZoneComboBox"
+                                                    Height="32"
+                                                    AutomationProperties.Name="{loc:Loc Ui_ScheduledRoutineTimeZone}"
+                                                    ItemsSource="{Binding AvailableTimeZones, Mode=OneTime, IsAsync=True}"
+                                                    SelectedValue="{Binding ConditionTimeZoneId, Mode=TwoWay}"
+                                                    SelectedValuePath="Id">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{loc:LocBinding DisplayPresentation}" TextTrimming="CharacterEllipsis">
+                                                                <i:Interaction.Behaviors>
+                                                                    <b:TrimmedTextPopupBehavior />
+                                                                </i:Interaction.Behaviors>
+                                                            </TextBlock>
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                    <i:Interaction.Behaviors>
+                                                        <b:HoverInfoPopupBehavior Text="{loc:LocBinding ConditionTimeZoneDetailsPresentation, Observe=ConditionTimeZoneDetails}" />
+                                                    </i:Interaction.Behaviors>
+                                                </controls:TimeZoneComboBox>
+                                            </DataTemplate>
+                                        </ContentPresenter.ContentTemplate>
+                                    </ContentPresenter>
+                                    <TextBlock
+                                        x:Name="ConditionTimeZoneText"
+                                        Margin="0,4,0,0"
+                                        Foreground="{DynamicResource MutedTextBrush}"
+                                        Text="{loc:LocBinding ConditionTimeZone}"
+                                        TextWrapping="Wrap">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:LocBinding ConditionTimeZoneDetailsPresentation, Observe=ConditionTimeZoneDetails}" />
+                                        </i:Interaction.Behaviors>
+                                    </TextBlock>
+                                </StackPanel>
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequireOutput}" IsChecked="{Binding RequireDevice}">
+                                    <TextBlock Text="{loc:Loc Routine_RequireOutput}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <StackPanel Visibility="{Binding RequireDevice, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <ComboBox
+                                        x:Name="RequiredDeviceBox"
+                                        Height="32"
+                                        Margin="0,0,0,10"
+                                        b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_SelectAnAudioDevice}"
+                                        AutomationProperties.Name="{loc:Loc Routine_RequireOutput}"
+                                        IsEnabled="{Binding RequireDevice}"
+                                        ItemsSource="{Binding OutputRequirementChoices}"
+                                        SelectedItem="{Binding SelectedRequiredDevice, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{loc:LocBinding DisplayLabel}" TextTrimming="CharacterEllipsis" TextWrapping="{DynamicResource DeviceChoiceWrapping}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding SelectedRequiredDevice.DisplayLabel}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                    <ComboBox
+                                        x:Name="RequiredDeviceStateBox"
+                                        MinHeight="32"
+                                        Margin="0,0,0,10"
+                                        AutomationProperties.Name="{loc:Loc Ui_RequiredDeviceState}"
+                                        IsEnabled="{Binding RequireDevice}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding DeviceRequirementStates}"
+                                        SelectedIndex="{Binding RequiredDeviceStateIndex}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_CurrentDefaultUsesAudioPilotSOutputInputDetection}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                    <ComboBox
+                                        x:Name="RequiredDeviceMuteBox"
+                                        Height="32"
+                                        Margin="0,0,0,10"
+                                        AutomationProperties.Name="{loc:Loc Routine_RequiredDeviceMute}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding OptionalMuteRequirementStates}"
+                                        SelectedIndex="{Binding RequiredDeviceMuteIndex}"
+                                        Visibility="{Binding CanCheckOutputMute, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequireInput}" IsChecked="{Binding RequireInputDevice}">
+                                    <TextBlock Text="{loc:Loc Routine_RequireInput}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <StackPanel Visibility="{Binding RequireInputDevice, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <ComboBox
+                                        x:Name="RequiredInputBox"
+                                        Height="32"
+                                        Margin="0,0,0,10"
+                                        b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_SelectAnAudioDevice}"
+                                        AutomationProperties.Name="{loc:Loc Routine_RequireInput}"
+                                        IsEnabled="{Binding RequireInputDevice}"
+                                        ItemsSource="{Binding InputRequirementChoices}"
+                                        SelectedItem="{Binding SelectedRequiredInput, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{loc:LocBinding DisplayLabel}" TextTrimming="CharacterEllipsis" TextWrapping="{DynamicResource DeviceChoiceWrapping}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding SelectedRequiredInput.DisplayLabel}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                    <ComboBox
+                                        x:Name="RequiredInputStateBox"
+                                        MinHeight="32"
+                                        Margin="0,0,0,10"
+                                        AutomationProperties.Name="{loc:Loc Ui_RequiredDeviceState}"
+                                        IsEnabled="{Binding RequireInputDevice}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding DeviceRequirementStates}"
+                                        SelectedIndex="{Binding RequiredInputStateIndex}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_CurrentDefaultUsesAudioPilotSOutputInputDetection}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                    <ComboBox
+                                        x:Name="RequiredInputMuteBox"
+                                        Height="32"
+                                        Margin="0,0,0,10"
+                                        AutomationProperties.Name="{loc:Loc Routine_RequiredDeviceMute}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding OptionalMuteRequirementStates}"
+                                        SelectedIndex="{Binding RequiredInputMuteIndex}"
+                                        Visibility="{Binding CanCheckInputMute, Converter={StaticResource BoolToVisibilityConverter}}" />
+                                </StackPanel>
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequireDefaultOutputMute}" IsChecked="{Binding RequireDefaultOutputMute}">
+                                    <TextBlock Text="{loc:Loc Routine_RequireDefaultOutputMute}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <ComboBox
+                                    x:Name="DefaultOutputMuteBox"
+                                    Height="32"
+                                    Margin="0,0,0,10"
+                                    AutomationProperties.Name="{loc:Loc Routine_RequireDefaultOutputMute}"
+                                    ItemTemplate="{StaticResource ConditionChoice}"
+                                    ItemsSource="{Binding MuteRequirementStates}"
+                                    SelectedIndex="{Binding DefaultOutputMuteIndex}"
+                                    Visibility="{Binding RequireDefaultOutputMute, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequireDefaultInputMute}" IsChecked="{Binding RequireDefaultInputMute}">
+                                    <TextBlock Text="{loc:Loc Routine_RequireDefaultInputMute}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <ComboBox
+                                    x:Name="DefaultInputMuteBox"
+                                    Height="32"
+                                    Margin="0,0,0,10"
+                                    AutomationProperties.Name="{loc:Loc Routine_RequireDefaultInputMute}"
+                                    ItemTemplate="{StaticResource ConditionChoice}"
+                                    ItemsSource="{Binding MuteRequirementStates}"
+                                    SelectedIndex="{Binding DefaultInputMuteIndex}"
+                                    Visibility="{Binding RequireDefaultInputMute, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequireActivity}" IsChecked="{Binding RequireActivity}">
+                                    <TextBlock Text="{loc:Loc Routine_RequireActivity}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <StackPanel Visibility="{Binding RequireActivity, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <ComboBox
+                                        x:Name="RequiredActivityBox"
+                                        Height="32"
+                                        Margin="0,0,0,10"
+                                        b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_SelectAnAudioDevice}"
+                                        AutomationProperties.Name="{loc:Loc Routine_RequireActivity}"
+                                        IsEnabled="{Binding RequireActivity}"
+                                        ItemsSource="{Binding ActivityChoices}"
+                                        SelectedItem="{Binding SelectedRequiredActivity, Mode=TwoWay}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{loc:LocBinding DisplayLabel}" TextTrimming="CharacterEllipsis" TextWrapping="{DynamicResource DeviceChoiceWrapping}" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding SelectedRequiredActivity.DisplayLabel}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                    <ComboBox
+                                        Height="32"
+                                        Margin="0,0,0,10"
+                                        AutomationProperties.Name="{loc:Loc Ui_RequiredDeviceState}"
+                                        IsEnabled="{Binding RequireActivity}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding ActivityRequirementStates}"
+                                        SelectedIndex="{Binding RequiredActivityStateIndex}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ActivityConditionHint}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequireWebsite}" IsChecked="{Binding RequireWebsite}">
+                                    <TextBlock Text="{loc:Loc Routine_RequireWebsite}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <StackPanel Visibility="{Binding RequireWebsite, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <ComboBox
+                                        x:Name="RequiredWebsiteBox"
+                                        Height="32"
+                                        Margin="0,0,0,8"
+                                        b:TextBoxPlaceholderBehavior.Text="meet.google.com"
+                                        AutomationProperties.HelpText="{loc:Loc Routine_WebsiteConditionHint}"
+                                        AutomationProperties.Name="{loc:Loc Routine_Website}"
+                                        DropDownOpened="RequiredWebsitePicker_DropDownOpened"
+                                        IsEditable="True"
+                                        IsTextSearchEnabled="False"
+                                        Text="{Binding RequiredWebsite, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <ComboBox
+                                        x:Name="RequiredWebsiteStateBox"
+                                        Height="32"
+                                        Margin="0,0,0,4"
+                                        AutomationProperties.Name="{loc:Loc Routine_RequireWebsite}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding WebsiteAudioStates}"
+                                        SelectedIndex="{Binding RequiredWebsiteStateIndex}" />
+                                    <TextBlock
+                                        Margin="0,0,0,10"
+                                        Foreground="{DynamicResource MutedTextBrush}"
+                                        Text="{loc:Loc Routine_WebsiteConditionHint}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <CheckBox Margin="0,0,0,6" HorizontalAlignment="Left" AutomationProperties.Name="{loc:Loc Routine_RequirePower}" IsChecked="{Binding RequirePower}">
+                                    <TextBlock Text="{loc:Loc Routine_RequirePower}" TextWrapping="Wrap" />
+                                </CheckBox>
+                                <ComboBox
+                                    x:Name="RequiredPowerBox"
+                                    Height="32"
+                                    Margin="0,0,0,10"
+                                    AutomationProperties.Name="{loc:Loc Routine_RequirePower}"
+                                    ItemTemplate="{StaticResource ConditionChoice}"
+                                    ItemsSource="{Binding PowerRequirementStates}"
+                                    SelectedIndex="{Binding RequiredPowerIndex}"
+                                    Visibility="{Binding RequirePower, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                                <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_ApplicationStateOptional}" />
+                                <ComboBox
+                                    Height="32"
+                                    Margin="0,0,0,8"
+                                    AutomationProperties.Name="{loc:Loc Ui_RequiredApplicationState}"
+                                    ItemTemplate="{StaticResource ConditionChoice}"
+                                    ItemsSource="{Binding ApplicationRequirementStates}"
+                                    SelectedIndex="{Binding RequiredApplicationStateIndex}" />
+                                <controls:AppTargetPickerControl
+                                    x:Name="RequiredApplicationPicker"
+                                    Margin="0,0,0,10"
+                                    BrowseAutomationName="{loc:Loc Ui_Browse}"
+                                    BrowseRequested="RequiredConditionApp_BrowseRequested"
+                                    ButtonRowTopMargin="0,12,0,0"
+                                    HasResolvedApp="{Binding HasResolvedRequiredApplication, Mode=OneWay}"
+                                    InputAutomationName="{loc:Loc Ui_RequiredApplication}"
+                                    InputHelpText="{loc:Loc Ui_PasteAFullExePathOrPackagedApp}"
+                                    PackagedAppRequested="RequiredConditionApp_PackagedAppRequested"
+                                    PickAppAutomationName="{loc:Loc Ui_PickApp}"
+                                    PlaceholderText="{loc:Loc Ui_EGCAppsExamplePlayerExe}"
+                                    ResolvedAppName="{Binding ResolvedRequiredApplicationName, Mode=OneWay}"
+                                    RunningAppRequested="RequiredConditionApp_RunningAppRequested"
+                                    RunningAppsAutomationName="{loc:Loc Ui_SelectRunningApp}"
+                                    TargetPath="{Binding RequiredApplicationPath, Mode=TwoWay}" />
+
+                                <StackPanel Margin="0,0,0,10" Visibility="{Binding ShowForegroundTitle, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_WindowTitlePatternOptional}" TextWrapping="Wrap" />
+                                    <TextBox
+                                        x:Name="ForegroundTitleBox"
+                                        Height="32"
+                                        Margin="0,0,0,8"
+                                        VerticalContentAlignment="Center"
+                                        b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_EGTwitch}"
+                                        AutomationProperties.HelpText="{loc:LocBinding ForegroundTitleHint, Observe=RequiredApplicationStateIndex}"
+                                        AutomationProperties.Name="{loc:Loc Ui_WindowTitlePattern}"
+                                        Text="{Binding ForegroundTitlePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_TitleMatchMode}" TextWrapping="Wrap" />
+                                    <ComboBox
+                                        x:Name="ForegroundTitleModeBox"
+                                        MinHeight="32"
+                                        AutomationProperties.Name="{loc:Loc Ui_TitleMatchMode}"
+                                        ItemTemplate="{StaticResource ConditionChoice}"
+                                        ItemsSource="{Binding ApplicationTriggerTitleMatchModeOptions}"
+                                        SelectedIndex="{Binding ForegroundTitleMatchIndex}" />
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        FontSize="12"
+                                        Foreground="{DynamicResource MutedTextBrush}"
+                                        Text="{loc:LocBinding ForegroundTitleHint, Observe=RequiredApplicationStateIndex}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <TextBlock Margin="0,0,0,4" Text="{loc:Loc Ui_NetworkStateOptional}" />
+                                <ComboBox
+                                    Height="32"
+                                    Margin="0,0,0,8"
+                                    AutomationProperties.Name="{loc:Loc Ui_RequiredNetworkState}"
+                                    ItemTemplate="{StaticResource ConditionChoice}"
+                                    ItemsSource="{Binding NetworkRequirementStates}"
+                                    SelectedIndex="{Binding RequiredNetworkStateIndex}" />
+                                <Grid>
+                                    <Grid.InputBindings>
+                                        <KeyBinding Key="F5" Command="{Binding RefreshNetworksCommand}" />
+                                    </Grid.InputBindings>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ComboBox
+                                        x:Name="RequiredNetworkBox"
+                                        Height="32"
+                                        b:TextBoxPlaceholderBehavior.Text="{loc:Loc Ui_SelectOrTypeANetworkName}"
+                                        AutomationProperties.Name="{loc:Loc Ui_RequiredNetwork}"
+                                        IsTextSearchCaseSensitive="True"
+                                        DropDownOpened="NetworkPicker_DropDownOpened"
+                                        IsEditable="True"
+                                        ItemsSource="{Binding AvailableNetworkNames}"
+                                        SelectedItem="{Binding SelectedRequiredNetworkName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        Text="{Binding RequiredNetworkName, UpdateSourceTrigger=PropertyChanged}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_SelectOrTypeANetworkNameSuchAs}" />
+                                        </i:Interaction.Behaviors>
+                                    </ComboBox>
+                                    <Button
+                                        x:Name="ConditionNetworkRefreshButton"
+                                        Grid.Column="1"
+                                        AutomationProperties.Name="{loc:Loc Ui_RefreshNetworks}"
+                                        Style="{StaticResource NetworkRefreshButtonStyle}">
+                                        <i:Interaction.Behaviors>
+                                            <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_RefreshNetworks}" />
+                                        </i:Interaction.Behaviors>
+                                    </Button>
+                                </Grid>
+                                <TextBlock
+                                    x:Name="NetworkDiscoveryWarningText"
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource NetworkDiscoveryStatusStyle}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Right Pane: Persistent Live Preview, Validation & Structured Readiness Rail -->
+            <Border
+                x:Name="PreviewRailBorder"
+                Grid.Column="2"
+                Padding="12"
+                Background="{DynamicResource PanelBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,10"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Text="{loc:Loc Routine_PreviewHeading}" />
+
+                        <!-- WHEN -->
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource AccentTextBrush}"
+                            Text="{loc:Loc Routine_PreviewWhen}" />
+                        <TextBlock
+                            x:Name="PreviewWhenText"
+                            Margin="0,3,0,10"
+                            Foreground="{DynamicResource TextBrush}"
+                            Text="{loc:LocBinding PreviewWhenPresentation}"
+                            TextWrapping="Wrap" />
+
+                        <!-- ONLY IF -->
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource AccentTextBrush}"
+                            Text="{loc:Loc Routine_PreviewOnlyIf}" />
+                        <TextBlock
+                            x:Name="PreviewOnlyIfText"
+                            Margin="0,3,0,10"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            Text="{loc:LocBinding PreviewOnlyIfPresentation}"
+                            TextWrapping="Wrap" />
+
+                        <!-- THEN -->
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource AccentTextBrush}"
+                            Text="{loc:Loc Routine_PreviewThen}" />
+                        <TextBlock
+                            x:Name="PreviewThenText"
+                            Margin="0,3,0,10"
+                            Foreground="{DynamicResource TextBrush}"
+                            Text="{loc:LocBinding PreviewThenPresentation}"
+                            TextWrapping="Wrap" />
+
+                        <!-- Live Validation Issues (clickable jump-to-field) -->
+                        <Border
+                            x:Name="ValidationIssuesCard"
+                            Margin="0,4,0,10"
+                            Padding="8"
+                            Background="{DynamicResource WindowBackgroundBrush}"
+                            BorderBrush="{DynamicResource DialogWarningBrush}"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Visibility="{Binding HasValidationIssues, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel>
+                                <TextBlock
+                                    Margin="0,0,0,4"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource DialogWarningBrush}"
+                                    Text="{loc:Loc Routine_ValidationIssuesHeading}" />
+                                <ItemsControl x:Name="ValidationIssuesList" ItemsSource="{Binding ValidationIssues}" ItemTemplate="{StaticResource ValidationIssueTemplate}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border
+                            x:Name="ConflictPreviewCard"
+                            Margin="0,4,0,10"
+                            Padding="8"
+                            Background="{DynamicResource WindowBackgroundBrush}"
+                            BorderBrush="{DynamicResource DialogWarningBrush}"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock
+                                    Margin="0,0,0,4"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Foreground="{DynamicResource DialogWarningBrush}"
+                                    Text="{loc:Loc Ui_ConflictWarning}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock x:Name="ConflictPreviewText" FontSize="12" TextWrapping="Wrap" />
+                                <Button
+                                    x:Name="InspectConflictButton"
+                                    Margin="0,6,0,0"
+                                    Padding="6,4"
+                                    AutomationProperties.Name="{loc:Loc Routine_ReviewConflicts}"
+                                    Click="InspectConflict_Click">
+                                    <TextBlock FontSize="12" Text="{loc:Loc Routine_ReviewConflicts}" TextWrapping="Wrap" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Structured Readiness Checklist (when wide) -->
+                        <Border
+                            x:Name="RailReadinessCard"
+                            Margin="0,4,0,0"
+                            Padding="8"
+                            Background="{DynamicResource WindowBackgroundBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock
+                                    x:Name="RailReadinessHeading"
+                                    Margin="0,0,0,4"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Text="{loc:Loc Routine_ReadinessHeading}" />
+                                <TextBlock
+                                    x:Name="RailReadinessSummaryText"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    TextWrapping="Wrap" />
+                                <ItemsControl
+                                    x:Name="RailReadinessChecksList"
+                                    Margin="0,6,0,0"
+                                    ItemContainerStyle="{StaticResource ReadinessCheckStyle}" />
+                                <TextBlock
+                                    x:Name="RailReadinessCheckedText"
+                                    Margin="0,6,0,0"
+                                    FontSize="11"
+                                    Foreground="{DynamicResource MutedTextBrush}"
+                                    TextWrapping="Wrap"
+                                    Visibility="Collapsed" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Border
+            Grid.Row="2"
+            Margin="0,12,0,0"
+            Padding="0,10,0,0"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="0,1,0,0">
+            <StackPanel x:Name="EditorFooter">
+                <ScrollViewer
+                    x:Name="NarrowEditorStatus"
+                    MaxHeight="120"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <Border
+                            x:Name="NarrowValidationBanner"
+                            Margin="0,0,0,6"
+                            Padding="8,6"
+                            Background="{DynamicResource WindowBackgroundBrush}"
+                            BorderBrush="{DynamicResource DialogWarningBrush}"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Visibility="Collapsed">
+                            <ItemsControl ItemsSource="{Binding ValidationIssues}" ItemTemplate="{StaticResource ValidationIssueTemplate}" />
+                        </Border>
+                        <TextBlock
+                            x:Name="PendingTriggerEditFooterHint"
+                            Margin="0,6,0,0"
+                            Foreground="{DynamicResource DialogWarningBrush}"
+                            Text="{loc:Loc Message_FinishOrCancelTheTriggerEditBefore}"
+                            TextWrapping="Wrap"
+                            Visibility="Collapsed" />
+                        <Border x:Name="NarrowConflictBanner" Margin="0,0,0,4" Visibility="Collapsed">
+                            <Button
+                                x:Name="NarrowInspectConflictButton"
+                                AutomationProperties.HelpText="{Binding Text, ElementName=NarrowConflictText}"
+                                AutomationProperties.Name="{loc:Loc Routine_ReviewConflicts}"
+                                Click="InspectConflict_Click"
+                                Style="{StaticResource RoutineValidationLinkButtonStyle}">
+                                <i:Interaction.Behaviors>
+                                    <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ReviewConflicts}" />
+                                </i:Interaction.Behaviors>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Margin="4,0,0,0" FontWeight="Bold" Text="›" />
+                                    <TextBlock
+                                        x:Name="NarrowConflictText"
+                                        AutomationProperties.LiveSetting="Polite"
+                                        FontSize="12"
+                                        TextWrapping="Wrap" />
+                                </DockPanel>
+                            </Button>
+                        </Border>
+                        <TextBlock
+                            x:Name="RoutineSummaryText"
+                            MaxHeight="36"
+                            AutomationProperties.Name="{loc:Loc Ui_RoutineSummary}"
+                            Focusable="True"
+                            FocusVisualStyle="{DynamicResource AppFocusVisualStyle}"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            KeyboardNavigation.IsTabStop="True"
+                            LineHeight="18"
+                            LineStackingStrategy="BlockLineHeight"
+                            Text="{loc:LocBinding EditorSummaryPresentation}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior ShowOnlyWhenClipped="True" Text="{loc:LocBinding EditorSummaryPresentation}" />
+                            </i:Interaction.Behaviors>
+                        </TextBlock>
+                    </StackPanel>
+                </ScrollViewer>
+                <ScrollViewer
+                    x:Name="ReadinessPanel"
+                    MaxHeight="90"
+                    Margin="0,8,0,0"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto"
+                    Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="ReadinessText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+                        <ItemsControl
+                            x:Name="NarrowReadinessChecksList"
+                            ItemContainerStyle="{StaticResource ReadinessCheckStyle}" />
+                        <TextBlock
+                            x:Name="ReadinessCheckedText"
+                            Margin="0,4,0,0"
+                            FontSize="12"
+                            Foreground="{DynamicResource MutedTextBrush}"
+                            TextWrapping="Wrap"
+                            Visibility="Collapsed" />
+                    </StackPanel>
+                </ScrollViewer>
+                <Grid x:Name="FooterButtonsGrid" Margin="0,10,0,0">
+                    <!-- Reserve the primary actions' full translated width before wrapping the secondary buttons. -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <WrapPanel
+                        x:Name="FooterSecondaryActions"
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="CheckRoutineButton"
+                            Padding="6,5"
+                            Tag="{x:Static controls:AppMenuGlyphs.Eye}"
+                            ContentTemplate="{DynamicResource LabeledActionContent}"
+                            Margin="0,0,8,4"
+                            AutomationProperties.HelpText="{loc:Loc Ui_CheckCurrentRequirementsAndTargetsWithoutSavingOr}"
+                            Click="CheckRoutine_Click"
+                            Content="{loc:Loc Ui_CheckRoutine}">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Ui_CheckCurrentRequirementsAndTargetsWithoutSavingOr}" />
+                            </i:Interaction.Behaviors>
+                        </Button>
+                        <Button
+                            x:Name="TestRoutineButton"
+                            Padding="6,5"
+                            Tag="{x:Static controls:AppMenuGlyphs.Routine}"
+                            ContentTemplate="{DynamicResource LabeledActionContent}"
+                            Margin="0,0,8,4"
+                            AutomationProperties.HelpText="{loc:Loc Routine_TestRunHelp}"
+                            Click="TestRoutine_Click"
+                            Content="{loc:Loc Routine_TestRun}"
+                            Visibility="Collapsed">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_TestRunHelp}" />
+                            </i:Interaction.Behaviors>
+                        </Button>
+                        <Button
+                            x:Name="ResetRoutineButton"
+                            Padding="6,5"
+                            Margin="0,0,8,4"
+                            AutomationProperties.HelpText="{loc:Loc Routine_ResetHelp}"
+                            Click="ResetRoutine_Click"
+                            Content="{loc:Loc Routine_Reset}">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ResetHelp}" />
+                            </i:Interaction.Behaviors>
+                        </Button>
+                    </WrapPanel>
+                    <StackPanel
+                        x:Name="RoutineActions"
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="8,0,0,4"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <Button
+                            x:Name="SaveRoutineButton"
+                            MinWidth="120"
+                            Margin="0,0,8,0"
+                            Padding="12,4"
+                            AutomationProperties.AcceleratorKey="Ctrl+S"
+                            AutomationProperties.HelpText="{loc:Loc Routine_ApplyDraftShortcut}"
+                            Click="Save_Click"
+                            Content="{loc:LocBinding PrimaryActionLabel, Choice=True}"
+                            IsDefault="True"
+                            IsEnabled="{Binding CanSaveRoutine}"
+                            Style="{StaticResource AppPrimaryButtonStyle}">
+                            <i:Interaction.Behaviors>
+                                <b:HoverInfoPopupBehavior Text="{loc:Loc Routine_ApplyDraftShortcut}" />
+                            </i:Interaction.Behaviors>
+                        </Button>
+                        <Button
+                            MinWidth="80"
+                            Content="{loc:Loc Ui_Cancel}"
+                            IsCancel="True" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="ru-RU">
+  <String Id="Language" Value="1049" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="Чтобы выбрать другую папку, нажмите «Изменить»." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="Нажмите «Далее», чтобы выбрать параметры удаления [ProductName], или «Отмена», чтобы выйти без изменений." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}Удаление [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Нажмите «Удалить», чтобы выбрать, сохранять ли данные." />
+  <String Id="SwitchValueRange" Value="может принимать только значения 0 и 1." />
+  <String Id="InvalidDataFolder" Value="Не удалось проверить безопасность папки данных AudioPilot. Для новой установки выберите пустую локальную папку с правом записи. При удалении сохраните данные." />
+  <String Id="LaunchRequire64Bit" Value="Для [ProductName] нужна совместимая 64-разрядная версия Windows." />
+  <String Id="LaunchRequireWindows10" Value="Для [ProductName] нужна Windows 10 версии 2004 (сборка 19041) или новее." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] можно установить только для текущего пользователя. Установка для всех пользователей (ALLUSERS) не поддерживается." />
+  <String Id="ExitLaunchAudioPilot" Value="Запустить AudioPilot" />
+  <String Id="SetupDialogTitle" Value="Установка [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Дополнительные параметры" />
+  <String Id="CliOptionsDescription" Value="Выберите дополнительные параметры установки." />
+  <String Id="CliOptionsDesktopShortcut" Value="Создать ярлык на рабочем столе" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Создать ярлыки в меню «Пуск»" />
+  <String Id="CliOptionsAddToPath" Value="Добавить AudioPilot CLI в PATH (для автоматизации)" />
+  <String Id="CliOptionsInfo" Value="После добавления в PATH вы сможете запускать AudioPilot.Cli.exe в новом окне терминала. Эти параметры действуют только для вашей учётной записи Windows. При удалении приложения настройки и журналы по умолчанию сохраняются." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}Удаление [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="Выберите, нужно ли удалить сохранённые данные AudioPilot." />
+  <String Id="CleanUninstallBody" Value="По умолчанию настройки, журналы, резервные копии, привязки устройств и положение окон сохраняются для повторной установки." />
+  <String Id="CleanUninstallDeleteData" Value="Удалить также сохранённые данные AudioPilot" />
+  <String Id="CleanUninstallWarning" Value="Настройки, резервные копии, локальные журналы, привязки устройств и положение окон текущего пользователя Windows будут удалены без возможности восстановления." />
+  <String Id="CloseRunningDescription" Value="Закройте [ProductName], чтобы продолжить установку." />
+  <String Id="DowngradeErrorMessage" Value="Уже установлена более новая версия [ProductName]." />
+  <String Id="SameVersionErrorMessage" Value="Эта версия [ProductName] уже установлена. Перед установкой новой сборки с тем же номером версии удалите установленную копию." />
+  <String Id="UninstallShortcutName" Value="Удалить AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="Удалить AudioPilot и настройки" />
+  <String Id="CleanUninstallShortcutDescription" Value="Удалить AudioPilot, настройки, журналы и резервные копии" />
+  <String Id="CliPathFeatureTitle" Value="Добавить CLI в PATH" />
+  <String Id="CliPathFeatureDescription" Value="Добавить AudioPilot CLI в переменную среды PATH текущего пользователя" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="&amp;Папка:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Назад" />
+</WixLocalization>

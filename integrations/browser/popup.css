@@ -1,0 +1,78 @@
+:root {
+    color-scheme: light dark;
+    --surface: #fafafa;
+    --text: #222;
+    --line: #dadada;
+    --subtle: #505050;
+    --focus: #005a9e;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --surface: #1f1f1f;
+        --text: #f5f5f5;
+        --line: #454545;
+        --subtle: #c0c0c0;
+        --focus: #64c4ff;
+    }
+}
+body {
+    background: var(--surface);
+    color: var(--text);
+    width: 300px;
+    margin: 0;
+    font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+    accent-color: #0078d4;
+}
+header, label { display: flex; align-items: center; gap: 8px; }
+header { padding: 10px 14px; font-size: 15px; font-weight: 600; }
+header, section { border-color: var(--line); border-style: solid; border-width: 0 0 1px; }
+main { padding: 14px; }
+#site { display: block; }
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0 8px;
+    background: #006dc0;
+    border: 1px solid transparent;
+    color: white;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    padding: 6px;
+}
+button:enabled:hover { background: #005a9e; }
+button:disabled { opacity: .55; }
+#pin { display: flex; align-items: center; justify-content: center; gap: 6px; }
+#pin svg { flex: none; }
+#pin:not([data-pinned="true"]) .slash { display: none; }
+button:focus-visible, input:focus-visible { outline-offset: 2px; outline: 2px solid var(--focus); }
+section { border-width: 1px 0 0; margin-top: 14px; padding-top: 12px; }
+/* Size to the longest localized state without moving the site permission. */
+#feedback { display: grid; }
+#feedback > * { grid-area: 1 / 1; }
+#feedback > span { visibility: hidden; }
+p, #feedback { font-size: 12px; color: var(--subtle); }
+p { margin: 6px 0 0; }
+input { width: 16px; height: 16px; flex: none; margin: 0; }
+details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+#siteNotice:empty { display: none; }
+#siteList { max-height: 164px; overflow: auto; font-size: 12px; }
+#siteList div { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+#siteList span { flex: 1; min-width: 0; }
+#siteList button {
+    width: auto;
+    max-width: 45%;
+    margin: 2px 4px;
+    padding: 4px 6px;
+    background: transparent;
+    color: var(--text);
+    border-color: var(--line);
+}
+#siteList button:enabled:hover { background: var(--line); }
+@media (forced-colors: active) {
+    button:disabled { opacity: 1; color: GrayText; }
+    button:focus-visible, input:focus-visible, summary:focus-visible { outline-color: Highlight; }
+}

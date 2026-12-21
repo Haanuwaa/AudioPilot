@@ -1,0 +1,149 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RunAnalyzers>false</RunAnalyzers>
+    <Description>Scoped Windows Runtime API projections for AudioPilot</Description>
+    <!-- Namespace and type filters match prefixes. Keep unrelated child namespaces out of the projection. -->
+    <CsWinRTExcludes>
+      Windows;Microsoft;Windows.Storage.FileProperties.GeotagHelper;
+      Windows.ApplicationModel.PackageExtensions;Windows.Foundation.Diagnostics;
+      Windows.Management.Deployment.Preview;Windows.System.UserProfile;
+      Windows.Management.Deployment.SharedPackage;Windows.Management.Deployment.ISharedPackage;
+      Windows.Management.Deployment.CreateSharedPackage;Windows.Management.Deployment.ICreateSharedPackage;
+      Windows.Management.Deployment.FindSharedPackage;Windows.Management.Deployment.IFindSharedPackage;
+      Windows.Management.Deployment.DeleteSharedPackage;Windows.Management.Deployment.IDeleteSharedPackage;
+      Windows.Management.Deployment.UpdateSharedPackage;Windows.Management.Deployment.IUpdateSharedPackage;
+      Windows.Management.Deployment.AppInstallerManager;Windows.Management.Deployment.IAppInstallerManager;
+      Windows.Management.Deployment.AutoUpdateSettingsOptions;Windows.Management.Deployment.IAutoUpdateSettingsOptions;
+      Windows.Networking.Connectivity.CellularApn;Windows.Networking.Connectivity.ICellularApn;
+      Windows.Networking.Connectivity.ConnectivityManager;Windows.Networking.Connectivity.IConnectivityManager;
+      Windows.Networking.Connectivity.ConnectionSession;Windows.Networking.Connectivity.IConnectionSession;
+      Windows.Networking.Connectivity.NetworkStateChangeEventDetails;
+      Windows.Networking.Connectivity.INetworkStateChangeEventDetails;Windows.Networking.Connectivity.RoutePolicy;
+      Windows.Networking.Connectivity.IRoutePolicy;
+      Windows.Storage.Search.ContentIndexer;Windows.Storage.Search.IContentIndexer;
+      Windows.Storage.Search.IndexableContent;Windows.Storage.Search.IIndexableContent;
+      Windows.Storage.Search.StorageLibraryChangeTrackerTriggerDetails;
+      Windows.Storage.Search.IStorageLibraryChangeTrackerTriggerDetails;
+      Windows.Storage.Search.StorageLibraryContentChangedTriggerDetails;
+      Windows.Storage.Search.IStorageLibraryContentChangedTriggerDetails;Windows.Storage.Search.ValueAndLanguage;
+      Windows.Storage.Search.IValueAndLanguage;
+      Windows.Storage.Streams.FileInputStream;Windows.Storage.Streams.FileOpenDisposition;
+      Windows.Storage.Streams.FileOutputStream;Windows.Storage.Streams.FileRandomAccessStream;
+      Windows.Storage.Streams.IFileRandomAccessStream;Windows.Storage.Streams.InputStreamOverStream;
+      Windows.Storage.Streams.OutputStreamOverStream;Windows.Storage.Streams.RandomAccessStreamOverStream;
+      Windows.Storage.Streams.IPropertySetSerializer
+    </CsWinRTExcludes>
+    <CsWinRTIncludes>
+      Windows.ApplicationModel.AddResourcePackageOptions;Windows.ApplicationModel.AppDisplayInfo;
+      Windows.ApplicationModel.AppExecutionContext;Windows.ApplicationModel.AppInfo;
+      Windows.ApplicationModel.AppInstallerInfo;Windows.ApplicationModel.AppInstallerPolicySource;
+      Windows.ApplicationModel.Background.DeviceWatcherTrigger;Windows.ApplicationModel.Background.IBackgroundTrigger;
+      Windows.ApplicationModel.Background.IDeviceWatcherTrigger;Windows.ApplicationModel.Core.AppListEntry;
+      Windows.ApplicationModel.Core.IAppListEntry;Windows.ApplicationModel.FindRelatedPackagesOptions;
+      Windows.ApplicationModel.IAppDisplayInfo;Windows.ApplicationModel.IAppInfo;
+      Windows.ApplicationModel.IAppInstallerInfo;Windows.ApplicationModel.IFindRelatedPackagesOptions;
+      Windows.ApplicationModel.IPackage;Windows.ApplicationModel.IPackageId;Windows.ApplicationModel.IPackageStatus;
+      Windows.ApplicationModel.Package;Windows.ApplicationModel.PackageId;Windows.ApplicationModel.PackageStatus;
+      Windows.ApplicationModel.PackageVersion;
+      Windows.Data.Text.TextSegment;
+      Windows.Devices.Bluetooth.BluetoothCacheMode;Windows.Devices.Bluetooth.BluetoothClassOfDevice;
+      Windows.Devices.Bluetooth.BluetoothConnectionStatus;Windows.Devices.Bluetooth.BluetoothDevice;
+      Windows.Devices.Bluetooth.BluetoothDeviceId;Windows.Devices.Bluetooth.BluetoothError;
+      Windows.Devices.Bluetooth.BluetoothMajorClass;Windows.Devices.Bluetooth.BluetoothMinorClass;
+      Windows.Devices.Bluetooth.BluetoothServiceCapabilities;Windows.Devices.Bluetooth.IBluetoothClassOfDevice;
+      Windows.Devices.Bluetooth.IBluetoothDevice;Windows.Devices.Bluetooth.IBluetoothDeviceId;
+      Windows.Devices.Bluetooth.Rfcomm.IRfcommDeviceService;
+      Windows.Devices.Bluetooth.Rfcomm.IRfcommDeviceServicesResult;Windows.Devices.Bluetooth.Rfcomm.IRfcommServiceId;
+      Windows.Devices.Bluetooth.Rfcomm.RfcommDeviceService;Windows.Devices.Bluetooth.Rfcomm.RfcommDeviceServicesResult;
+      Windows.Devices.Bluetooth.Rfcomm.RfcommServiceId;Windows.Devices.Enumeration.DeviceAccessChangedEventArgs;
+      Windows.Devices.Enumeration.DeviceAccessInformation;Windows.Devices.Enumeration.DeviceAccessStatus;
+      Windows.Devices.Enumeration.DeviceClass;Windows.Devices.Enumeration.DeviceInformation;
+      Windows.Devices.Enumeration.DeviceInformationCollection;
+      Windows.Devices.Enumeration.DeviceInformationCustomPairing;Windows.Devices.Enumeration.DeviceInformationKind;
+      Windows.Devices.Enumeration.DeviceInformationPairing;Windows.Devices.Enumeration.DeviceInformationUpdate;
+      Windows.Devices.Enumeration.DevicePairingAddPairingSetMemberStatus;
+      Windows.Devices.Enumeration.DevicePairingKinds;Windows.Devices.Enumeration.DevicePairingProtectionLevel;
+      Windows.Devices.Enumeration.DevicePairingRequestedEventArgs;Windows.Devices.Enumeration.DevicePairingResult;
+      Windows.Devices.Enumeration.DevicePairingResultStatus;
+      Windows.Devices.Enumeration.DevicePairingSetMembersRequestedEventArgs;
+      Windows.Devices.Enumeration.DeviceThumbnail;Windows.Devices.Enumeration.DeviceUnpairingResult;
+      Windows.Devices.Enumeration.DeviceUnpairingResultStatus;Windows.Devices.Enumeration.DeviceWatcher;
+      Windows.Devices.Enumeration.DeviceWatcherStatus;Windows.Devices.Enumeration.DeviceWatcherTrigger;
+      Windows.Devices.Enumeration.EnclosureLocation;Windows.Devices.Enumeration.IDeviceAccessChangedEventArgs;
+      Windows.Devices.Enumeration.IDeviceAccessInformation;Windows.Devices.Enumeration.IDeviceEnumerationSettings;
+      Windows.Devices.Enumeration.IDeviceInformation;Windows.Devices.Enumeration.IDeviceInformationCustomPairing;
+      Windows.Devices.Enumeration.IDeviceInformationPairing;Windows.Devices.Enumeration.IDeviceInformationUpdate;
+      Windows.Devices.Enumeration.IDevicePairingRequestedEventArgs;Windows.Devices.Enumeration.IDevicePairingResult;
+      Windows.Devices.Enumeration.IDevicePairingSetMembersRequestedEventArgs;
+      Windows.Devices.Enumeration.IDevicePairingSettings;Windows.Devices.Enumeration.IDeviceUnpairingResult;
+      Windows.Devices.Enumeration.IDeviceWatcher;Windows.Devices.Enumeration.IEnclosureLocation;
+      Windows.Devices.Enumeration.Panel;
+      Windows.Foundation;
+      Windows.Globalization.DayOfWeek;Windows.Globalization.ILanguage;Windows.Globalization.Language;
+      Windows.Globalization.LanguageLayoutDirection;
+      Windows.Management.Deployment;
+      Windows.Media.Control;Windows.Media.MediaPlaybackAutoRepeatMode;Windows.Media.MediaPlaybackType;
+      Windows.Networking.Connectivity;Windows.Networking.DomainNameType;Windows.Networking.EndpointPair;
+      Windows.Networking.HostName;Windows.Networking.HostNameSortOptions;Windows.Networking.HostNameType;
+      Windows.Networking.IEndpointPair;Windows.Networking.IHostName;Windows.Networking.Sockets.SocketProtectionLevel;
+      Windows.Security.Credentials.ICredentialFactory;Windows.Security.Credentials.IPasswordCredential;
+      Windows.Security.Credentials.PasswordCredential;
+      Windows.Storage.CreationCollisionOption;Windows.Storage.FileAccessMode;Windows.Storage.FileAttributes;
+      Windows.Storage.FileProperties.BasicProperties;Windows.Storage.FileProperties.DocumentProperties;
+      Windows.Storage.FileProperties.IBasicProperties;Windows.Storage.FileProperties.IDocumentProperties;
+      Windows.Storage.FileProperties.IImageProperties;Windows.Storage.FileProperties.IMusicProperties;
+      Windows.Storage.FileProperties.IStorageItemContentProperties;
+      Windows.Storage.FileProperties.IStorageItemExtraProperties;Windows.Storage.FileProperties.IThumbnailProperties;
+      Windows.Storage.FileProperties.IVideoProperties;Windows.Storage.FileProperties.ImageProperties;
+      Windows.Storage.FileProperties.MusicProperties;Windows.Storage.FileProperties.PhotoOrientation;
+      Windows.Storage.FileProperties.PropertyPrefetchOptions;
+      Windows.Storage.FileProperties.StorageItemContentProperties;Windows.Storage.FileProperties.StorageItemThumbnail;
+      Windows.Storage.FileProperties.ThumbnailMode;Windows.Storage.FileProperties.ThumbnailOptions;
+      Windows.Storage.FileProperties.ThumbnailType;Windows.Storage.FileProperties.VideoOrientation;
+      Windows.Storage.FileProperties.VideoProperties;Windows.Storage.IStorageFile;Windows.Storage.IStorageFolder;
+      Windows.Storage.IStorageItem;Windows.Storage.IStorageLibraryChange;Windows.Storage.IStorageLibraryChangeReader;
+      Windows.Storage.IStorageLibraryChangeTracker;Windows.Storage.IStorageLibraryChangeTrackerOptions;
+      Windows.Storage.IStorageProvider;Windows.Storage.IStorageStreamTransaction;
+      Windows.Storage.IStreamedFileDataRequest;Windows.Storage.NameCollisionOption;Windows.Storage.Search;
+      Windows.Storage.StorageDeleteOption;Windows.Storage.StorageFile;Windows.Storage.StorageFolder;
+      Windows.Storage.StorageItemTypes;Windows.Storage.StorageLibraryChange;Windows.Storage.StorageLibraryChangeReader;
+      Windows.Storage.StorageLibraryChangeTracker;Windows.Storage.StorageLibraryChangeTrackerOptions;
+      Windows.Storage.StorageLibraryChangeType;Windows.Storage.StorageOpenOptions;Windows.Storage.StorageProvider;
+      Windows.Storage.StorageStreamTransaction;Windows.Storage.StreamedFileDataRequest;
+      Windows.Storage.StreamedFileDataRequestedHandler;Windows.Storage.StreamedFileFailureMode;Windows.Storage.Streams;
+      Windows.System.IUser;Windows.System.ProcessorArchitecture;Windows.System.User;
+      Windows.System.UserAuthenticationStatus;Windows.System.UserPictureSize;Windows.System.UserType
+    </CsWinRTIncludes>
+  </PropertyGroup>
+
+  <Target Name="UseNuGetContractWinMds" BeforeTargets="CsWinRTGenerateProjection">
+    <PropertyGroup>
+      <CsWinRTWindowsMetadata></CsWinRTWindowsMetadata>
+    </PropertyGroup>
+    <ItemGroup>
+      <CsWinRTInputs Include="$(PkgMicrosoft_Windows_SDK_Contracts)\ref\netstandard2.0\*.winmd" />
+    </ItemGroup>
+  </Target>
+
+  <!-- CsWinRT references the experimental IQueryOptionsAdditionalSearchSources in a generated ABI
+       helper. Scope the exception to that file even when benchmark builds redirect intermediate output. -->
+  <Target Name="ConfigureGeneratedStorageProjection" AfterTargets="CsWinRTIncludeProjection"
+          Condition="'$(CsWinRTGeneratedFilesDir)' != ''">
+    <WriteLinesToFile File="$(CsWinRTGeneratedFilesDir)StorageSearch.editorconfig"
+                      Lines="[Windows.Storage.Search.cs];dotnet_diagnostic.CS8305.severity = none"
+                      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <EditorConfigFiles Include="$(CsWinRTGeneratedFilesDir)StorageSearch.editorconfig" />
+      <FileWrites Include="$(CsWinRTGeneratedFilesDir)StorageSearch.editorconfig" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" PrivateAssets="analyzers;build" />
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
+  </ItemGroup>
+</Project>

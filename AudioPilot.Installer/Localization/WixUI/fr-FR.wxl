@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="fr-FR">
+  <!-- WiX's generic French captions assume a consonant. AudioPilot requires elision. -->
+  <String Id="ErrorDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="MaintenanceTypeDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="VerifyReadyDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="ExitDialog_Title" Value="Installation d’[ProductName]" />
+  <String Id="InstallDirDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="CancelDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="BrowseDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="OutOfRbDiskDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="OutOfDiskDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="WelcomeDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="LicenseAgreementDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="MaintenanceWelcomeDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="DiskCostDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="FatalError_Title" Value="Installation d’[ProductName]" />
+  <String Id="FilesInUse_Title" Value="Installation d’[ProductName]" />
+  <String Id="MsiRMFilesInUse_Title" Value="Installation d’[ProductName]" />
+  <String Id="PrepareDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="ProgressDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="ResumeDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="WaitForCostingDlg_Title" Value="Installation d’[ProductName]" />
+  <String Id="UserExit_Title" Value="Installation d’[ProductName]" />
+  <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Bienvenue dans l’assistant d’installation d’[ProductName]" />
+  <String Id="PrepareDlgTitle" Value="{\WixUI_Font_Bigger}Préparation de l’installation d’[ProductName]" />
+  <String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Assistant de maintenance d’[ProductName]" />
+  <String Id="CancelDlgText" Value="Voulez-vous annuler l’installation d’[ProductName] ?" />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Fin de l’assistant d’installation d’[ProductName]" />
+  <String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}Installation d’[ProductName]" />
+  <String Id="ProgressDlgTitleChanging" Value="{\WixUI_Font_Title}Modification d’[ProductName]" />
+  <String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}Réparation d’[ProductName]" />
+  <String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}Désinstallation d’[ProductName]" />
+  <String Id="ProgressDlgTitleUpdating" Value="{\WixUI_Font_Title}Mise à jour d’[ProductName]" />
+  <String Id="ResumeDlgTitle" Value="{\WixUI_Font_Bigger}Reprise de l’installation d’[ProductName]" />
+  <String Id="ResumeDlgDescription" Value="L’assistant va terminer l’installation d’[ProductName]. Cliquez sur Installer pour continuer ou sur Annuler pour quitter l’assistant." />
+  <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}Installation d’[ProductName] interrompue" />
+  <String Id="UserExitDescription1" Value="L’installation d’[ProductName] a été interrompue. Votre système n’a pas été modifié. Relancez le programme d’installation pour réessayer." />
+  <String Id="FatalErrorDescription1" Value="Une erreur a interrompu l’installation d’[ProductName]. Votre système n’a pas été modifié. Relancez le programme d’installation pour réessayer." />
+  <String Id="VerifyReadyDlgRepairText" Value="Cliquez sur Réparer pour réparer l’installation d’[ProductName], sur Précédent pour vérifier les paramètres ou sur Annuler pour quitter l’assistant." />
+</WixLocalization>
