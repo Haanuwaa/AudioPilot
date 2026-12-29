@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "AudioPilot ile cihazları, ses düzeyini, sessiz modu, rutinleri ve medya oynatımını bir tuşla veya döner düğmeyle denetleyin.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Çıkış ses düzeyi ve sessize alma",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ses düzeyini ayarla",
+        "Push": "Sesi aç veya kapat"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Giriş ses düzeyi ve sessize alma",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ses düzeyini ayarla",
+        "Push": "Sesi aç veya kapat"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Mikrofonu ve çıkışı sessize al"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Çıkışı değiştir"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Girişi değiştir"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Rutini çalıştır"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Medya denetimleri"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Uygulama sesi",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ses düzeyini ayarla",
+        "Push": "Sesi aç veya kapat"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Miks dengesi",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Dengeyi ayarla",
+        "Push": "Dengeyi ortala"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "AudioPilot’ı aç"
+  },
+  "Localization": {
+    "Offline": "Çevrimdışı",
+    "Partial": "Kısmen",
+    "Deafened": "Tümü sessiz",
+    "Deafen": "Sessize al",
+    "Pick routine": "Rutin seç",
+    "No output": "Çıkış yok",
+    "No input": "Giriş yok",
+    "Unavailable": "Kullanılamaz",
+    "Muted": "Sessizde",
+    "Input": "Giriş",
+    "Output": "Çıkış",
+    "Play/pause": "Çal/Duraklat",
+    "Play": "Oynat",
+    "Pause": "Duraklat",
+    "Next": "Sonraki",
+    "Previous": "Önceki",
+    "Forward": "İleri",
+    "Back": "Geri",
+    "Seek step": "Sarma adımı",
+    "Cycle": "Değiştir",
+    "Unpin": "Sabiti kaldır",
+    "Mix balance": "Miks dengesi",
+    "Toggle mute": "Sesi aç/kapat",
+    "Vol +": "Ses +",
+    "Vol −": "Ses −",
+    "Mute": "Sessize al",
+    "Unmute": "Sesi aç",
+    "Left": "Sol",
+    "Right": "Sağ",
+    "Center": "Orta",
+    "App": "Uygulama",
+    "Group": "Grup",
+    "Focused app": "Ön plan uyg.",
+    "Quick Mixer": "Hızlı mikser",
+    "Devices": "Cihazlar",
+    "Now playing": "Şimdi çalıyor",
+    "Routines": "Rutinler",
+    "Routing": "Yönlendirme",
+    "Settings": "Ayarlar"
+  }
+}

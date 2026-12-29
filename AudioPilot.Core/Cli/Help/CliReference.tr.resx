@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>Kullanım:</value></data>
+  <data name="topics" xml:space="preserve"><value>Konular:</value></data>
+  <data name="examples" xml:space="preserve"><value>Örnekler:</value></data>
+  <data name="notes" xml:space="preserve"><value>Notlar:</value></data>
+  <data name="help" xml:space="preserve"><value>Söz dizimi için help all, örnekler için help &lt;topic&gt; kullanın. PowerShell’de .\AudioPilot.Cli.exe dosyasını kendi klasöründen çalıştırın veya klasörü PATH’e ekleyin.</value></data>
+  <data name="running" xml:space="preserve"><value>Bu komutları kullanmadan önce AudioPilot’ı başlatın.</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json verileri gizlemeden yapılandırılmış çıktı verir. Destekleniyorsa --redact kullanın.</value></data>
+  <data name="exit" xml:space="preserve"><value>Çıkış kodları: 0 başarı, 1 oynatma, 2 kullanım, 3 işlem, 4 iletme, 5 ön koşul, 6 protokol, 7 çalışma zamanı, 8 çıktı iletimi, 70 iç hata, 71/73/74/75 başlatıcı. Yazmayı yinelemeden önce durumu kontrol edin.</value></data>
+  <data name="language" xml:space="preserve"><value>Dili seçmek için sona --lang &lt;code&gt; ekleyin. Yönlendirilen metin varsayılan olarak İngilizcedir. JSON değişmez.</value></data>
+  <data name="requires" xml:space="preserve"><value>AudioPilot çalışıyor olmalıdır.</value></data>
+  <data name="summary.core" xml:space="preserve"><value>Uygulamayı göster, kapat veya denetle</value></data>
+  <data name="notes.core" xml:space="preserve"><value>show, hide ve exit için uygulama çalışmalıdır. status uygulama kapalıyken de çalışır. exit için 0, isteğin kabul edildiğini belirtir.</value></data>
+  <data name="summary.update" xml:space="preserve"><value>Güncellemeleri denetle ve yönet</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check paket indirmez. apply ve resume için tam sürüm numarası, --approve ve çalışan bir AudioPilot gerekir. 0 kodu isteğin kabul edildiğini gösterir. Kurulumun tamamlanıp tamamlanmadığını update status ile denetleyin.</value></data>
+  <data name="summary.window" xml:space="preserve"><value>Pencereyi taşı, boyutlandır veya sıfırla</value></data>
+  <data name="notes.window" xml:space="preserve"><value>Fiziksel piksellere çerçeve dahildir. set büyütülmüş pencereyi geri yükler. Uygulama kapalıysa kayıtlı konum değişir.</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>PowerShell veya Bash için tamamlama oluştur</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>Betiği kurmadan yazdırır.</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>Geçmişi incele ve tanı verilerini dışa aktar</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle hassas verileri gizler. --include-sensitive yalnızca yerel ve özel incelemeler içindir. --detail manifest dosya ayrıntılarını gösterir.</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>Tarayıcı bağlantısını denetle</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>Site adları, başlıklar ve sekme kimlikleri olmadan bağlantıları ve sabitleme durumunu gösterir. Belge sınırı bağlantı başına geçerlidir.</value></data>
+  <data name="summary.media" xml:space="preserve"><value>Oynatmayı ve ileri geri sarmayı denetle</value></data>
+  <data name="notes.media" xml:space="preserve"><value>Oynatıcıyı media status ile denetleyin, sonrakini media cycle ile sabitleyin. play ve pause sonuç doğrulanmadan kabul edilebilir. seek için 1.5s veya 1:30 kullanın. --require-running uygulamanın çalışmasını gerektirir.</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>Çıkışı, girişi veya ikisini birden sessize al</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>Mod verilmezse durum tersine çevrilir. --json sonucu gösterir. Varsayılan olarak mute output seçilen çıkış rollerini, mute input ise tüm varsayılan girişleri kapsar. Durumlar farklıysa ilk geçiş sesi kapatır. mute deafen için masaüstü uygulaması çalışıyor olmalıdır. Bu komut tüm varsayılan aygıtların sesini kapatır ve yalnızca kendi değişikliklerini geri alır.</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>Komutun yalnızca masaüstü uygulaması çalışırken yürütülmesi için sona --require-running ekleyin.</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>Giriş sesini dinlemeyi yönet</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>on, off veya toggle belirtin. Giriş izleme durumunu değiştirmeden kontrol etmek için status kullanın.</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>Ses düzeyini denetle veya ayarla</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output ana çıkışı, input ana girişi seçer. Başka bir cihaz seçmek için --device veya --device-id kullanın. set 0–100, adjust -100 ile 100 arasında puan kabul eder. Aygıt sınırları geçerlidir. set 0 sessize alır, adjust 0 değişiklik yapmaz.</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>Ses durumunu açıkla</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>Sesi değiştirmeden korumaları ve etkin rutinleri gösterir.</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>Miks dengesini ayarla</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>-100 (sol) ile 100 (sağ) arasında tam sayı girin. reset ortaya döner.</value></data>
+  <data name="summary.target" xml:space="preserve"><value>Çıkışı, girişi veya uygulama sesini denetleyin</value></data>
+  <data name="notes.target" xml:space="preserve"><value>Ana çıkış için output, ana giriş için input, foreground, yürütülebilir dosyanın tam yolu veya paketlenmiş uygulama kimliğini seçin. output ve input için adjust, sessiz durumunu değiştirmeden düzeyi ±0.1 ile ±100 yüzde puan arasında ayarlar (en fazla bir ondalık basamak). target mute output yalnızca ana çıkışı, target mute input yalnızca ana girişi etkiler. Ayarlanan kapsam için mute output veya mute input komutunu kullanın.</value></data>
+  <data name="summary.open" xml:space="preserve"><value>AudioPilot paneli aç</value></data>
+  <data name="summary.app" xml:space="preserve"><value>Uygulama oturumlarını ve ses yollarını denetle</value></data>
+  <data name="notes.app" xml:space="preserve"><value>Birden fazla eşleşmede --pid kullanın. list --input salt okunurdur. group için uygulama çalışmalıdır. route clear ilgili uygulamanın Windows varsayılanına dönmesini sağlar. Kayıtlı yol hemen etkinleşmeyebilir. Kod 3 ise yeniden denemeden önce durumu denetleyin.</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>Rutinleri denetle, çalıştır veya duraklat</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause geçerli oturumda otomasyonu 1–1440 dakika veya resume komutuna kadar duraklatır. check --all sesi değiştirmez. Kodlar: 0 hazır, 3 denetim eksik, 5 engelli. import, --replace yoksa birleştirir.</value></data>
+  <data name="summary.config" xml:space="preserve"><value>Ayarları denetle, doğrula veya kaydet</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import varsayılan olarak birleştirir. --replace öncesinde --dry-run ile deneyin. validate --file bağlı aygıtları denetlemez. --redact yalnızca get veya set tarafından döndürülen değeri gizler.</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>Geçici ayarları yönet</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set ve reset için uygulama çalışmalıdır. Değişiklikler çıkışa kadar sürer. Kaydetmek için config set kullanın.</value></data>
+  <data name="summary.network" xml:space="preserve"><value>Rutinler için ağ bul</value></data>
+  <data name="notes.network" xml:space="preserve"><value>Adlar konumunuzu açığa çıkarabilir. Paylaşmadan önce --redact kullanın.</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>Giriş, çıkış ve MIDI aygıtları bul</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find büyük küçük harf ayrımı yapmadan ad veya kimlikte arar. list midi bağlantı noktalarını açmaz.</value></data>
+  <data name="summary.references" xml:space="preserve"><value>Eksik aygıt ve uygulama başvurularını bul</value></data>
+  <data name="notes.references" xml:space="preserve"><value>Ayarlar değişmez. Kod 5 inceleme gerektiğini, 3 taramanın eksik olduğunu belirtir.</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>Yedek aygıta otomatik geçişi denetle</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>Uygulama kapalıyken yalnızca kayıtlı kural görünür.</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>Geçiş sırasını denetle veya düzenle</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder tüm kimlikleri tekrarsız ister. Sınır ve denge etkin çıkışa hemen uygulanır.</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>Girişi veya çıkışı değiştir</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>Aygıt belirtilmezse kayıtlı sıra kullanılır. Aynı adlar için --device-id kullanın. --reverse ile aygıt seçilemez. --dry-run önizleme sağlar. Sessize alma seçenekleri yalnızca çıkış değiştirirken geçerlidir.</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>Ses, rutin, sarma adımı ve miks dengesi değişikliklerini izle</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>İlk satırda tam durum (snapshot) gösterilir. Tam durumun hangi değişikliklerde yeniden gösterileceğini --events ile seçin. --redact aygıt adlarını ve rutin kimliklerini gizler. Durdurmak için Ctrl+C tuşlarına basın.</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>Aygıtın hazır olmasını bekle</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>--input veya --output seçin. Hiçbiri belirtilmezse her iki tür de kabul edilir.</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>Windows ile başlatmayı ayarla</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open için uygulama çalışmalıdır.</value></data>
+  <data name="key.language" xml:space="preserve"><value>Uygulama ve etkileşimli CLI dili. System, Windows dilini kullanır.</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>Eşleşen MIDI girişlerini aç. Boşsa dışlananlar hariç tümünü aç.</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>Dahil edilse bile bu MIDI bağlantı noktalarını yok say.</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>MIDI ses eşlemeleri. Temizlemek için [] kullanın.</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>İzleme çıkışının sabit kimliği. Büyük küçük harfleri ve boşlukları koruyun.</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>Olay yokken sorgu aralığı. Kısa işlemler gözden kaçabilir.</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>Son düzenlemeden sonra kaydetme gecikmesi.</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>Çıkış değişimlerini birleştirme süresi.</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>Giriş değişimlerini birleştirme süresi.</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>Doğrulanmamış geçişi yeniden deneme gecikmesi.</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>Geçişte COM hatası sonrası bekleme.</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>İlk deneme dahil geçiş denemesi sayısı.</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>Bluetooth cihazı başına deneme sayısı.</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>Ses cihazını bekleme hariç deneme süresi.</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>Aynı cihazdaki denemeler arası en kısa süre.</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>Yalnızca Bluetooth olma olasılığı yüksek cihazlara yeniden bağlan.</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>Yeniden bağlanınca ses cihazı için en uzun bekleme.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>Deneme sonrası kontrol gecikmesi.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>Hızlı kontrol gecikmesi.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>İlk kontrol aralığı.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>Ara kontrol aralığı.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>Geç veya ertelenen kontrol aralığı.</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>Bağlantı algılandıktan sonraki kontrol aralığı.</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>Gerekli kesintisiz etkinlik süresi.</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>Zaman aşımında ek süre.</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>Geç değişim için izleme süresi.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>Denemeler duraklatılmadan önceki zaman aşımı sayısı.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>Denemelerin duraklatılacağı süre.</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>Cihaz bildirimlerini birleştirme süresi.</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>Pencere gizliyken veya ilk bildirimde kısa gecikme.</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>Geçişten sonra yinelenen bağlantı bildirimlerini gizle. 0 gösterir.</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>Oturum yenilemelerini birleştirme süresi.</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>Pencere gösterildiğinde karıştırıcı yenileme gecikmesi.</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>Görünür karıştırıcı etkinleştirildiğinde yenileme gecikmesi.</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>Etkileşimli önbellek süresi. 0 yeniden kullanımı kapatır.</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>Arka plan önbellek süresi.</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>Karıştırıcı tanılama özeti dönemi.</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>Önbellek günlük kayıtları arasındaki yenileme sayısı.</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>Uykudan sonra kısayol kaydını yeniden deneme gecikmesi.</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>Aynı tarayıcıdaki oynatma için başlangıç eşiği.</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>Aynı uygulamadaki duraklatılmış oturumlar için başlangıç eşiği.</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>Aynı uygulamadaki belirsiz oturumlar için başlangıç eşiği.</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>Çelişen tarayıcı konumlarını gruplama aralığı.</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>Meta veriyi yeniden kullanmak için en büyük konum farkı.</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>Tek tercih edilen kaynakta en kısa izleme aralığı. 0 sınırsız.</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>Medya özetleri arasındaki olay sayısı.</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>Olaylarda kontrol edilen özet aralığı.</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>Eski durum temizliği arasındaki komut sayısı.</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>Komutlarda kontrol edilen temizleme aralığı.</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>Steam Big Picture olaylarını birleştirme süresi.</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>Big Picture kapanışını doğrulama gecikmesi.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>Eşleştirilmiş cihaz bağlantı kontrolleri.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>Eşleştirme sonrası kontroller arası süre.</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>virgülle ayrılmış ad parçaları veya boş</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>MidiVolumeMapping JSON dizisi veya []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>kayıtlı</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>yalnızca bu oturum</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>geçici, config ile kaydedin</value></data>
+  <data name="key.default" xml:space="preserve"><value>varsayılan</value></data>
+</root>

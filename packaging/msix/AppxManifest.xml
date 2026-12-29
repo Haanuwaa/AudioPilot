@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+         xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap5 uap10 desktop desktop4 rescap">
+  <!-- Private deployment test only. Never submit or publish this identity. -->
+  <Identity Name="Haanuwaa.AudioPilot.Lab" Publisher="CN=AudioPilot Local Lab"
+            Version="1.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>AudioPilot Lab</DisplayName>
+    <PublisherDisplayName>AudioPilot Lab</PublisherDisplayName>
+    <Logo>Assets\Store.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources><Resource Language="en-US" /></Resources>
+  <Applications>
+    <Application desktop4:SupportsMultipleInstances="true" Id="AudioPilot" Executable="AudioPilot.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="AudioPilot Lab" Description="AudioPilot desktop audio controls"
+          Square150x150Logo="Assets\Square150.png" Square44x44Logo="Assets\Square44.png" BackgroundColor="transparent" />
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask" Executable="AudioPilot.exe"
+                           EntryPoint="Windows.FullTrustApplication" uap10:Parameters="-startup">
+          <desktop:StartupTask TaskId="AudioPilotStartup" Enabled="false" DisplayName="AudioPilot Lab" />
+        </desktop:Extension>
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="AudioPilot.Cli.exe"
+                        EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias desktop4:Subsystem="console">
+            <uap5:ExecutionAlias Alias="AudioPilot.Lab.Cli.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>

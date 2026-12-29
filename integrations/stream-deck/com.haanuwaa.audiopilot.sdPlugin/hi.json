@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "AudioPilot में कुंजी या डायल से डिवाइस, वॉल्यूम, म्यूट, रूटीन और मीडिया नियंत्रित करें।",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "आउटपुट वॉल्यूम और म्यूट",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "वॉल्यूम बदलें",
+        "Push": "म्यूट चालू या बंद करें"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "इनपुट वॉल्यूम और म्यूट",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "वॉल्यूम बदलें",
+        "Push": "म्यूट चालू या बंद करें"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "दोनों म्यूट करें"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "आउटपुट बदलें"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "इनपुट बदलें"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "रूटीन चलाएँ"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "मीडिया नियंत्रण"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "ऐप का ऑडियो",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "वॉल्यूम बदलें",
+        "Push": "म्यूट चालू या बंद करें"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "मिक्स संतुलन",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "संतुलन बदलें",
+        "Push": "संतुलन रीसेट करें"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "AudioPilot खोलें"
+  },
+  "Localization": {
+    "Offline": "ऑफ़लाइन",
+    "Partial": "आंशिक",
+    "Deafened": "दोनों म्यूट",
+    "Deafen": "दोनों म्यूट करें",
+    "Pick routine": "रूटीन…",
+    "No output": "आउटपुट नहीं",
+    "No input": "इनपुट नहीं",
+    "Unavailable": "अनुपलब्ध",
+    "Muted": "म्यूट",
+    "Input": "इनपुट",
+    "Output": "आउटपुट",
+    "Play/pause": "चलाएँ/रोकें",
+    "Play": "चलाएँ",
+    "Pause": "रोकें",
+    "Next": "अगला",
+    "Previous": "पिछला",
+    "Forward": "आगे",
+    "Back": "पीछे",
+    "Seek step": "अंतराल",
+    "Cycle": "बदलें",
+    "Unpin": "अनपिन",
+    "Mix balance": "मिक्स संतुलन",
+    "Toggle mute": "म्यूट बदलें",
+    "Vol +": "वॉल्यूम +",
+    "Vol −": "वॉल्यूम −",
+    "Mute": "म्यूट करें",
+    "Unmute": "अनम्यूट करें",
+    "Left": "बाएँ",
+    "Right": "दाएँ",
+    "Center": "बीच में",
+    "App": "ऐप",
+    "Group": "समूह",
+    "Focused app": "सक्रिय ऐप",
+    "Quick Mixer": "क्विक मिक्सर",
+    "Devices": "डिवाइस",
+    "Now playing": "अभी चल रहा है",
+    "Routines": "रूटीन",
+    "Routing": "रूटिंग",
+    "Settings": "सेटिंग्स"
+  }
+}

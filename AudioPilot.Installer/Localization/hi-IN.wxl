@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="hi-IN" Codepage="65001" SummaryInformationCodepage="1252">
+  <String Id="Language" Value="1081" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="यह फ़ोल्डर रखने के लिए आगे या दूसरे के लिए बदलें पर क्लिक करें।" />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="[ProductName] हटाने के विकल्प देखने के लिए आगे पर क्लिक करें। बिना बदलाव के बाहर निकलने के लिए रद्द करें पर क्लिक करें।" />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}[ProductName] हटाएँ" />
+  <String Id="MaintenanceTypeDlgDescription" Value="सहेजा गया डेटा रखना है या नहीं, यह चुनने के लिए हटाएँ पर क्लिक करें।" />
+  <String Id="SwitchValueRange" Value="का मान दिया जाए तो वह 0 या 1 होना चाहिए।" />
+  <String Id="InvalidDataFolder" Value="AudioPilot डेटा फ़ोल्डर की पुष्टि नहीं कर सका। नए इंस्टॉलेशन के लिए कमांड लाइन पर AUDIOPILOT_DATA_FOLDER में इस पीसी के ऐसे खाली फ़ोल्डर का पथ दें जिसमें आप लिख सकें। अनइंस्टॉल करते समय अपना डेटा रखें।" />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] के लिए Windows का संगत 64-बिट संस्करण चाहिए।" />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] के लिए Windows 10 संस्करण 2004 (बिल्ड 19041) या बाद का संस्करण चाहिए।" />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] एक बार में सिर्फ़ एक उपयोगकर्ता के लिए इंस्टॉल किया जा सकता है। पूरे कंप्यूटर पर इंस्टॉल करने (ALLUSERS) की सुविधा नहीं है।" />
+  <String Id="ExitLaunchAudioPilot" Value="AudioPilot चलाएँ" />
+  <String Id="SetupDialogTitle" Value="[ProductName] सेटअप" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}वैकल्पिक सुविधाएँ" />
+  <String Id="CliOptionsDescription" Value="इंस्टॉलेशन के लिए अतिरिक्त विकल्प चुनें।" />
+  <String Id="CliOptionsDesktopShortcut" Value="डेस्कटॉप पर शॉर्टकट बनाएँ" />
+  <String Id="CliOptionsStartMenuShortcut" Value="स्टार्ट मेन्यू में शॉर्टकट बनाएँ" />
+  <String Id="CliOptionsAddToPath" Value="AudioPilot CLI को PATH में जोड़ें (स्वचालन के लिए सुझाया गया)" />
+  <String Id="CliOptionsInfo" Value="PATH में जोड़ने पर सेटअप के बाद नए टर्मिनल से 'AudioPilot.Cli.exe' चला सकते हैं। ये विकल्प सिर्फ़ आपके Windows खाते पर लागू होंगे। अनइंस्टॉल करते समय सेटिंग्स और लॉग तभी मिटेंगे जब आप उन्हें मिटाना चुनेंगे।" />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}[ProductName] हटाएँ" />
+  <String Id="CleanUninstallDescription" Value="चुनें कि AudioPilot का सहेजा गया डेटा मिटाना है या नहीं।" />
+  <String Id="CleanUninstallBody" Value="सामान्य रूप से अनइंस्टॉल करने पर सेटिंग्स, लॉग, बैकअप, डिवाइस के संदर्भ और विंडो की जगह सुरक्षित रहते हैं। दोबारा इंस्टॉल करने पर इनका फिर उपयोग हो सकता है।" />
+  <String Id="CleanUninstallDeleteData" Value="AudioPilot का सहेजा गया डेटा भी मिटाएँ" />
+  <String Id="CleanUninstallWarning" Value="इससे मौजूदा Windows उपयोगकर्ता की सहेजी गई सेटिंग्स, बैकअप, स्थानीय लॉग, डिवाइस के संदर्भ और विंडो की जगह मिट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।" />
+  <String Id="DowngradeErrorMessage" Value="[ProductName] का नया संस्करण पहले से इंस्टॉल है।" />
+  <String Id="SameVersionErrorMessage" Value="[ProductName] का यह संस्करण पहले से इंस्टॉल है।" />
+  <String Id="UninstallShortcutName" Value="AudioPilot अनइंस्टॉल करें" />
+  <String Id="CleanUninstallShortcutName" Value="AudioPilot अनइंस्टॉल करें और सेटिंग्स मिटाएँ" />
+  <String Id="CleanUninstallShortcutDescription" Value="AudioPilot अनइंस्टॉल करें और सेटिंग्स, लॉग व बैकअप मिटाएँ" />
+  <String Id="CliPathFeatureTitle" Value="CLI को PATH में जोड़ें" />
+  <String Id="CliPathFeatureDescription" Value="अपने उपयोगकर्ता खाते के PATH एनवायरनमेंट वैरिएबल में AudioPilot CLI जोड़ें" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="यहाँ देखें (&amp;L):" />
+  <String Id="WaitForCostingDlgReturn" Value="वापस (&amp;R)" />
+</WixLocalization>

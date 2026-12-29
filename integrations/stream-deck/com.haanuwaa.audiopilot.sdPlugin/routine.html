@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AudioPilot</title>
+    <style>
+        body {
+            color-scheme: dark;
+            margin: 10px;
+            font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+            color: #eee;
+            background: #2d2d2d;
+            display: grid;
+            grid-template-columns: 84px minmax(0, 1fr);
+            gap: 8px 10px;
+        }
+        [hidden] { display: none; }
+        label { text-align: end; align-self: center; overflow-wrap: anywhere; }
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            padding: 4px 7px;
+            font: inherit;
+            color: inherit;
+            background: #414141;
+            border: 1px solid #898989;
+            border-radius: 4px;
+        }
+        input::placeholder { color: #c6c6c6; }
+        :root[dir="rtl"] input[dir="auto"]:placeholder-shown { direction: rtl; }
+        :is(input, select):focus { outline: 2px solid #7fcaff; outline-offset: 1px; }
+        p { grid-column: 1 / -1; margin: 0; font-size: 12px; color: #c6c6c6; }
+        p:lang(ko) { word-break: keep-all; }
+        #status { color: #ffce8c; }
+        @media (prefers-color-scheme: light) {
+            body { color-scheme: light; background: #f5f5f5; color: #222; }
+            input, select { background: white; }
+            input::placeholder, p { color: #555; }
+            #status { color: #924500; }
+            :is(input, select):focus { outline-color: #006bb4; }
+        }
+        @media (max-width: 310px) {
+            body { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+            label { text-align: start; }
+        }
+    </style>
+</head>
+<body>
+    <label id="caption" for="routine" hidden>Routine</label>
+    <input id="routine" dir="auto" maxlength="128" placeholder="Name or ID" aria-describedby="hint"
+           autocomplete="off" spellcheck="false" hidden>
+    <label id="scopeLabel" for="scope" hidden>Target</label>
+    <select id="scope" hidden>
+        <option value="">Choose…</option>
+        <option value="foreground">Focused app</option>
+        <option value="app">App</option>
+        <option value="group">Saved group</option>
+    </select>
+    <label id="appLabel" for="app" hidden>App</label>
+    <input id="app" dir="ltr" maxlength="512" aria-describedby="hint" autocomplete="off" spellcheck="false" hidden>
+    <label id="groupLabel" for="group" hidden>Group</label>
+    <select id="group" aria-describedby="hint" hidden><option value="">Choose…</option></select>
+    <label id="pressLabel" for="press" hidden>Command</label>
+    <select id="press" hidden>
+        <option value="toggle">Toggle mute</option>
+        <option value="up">Volume +2</option>
+        <option value="down">Volume −2</option>
+        <option value="on">Mute</option>
+        <option value="off">Unmute</option>
+    </select>
+    <label id="balanceLabel" for="balance" hidden>Command</label>
+    <select id="balance" hidden>
+        <option value="reset">Reset balance</option>
+        <option value="left">Left 5</option>
+        <option value="right">Right 5</option>
+    </select>
+    <label id="windowLabel" for="window" hidden>Window</label>
+    <select id="window" hidden>
+        <option value="mixer">Quick Mixer</option>
+        <option value="picker">Devices</option>
+        <option value="media">Now playing</option>
+        <option value="routines">Routines</option>
+        <option value="routing">Routing</option>
+        <option value="mix">Mix balance</option>
+        <option value="settings">Settings</option>
+    </select>
+    <label id="titleLabel" for="title" hidden>Key title</label>
+    <input id="title" dir="auto" maxlength="48" autocomplete="off" spellcheck="false" hidden>
+    <p id="hint" role="status" hidden></p>
+    <label id="mediaLabel" for="media" hidden>Command</label>
+    <select id="media" hidden>
+        <option value="play-pause">Play/pause</option>
+        <option value="play">Play</option>
+        <option value="pause">Pause</option>
+        <option value="next">Next track</option>
+        <option value="previous">Previous track</option>
+        <option value="forward">Seek forward</option>
+        <option value="backward">Seek backward</option>
+        <option value="cycle-step">Cycle seek step</option>
+        <option value="cycle">Cycle player</option>
+        <option value="unpin">Unpin player</option>
+    </select>
+    <label id="languageLabel" for="language">Language</label>
+    <select id="language">
+        <option id="automatic" value="">Stream Deck</option>
+        <option value="en" lang="en">English</option>
+        <option value="id" lang="id">Bahasa Indonesia</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="pl" lang="pl">Polski</option>
+        <option value="pt_BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="tr" lang="tr">Türkçe</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="uk" lang="uk">Українська</option>
+        <option value="ar" lang="ar" dir="rtl">العربية</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+        <option value="th" lang="th">ไทย</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh_CN" lang="zh-CN">简体中文</option>
+        <option value="zh_TW" lang="zh-TW">繁體中文</option>
+        <option value="ko" lang="ko">한국어</option>
+    </select>
+    <p id="status" role="status" hidden></p>
+    <script src="locale.js"></script>
+    <script>
+        const messages = {
+            pl: ["Procedura", "Nazwa lub ID", "Tytuł klawisza", "Opcjonalnie", "Podaj ID, aby klawisz pokazywał, czy procedura jest aktywna lub ścisza dźwięk. Tytuł zmienia tylko tekst na klawiszu.", "Język", "Utracono połączenie. Otwórz akcję ponownie, aby ją edytować."],
+            th: ["กิจวัตร", "ชื่อหรือ ID", "ชื่อบนปุ่ม", "ไม่บังคับ", "ป้อน ID เพื่อให้ปุ่มแสดงว่ากิจวัตรกำลังทำงานหรือลดระดับเสียงอยู่หรือไม่ ชื่อบนปุ่มจะเปลี่ยนเฉพาะข้อความที่แสดงบนปุ่ม", "ภาษา", "ขาดการเชื่อมต่อ เปิดการทำงานนี้อีกครั้งเพื่อแก้ไข"],
+            zh_TW: ["規則", "名稱或 ID", "按鍵標題", "選填", "輸入 ID，按鍵上就會顯示規則是否生效或正在降低音量。標題只會變更按鍵上的文字。", "語言", "連線已中斷。請重新開啟此動作以進行編輯。"],
+            ko: ["루틴", "이름 또는 ID", "키 제목", "선택 사항", "루틴이 활성 상태인지, 볼륨을 낮추고 있는지 키에 표시하려면 ID를 입력하세요. 제목은 키에 표시되는 텍스트만 변경합니다.", "언어", "연결이 끊어졌습니다. 편집하려면 동작을 다시 여세요."],
+            tr: ["Rutin", "Ad veya kimlik", "Tuş başlığı", "İsteğe bağlı", "Rutinin etkin olup olmadığını ve sesi kısıp kısmadığını görmek için kimliğini girin. Başlık yalnızca tuştaki metni değiştirir.", "Dil", "Bağlantı kesildi. Düzenlemek için eylemi yeniden açın."],
+            ar: ["روتين", "الاسم أو المعرّف", "عنوان الزر", "اختياري", "أدخل المعرّف ليظهر على الزر ما إذا كان الروتين نشطًا أو يخفض مستوى الصوت. لا يغيّر العنوان سوى النص الظاهر على الزر.", "اللغة", "انقطع الاتصال. أعد فتح الإجراء لتعديله."],
+            it: ["Routine", "Nome o ID", "Titolo tasto", "Facoltativo", "Inserisci l’ID per vedere se la routine è attiva o sta abbassando il volume. Il titolo modifica solo il testo sul tasto.", "Lingua", "Connessione interrotta. Riapri l’azione per modificarla."],
+            hi: ["रूटीन", "नाम या आईडी", "कुंजी का शीर्षक", "वैकल्पिक", "रूटीन सक्रिय है या वॉल्यूम घटा रहा है, यह दिखाने के लिए आईडी दें। शीर्षक सिर्फ़ कुंजी पर दिखने वाला टेक्स्ट बदलता है।", "भाषा", "कनेक्शन टूट गया। बदलाव करने के लिए यह क्रिया फिर खोलें।"],
+            id: ["Rutinitas", "Nama atau ID", "Judul tombol", "Opsional", "Gunakan ID untuk menunjukkan saat rutinitas aktif atau menurunkan volume. Judul hanya mengubah teks pada tombol.", "Bahasa", "Koneksi terputus. Buka kembali tindakan ini untuk mengeditnya."],
+            uk: ["Сценарій", "Назва або ID", "Підпис клавіші", "Необов’язково", "Укажіть ID, щоб бачити, коли сценарій активний або приглушує звук. Підпис змінює лише текст на клавіші.", "Мова", "Зв’язок втрачено. Відкрийте дію знову для редагування."],
+            en: ["Routine", "Name or ID", "Key title", "Optional", "Use an ID for active and ducking indicators. A title changes only what the key displays.", "Language", "Disconnected. Reopen the action to edit it."],
+            es: ["Rutina", "Nombre o ID", "Título", "Opcional", "Usa el ID para ver si la rutina está activa o reduce el volumen. El título solo cambia el texto de la tecla.", "Idioma", "Sin conexión. Vuelve a abrir la acción para editarla."],
+            de: ["Routine", "Name oder ID", "Tastentitel", "Optional", "Mit der ID zeigt die Taste an, ob die Routine aktiv ist oder die Lautstärke absenkt. Der Titel ändert nur die Beschriftung.", "Sprache", "Verbindung getrennt. Öffne die Aktion zum Bearbeiten erneut."],
+            fr: ["Routine", "Nom ou ID", "Libellé", "Facultatif", "Utilisez l’ID pour voir si la routine est active ou réduit le volume. Le libellé change uniquement le texte de la touche.", "Langue", "Connexion perdue. Rouvrez l’action pour la modifier."],
+            pt_BR: ["Rotina", "Nome ou ID", "Título", "Opcional", "Use o ID para ver se a rotina está ativa ou reduzindo o volume. O título altera apenas o texto da tecla.", "Idioma", "Sem conexão. Reabra a ação para editá-la."],
+            ru: ["Сценарий", "Имя или ID", "Подпись", "Необязательно", "Укажите ID, чтобы видеть, активен ли сценарий и снижает ли он громкость. Подпись меняет только текст на клавише.", "Язык", "Нет связи. Чтобы изменить действие, откройте его заново."],
+            ja: ["ルーチン", "名前または ID", "キーの表示名", "任意", "ID を指定すると、ルーチンが有効なときや音量を下げているときにアイコンが変わります。表示名はキーの文字だけを変更します。", "言語", "接続が切れました。編集するにはアクションを開き直してください。"],
+            zh_CN: ["规则", "名称或 ID", "按键标题", "可选", "输入 ID 可查看规则是否已触发或正在降低音量。标题仅影响按键上显示的文字。", "语言", "连接已断开。请重新打开该操作以进行编辑。"],
+        };
+        const mediaMessages = {
+            pl: ["Polecenie", "Odtwórz lub wstrzymaj", "Odtwórz", "Wstrzymaj", "Następny utwór", "Poprzedni utwór", "Przewiń do przodu", "Przewiń do tyłu", "Przełącz krok przewijania", "Przełącz odtwarzacz", "Odepnij odtwarzacz"],
+            th: ["คำสั่ง", "เล่นหรือหยุดชั่วคราว", "เล่น", "หยุดชั่วคราว", "แทร็กถัดไป", "แทร็กก่อนหน้า", "เลื่อนไปข้างหน้า", "เลื่อนย้อนกลับ", "วนระยะเลื่อนเวลา", "สลับโปรแกรมเล่น", "เลิกปักหมุดโปรแกรมเล่น"],
+            zh_TW: ["命令", "播放或暫停", "播放", "暫停", "下一首", "上一首", "快轉", "倒轉", "切換跳轉間隔", "切換播放器", "取消固定播放器"],
+            ko: ["명령", "재생/일시 중지", "재생", "일시 중지", "다음 트랙", "이전 트랙", "앞으로 이동", "뒤로 이동", "탐색 간격 순환", "미디어 플레이어 순환", "플레이어 고정 해제"],
+            tr: ["Komut", "Oynat/duraklat", "Oynat", "Duraklat", "Sonraki parça", "Önceki parça", "İleri sar", "Geri sar", "Sarma adımını değiştir", "Oynatıcıyı değiştir", "Sabitlemeyi kaldır"],
+            ar: ["الأمر", "تشغيل أو إيقاف مؤقت", "تشغيل", "إيقاف مؤقت", "المقطع التالي", "المقطع السابق", "تقديم", "ترجيع", "تغيير مدة التخطي", "تبديل المشغّل", "إلغاء تثبيت المشغّل"],
+            it: ["Comando", "Avvia o metti in pausa", "Avvia", "Pausa", "Brano successivo", "Brano precedente", "Vai avanti", "Torna indietro", "Cambia intervallo", "Cambia lettore", "Sgancia lettore"],
+            hi: ["कमांड", "चलाएँ/रोकें", "चलाएँ", "रोकें", "अगला ट्रैक", "पिछला ट्रैक", "आगे जाएँ", "पीछे जाएँ", "स्किप अंतराल बदलें", "प्लेयर बदलें", "प्लेयर अनपिन करें"],
+            id: ["Perintah", "Putar/jeda", "Putar", "Jeda", "Lagu berikutnya", "Lagu sebelumnya", "Maju", "Mundur", "Ganti interval lompatan", "Ganti pemutar", "Lepas sematan pemutar"],
+            uk: ["Команда", "Відтворення/пауза", "Відтворити", "Пауза", "Наступний трек", "Попередній трек", "Перемотати вперед", "Перемотати назад", "Змінити крок перемотування", "Змінити програвач", "Відкріпити програвач"],
+            en: ["Command", "Play/pause", "Play", "Pause", "Next track", "Previous track", "Seek forward", "Seek backward", "Cycle seek step", "Cycle player", "Unpin player"],
+            es: ["Comando", "Reproducir o pausar", "Reproducir", "Pausar", "Pista siguiente", "Pista anterior", "Avanzar", "Retroceder", "Cambiar intervalo", "Cambiar de reproductor", "Desfijar reproductor"],
+            de: ["Befehl", "Wiedergabe/Pause", "Abspielen", "Pause", "Nächster Titel", "Vorheriger Titel", "Vorspulen", "Zurückspulen", "Sprungweite wechseln", "Player wechseln", "Player lösen"],
+            fr: ["Commande", "Lecture/pause", "Lire", "Pause", "Piste suivante", "Piste précédente", "Avancer", "Reculer", "Changer de pas", "Changer de lecteur", "Détacher le lecteur"],
+            pt_BR: ["Comando", "Reproduzir ou pausar", "Reproduzir", "Pausar", "Próxima faixa", "Faixa anterior", "Avançar", "Retroceder", "Alternar intervalo", "Alternar reprodutor", "Desafixar reprodutor"],
+            ru: ["Команда", "Воспроизведение/пауза", "Воспроизвести", "Пауза", "Следующий трек", "Предыдущий трек", "Перемотать вперёд", "Перемотать назад", "Сменить шаг перемотки", "Сменить плеер", "Открепить плеер"],
+            ja: ["コマンド", "再生・一時停止", "再生", "一時停止", "次の曲", "前の曲", "早送り", "巻き戻し", "シーク幅を切り替え", "プレーヤーを切り替え", "プレーヤーの固定を解除"],
+            zh_CN: ["命令", "播放或暂停", "播放", "暂停", "下一曲", "上一曲", "快进", "快退", "切换跳转步长", "切换播放器", "取消固定播放器"],
+        };
+        const endpointHints = {
+            en: {
+                input: "Controls only the main input, usually your microphone. A separate call microphone keeps its own mute state.",
+                output: "Controls only the main output. A separate call headset keeps its own mute state.",
+                deafen: "Mutes all default inputs and outputs. Press again to restore only the devices AudioPilot muted.",
+            },
+            ar: {
+                input: "يتحكم في جهاز الإدخال الرئيسي فقط. لا تتغير حالة كتم ميكروفون المكالمات المنفصل.",
+                output: "يتحكم في المخرج الرئيسي فقط. لا تتغير حالة كتم سماعة المكالمات المنفصلة.",
+                deafen: "يكتم جميع المداخل والمخارج الافتراضية. اضغط مجددًا لاستعادة حالة الأجهزة التي كتمها AudioPilot فقط.",
+            },
+            de: {
+                input: "Steuert nur das Haupteingabegerät. Ein separates Mikrofon für Anrufe behält seinen Stummschaltstatus.",
+                output: "Steuert nur das Hauptausgabegerät. Der Stummschaltstatus eines separaten Headsets für Anrufe bleibt erhalten.",
+                deafen: "Schaltet alle Standardein- und -ausgänge stumm. Erneutes Drücken stellt nur die von AudioPilot stummgeschalteten Geräte wieder her.",
+            },
+            es: {
+                input: "Solo controla la entrada principal. Si usas otro micrófono para las llamadas, su estado de silencio se mantiene.",
+                output: "Solo controla la salida principal. Si usas otros auriculares para las llamadas, su estado de silencio se mantiene.",
+                deafen: "Silencia todas las entradas y salidas predeterminadas. Vuelve a pulsar para restaurar solo los dispositivos que silenció AudioPilot.",
+            },
+            fr: {
+                input: "Contrôle uniquement l’entrée principale. Un micro distinct pour les appels conserve son état.",
+                output: "Contrôle uniquement la sortie principale. Un casque d’appel distinct conserve son état.",
+                deafen: "Coupe le son de toutes les entrées et sorties par défaut. Appuyez à nouveau pour rétablir le son uniquement sur les appareils mis en sourdine par AudioPilot.",
+            },
+            hi: {
+                input: "सिर्फ़ मुख्य इनपुट को नियंत्रित करता है। कॉल के लिए अलग माइक्रोफ़ोन की म्यूट स्थिति नहीं बदलती।",
+                output: "सिर्फ़ मुख्य आउटपुट को नियंत्रित करता है। कॉल के लिए अलग हेडसेट की म्यूट स्थिति नहीं बदलती।",
+                deafen: "सभी डिफ़ॉल्ट इनपुट और आउटपुट म्यूट करता है। दोबारा दबाने पर सिर्फ़ वे डिवाइस अनम्यूट होंगे जिन्हें AudioPilot ने म्यूट किया था।",
+            },
+            id: {
+                input: "Hanya mengontrol input utama. Status bisu mikrofon terpisah untuk panggilan tetap sama.",
+                output: "Hanya mengontrol output utama. Status bisu headset terpisah untuk panggilan tetap sama.",
+                deafen: "Membisukan semua input dan output default. Tekan lagi untuk memulihkan hanya perangkat yang dibisukan AudioPilot.",
+            },
+            it: {
+                input: "Controlla solo l’ingresso principale. Un microfono separato per le chiamate mantiene il proprio stato audio.",
+                output: "Controlla solo l’uscita principale. Le cuffie separate per le chiamate mantengono il proprio stato audio.",
+                deafen: "Silenzia tutti gli ingressi e le uscite predefiniti. Premi di nuovo per ripristinare solo i dispositivi silenziati da AudioPilot.",
+            },
+            ja: {
+                input: "メインの入力のみを操作します。通話用のマイクが別にある場合、そのミュート状態は変わりません。",
+                output: "メインの出力のみを操作します。通話用のヘッドセットが別にある場合、そのミュート状態は変わりません。",
+                deafen: "すべての既定の入力と出力をミュートします。もう一度押すと、AudioPilot がミュートしたデバイスのみ元に戻します。",
+            },
+            ko: {
+                input: "주 입력 장치만 제어합니다. 별도 통화용 마이크의 음소거 상태는 바뀌지 않습니다.",
+                output: "주 출력 장치만 제어합니다. 별도 통화용 헤드셋의 음소거 상태는 바뀌지 않습니다.",
+                deafen: "모든 기본 입력과 출력을 음소거합니다. 다시 누르면 AudioPilot이 음소거한 장치만 복원합니다.",
+            },
+            pl: {
+                input: "Steruje tylko głównym wejściem. Stan wyciszenia osobnego mikrofonu do rozmów się nie zmienia.",
+                output: "Steruje tylko głównym wyjściem. Wyciszenie osobnego zestawu słuchawkowego do rozmów pozostaje bez zmian.",
+                deafen: "Wycisza wszystkie domyślne wejścia i wyjścia. Naciśnij ponownie, aby przywrócić tylko urządzenia wyciszone przez AudioPilot.",
+            },
+            pt_BR: {
+                input: "Controla apenas a entrada principal. Um microfone separado para chamadas mantém seu estado de mudo.",
+                output: "Controla apenas a saída principal. Um headset separado para chamadas mantém o próprio estado de áudio.",
+                deafen: "Silencia todas as entradas e saídas padrão. Pressione novamente para restaurar apenas os dispositivos silenciados pelo AudioPilot.",
+            },
+            ru: {
+                input: "Управляет только основным устройством ввода. Состояние отдельного микрофона для звонков не меняется.",
+                output: "Управляет только основным выходом. Состояние отдельной гарнитуры для звонков не меняется.",
+                deafen: "Отключает звук всех входов и выходов по умолчанию. Повторное нажатие возвращает звук только на устройствах, где его отключил AudioPilot.",
+            },
+            th: {
+                input: "ควบคุมเฉพาะอินพุตหลัก สถานะปิดเสียงของไมโครโฟนแยกสำหรับการโทรจะไม่เปลี่ยนแปลง",
+                output: "ควบคุมเฉพาะเอาต์พุตหลัก สถานะปิดเสียงของชุดหูฟังแยกสำหรับการโทรจะไม่เปลี่ยนแปลง",
+                deafen: "ปิดเสียงอินพุตและเอาต์พุตเริ่มต้นทั้งหมด กดอีกครั้งเพื่อคืนค่าเฉพาะอุปกรณ์ที่ AudioPilot ปิดเสียงไว้",
+            },
+            tr: {
+                input: "Yalnızca ana girişi denetler. Aramalar için ayrı bir mikrofonun sessiz durumu değişmez.",
+                output: "Yalnızca ana çıkışı denetler. Aramalar için ayrı bir kulaklık kullanıyorsanız sessiz durumu değişmez.",
+                deafen: "Tüm varsayılan giriş ve çıkışları sessize alır. Yalnızca AudioPilot’ın sessize aldığı cihazları geri yüklemek için tekrar basın.",
+            },
+            uk: {
+                input: "Керує лише основним пристроєм введення. Стан окремого мікрофона для дзвінків не змінюється.",
+                output: "Керує лише основним виходом. Стан окремої гарнітури для дзвінків не змінюється.",
+                deafen: "Вимикає звук усіх стандартних входів і виходів. Натисніть ще раз, щоб відновити звук лише на пристроях, які вимкнув AudioPilot.",
+            },
+            zh_CN: {
+                input: "仅控制主输入设备。单独的通话麦克风会保留原来的静音状态。",
+                output: "仅控制主输出。单独用于通话的耳机保持原有静音状态。",
+                deafen: "将所有默认输入和输出静音。再次按下时，仅恢复由 AudioPilot 静音的设备。",
+            },
+            zh_TW: {
+                input: "只控制主要輸入裝置。獨立的通話麥克風會保留原有的靜音狀態。",
+                output: "僅控制主要輸出。獨立的通話用耳機會保留原有的靜音狀態。",
+                deafen: "將所有預設輸入和輸出設為靜音。再次按下時，僅還原由 AudioPilot 設為靜音的裝置。",
+            },
+        };
+        const audioMessages = {
+            pl: {
+                scope: ["Cel", "Wybierz…", "Aktywna aplikacja", "Aplikacja", "Zapisana grupa"], group: "Grupa",
+                press: ["Przełącz wyciszenie", "Głośność +2", "Głośność −2", "Wycisz", "Włącz dźwięk"], balance: ["Resetuj balans", "5 w lewo", "5 w prawo"],
+                window: ["Okno", "Szybki mikser", "Urządzenia", "Teraz odtwarzane", "Procedury", "Przypisania", "Balans miksu", "Ustawienia"],
+                hint: "Podaj pełną ścieżkę do pliku .exe lub ID aplikacji z pakietu. Te dane zostaną zapisane w profilu Stream Deck.",
+                unavailable: "Brak dostępnych grup. Sprawdź AudioPilot i ponownie otwórz tę akcję.",
+            },
+            th: {
+                scope: ["เป้าหมาย", "เลือก…", "แอปที่มีโฟกัส", "แอป", "กลุ่มที่บันทึกไว้"], group: "กลุ่ม",
+                press: ["สลับการปิดเสียง", "ระดับเสียง +2", "ระดับเสียง −2", "ปิดเสียง", "เปิดเสียง"], balance: ["รีเซ็ตสมดุล", "ไปทางซ้าย 5", "ไปทางขวา 5"],
+                window: ["หน้าต่าง", "มิกเซอร์ด่วน", "อุปกรณ์", "กำลังเล่น", "กิจวัตร", "เส้นทางเสียง", "สมดุลเสียง", "การตั้งค่า"],
+                hint: "ป้อนพาธแบบเต็มของไฟล์ .exe หรือ ID ของแอปที่ติดตั้งจากแพ็กเกจ ข้อมูลนี้จะบันทึกไว้ในโปรไฟล์ Stream Deck ของคุณ",
+                unavailable: "ไม่มีกลุ่มที่ใช้ได้ ตรวจสอบ AudioPilot แล้วเปิดการทำงานนี้อีกครั้ง",
+            },
+            zh_TW: {
+                scope: ["目標", "選擇…", "前景應用程式", "應用程式", "已儲存的群組"], group: "群組",
+                press: ["切換靜音", "音量 +2", "音量 −2", "靜音", "取消靜音"], balance: ["重設平衡", "向左 5", "向右 5"],
+                window: ["視窗", "快速混音器", "裝置", "正在播放", "自動化規則", "路由", "混音平衡", "設定"],
+                hint: "請輸入完整的 .exe 路徑或封裝應用程式的 ID。此資訊會儲存在您的 Stream Deck 設定檔中。",
+                unavailable: "沒有可用的群組。請檢查 AudioPilot 並重新開啟此動作。",
+            },
+            ko: {
+                scope: ["대상", "선택…", "포그라운드 앱", "앱", "저장된 그룹"], group: "그룹",
+                press: ["음소거 전환", "볼륨 +2", "볼륨 −2", "음소거", "음소거 해제"], balance: ["밸런스 재설정", "왼쪽으로 5", "오른쪽으로 5"],
+                window: ["창", "빠른 믹서", "장치", "지금 재생 중", "루틴", "라우팅", "믹스 밸런스", "설정"],
+                hint: ".exe 파일의 전체 경로 또는 패키지 앱 ID를 입력하세요. 이 정보는 Stream Deck 프로필에 저장됩니다.",
+                unavailable: "사용할 수 있는 그룹이 없습니다. AudioPilot을 확인한 후 이 동작을 다시 여세요.",
+            },
+            tr: {
+                scope: ["Hedef", "Seçin…", "Ön plandaki uygulama", "Uygulama", "Kayıtlı grup"], group: "Grup",
+                press: ["Sesi aç/kapat", "Ses düzeyi +2", "Ses düzeyi −2", "Sessize al", "Sesi aç"], balance: ["Dengeyi sıfırla", "5 sola", "5 sağa"],
+                window: ["Pencere", "Hızlı mikser", "Cihazlar", "Şimdi çalıyor", "Rutinler", "Yönlendirme", "Miks dengesi", "Ayarlar"],
+                hint: ".exe dosyasının tam yolunu veya paketlenmiş uygulamanın kimliğini girin. Bu bilgi Stream Deck profilinize kaydedilir.",
+                unavailable: "Kullanılabilir grup yok. AudioPilot’ı kontrol edip bu eylemi yeniden açın.",
+            },
+            ar: {
+                scope: ["الهدف", "اختر…", "التطبيق النشط", "تطبيق", "مجموعة محفوظة"], group: "المجموعة",
+                press: ["تبديل كتم الصوت", "رفع الصوت درجتين", "خفض الصوت درجتين", "كتم الصوت", "إلغاء كتم الصوت"], balance: ["إعادة التوازن إلى الوسط", "٥ درجات إلى اليسار", "٥ درجات إلى اليمين"],
+                window: ["النافذة", "المازج السريع", "الأجهزة", "قيد التشغيل", "الروتينات", "التوجيه", "توازن المزج", "الإعدادات"],
+                hint: "أدخل المسار الكامل لملف \u200e.exe أو معرّف التطبيق المُثبّت من حزمة. يُحفظ هذا الاختيار في ملفك الشخصي على Stream Deck.",
+                unavailable: "لا توجد مجموعات متاحة. تحقّق من AudioPilot ثم أعد فتح هذا الإجراء.",
+            },
+            it: {
+                scope: ["Destinazione", "Scegli…", "App attiva", "App", "Gruppo salvato"], group: "Gruppo",
+                press: ["Attiva o disattiva l’audio", "Volume +2", "Volume −2", "Silenzia", "Riattiva l’audio"], balance: ["Riporta al centro", "5 a sinistra", "5 a destra"],
+                window: ["Finestra", "Mixer rapido", "Dispositivi", "In riproduzione", "Routine", "Instradamento", "Bilanciamento del mix", "Impostazioni"],
+                hint: "Inserisci il percorso completo del file .exe o l’ID dell’app installata da un pacchetto. Il dato verrà salvato nel profilo di Stream Deck.",
+                unavailable: "Nessun gruppo disponibile. Controlla AudioPilot e riapri questa azione.",
+            },
+            hi: {
+                scope: ["लक्ष्य", "चुनें…", "सक्रिय ऐप", "ऐप", "सहेजा गया समूह"], group: "समूह",
+                press: ["म्यूट चालू या बंद करें", "वॉल्यूम +2", "वॉल्यूम −2", "म्यूट करें", "अनम्यूट करें"], balance: ["संतुलन रीसेट करें", "बाएँ 5", "दाएँ 5"],
+                window: ["विंडो", "क्विक मिक्सर", "डिवाइस", "अभी चल रहा है", "रूटीन", "रूटिंग", "मिक्स संतुलन", "सेटिंग्स"],
+                hint: ".exe का पूरा पथ या पैकेज किए गए ऐप की आईडी। यह आपकी Stream Deck प्रोफ़ाइल में सहेजा जाएगा।",
+                unavailable: "कोई समूह उपलब्ध नहीं है। AudioPilot जाँचें और यह क्रिया फिर खोलें।",
+            },
+            id: {
+                scope: ["Target", "Pilih…", "Aplikasi aktif", "Aplikasi", "Grup tersimpan"], group: "Grup",
+                press: ["Alihkan bisu", "Volume +2", "Volume −2", "Bisukan", "Bunyikan"], balance: ["Atur ulang keseimbangan", "Kiri 5", "Kanan 5"],
+                window: ["Jendela", "Mixer cepat", "Perangkat", "Sedang diputar", "Rutinitas", "Perutean", "Keseimbangan campuran", "Pengaturan"],
+                hint: "Jalur lengkap .exe atau ID aplikasi terpaket. Disimpan di profil Stream Deck Anda.",
+                unavailable: "Tidak ada grup. Periksa AudioPilot dan buka kembali tindakan ini.",
+            },
+            uk: {
+                scope: ["Ціль", "Виберіть…", "Активна програма", "Програма", "Збережена група"], group: "Група",
+                press: ["Перемкнути звук", "Гучність +2", "Гучність −2", "Вимкнути звук", "Увімкнути звук"], balance: ["Скинути баланс", "Ліворуч на 5", "Праворуч на 5"],
+                window: ["Вікно", "Швидкий мікшер", "Пристрої", "Зараз відтворюється", "Сценарії", "Маршрутизація", "Баланс міксу", "Налаштування"],
+                hint: "Повний шлях до .exe або ID запакованої програми. Ці дані зберігаються у профілі Stream Deck.",
+                unavailable: "Немає доступних груп. Перевірте AudioPilot і знову відкрийте цю дію.",
+            },
+            en: {
+                scope: ["Target", "Choose…", "Focused app", "App", "Saved group"], group: "Group",
+                press: ["Toggle mute", "Volume +2", "Volume −2", "Mute", "Unmute"], balance: ["Reset balance", "Left 5", "Right 5"],
+                window: ["Window", "Quick Mixer", "Devices", "Now playing", "Routines", "Routing", "Mix balance", "Settings"],
+                hint: "Full .exe path or packaged app ID. This is saved in your Stream Deck profile.",
+                unavailable: "No groups available. Check AudioPilot and reopen this action.",
+            },
+            es: {
+                scope: ["Destino", "Elegir…", "App activa", "Aplicación", "Grupo guardado"], group: "Grupo",
+                press: ["Alternar silencio", "Volumen +2", "Volumen −2", "Silenciar", "Activar audio"], balance: ["Centrar mezcla", "Izquierda 5", "Derecha 5"],
+                window: ["Ventana", "Mezclador", "Dispositivos", "En curso", "Rutinas", "Rutas", "Mezcla", "Ajustes"],
+                hint: "Ruta completa del .exe o ID de aplicación empaquetada. Se guarda en tu perfil de Stream Deck.",
+                unavailable: "Sin grupos disponibles. Revisa AudioPilot y vuelve a abrir esta acción.",
+            },
+            de: {
+                scope: ["Ziel", "Auswählen…", "Aktive App", "App", "Gespeicherte Gruppe"], group: "Gruppe",
+                press: ["Stumm an/aus", "Lautstärke +2", "Lautstärke −2", "Stumm", "Ton an"], balance: ["Balance zurücksetzen", "Links 5", "Rechts 5"],
+                window: ["Fenster", "Schnellmixer", "Geräte", "Wiedergabe", "Routinen", "Routing", "Mix-Balance", "Einstellungen"],
+                hint: "Vollständiger .exe-Pfad oder ID der paketierten App. Wird im Stream Deck-Profil gespeichert.",
+                unavailable: "Keine Gruppen verfügbar. Prüfe AudioPilot und öffne die Aktion erneut.",
+            },
+            fr: {
+                scope: ["Cible", "Choisir…", "Appli active", "Appli", "Groupe enregistré"], group: "Groupe",
+                press: ["Activer ou couper le son", "Volume +2", "Volume −2", "Couper", "Rétablir"], balance: ["Centrer la balance", "Gauche 5", "Droite 5"],
+                window: ["Fenêtre", "Mixeur rapide", "Périphériques", "Lecture", "Routines", "Routage", "Balance", "Paramètres"],
+                hint: "Chemin complet du .exe ou ID de l’application empaquetée. Cette valeur est enregistrée dans votre profil Stream Deck.",
+                unavailable: "Aucun groupe disponible. Vérifiez AudioPilot et rouvrez cette action.",
+            },
+            pt_BR: {
+                scope: ["Destino", "Escolher…", "App ativo", "Aplicativo", "Grupo salvo"], group: "Grupo",
+                press: ["Alternar som", "Volume +2", "Volume −2", "Silenciar", "Ativar som"], balance: ["Centralizar mixagem", "Esquerda 5", "Direita 5"],
+                window: ["Janela", "Mixer rápido", "Dispositivos", "Reproduzindo", "Rotinas", "Roteamento", "Mixagem", "Configurações"],
+                hint: "Caminho completo do .exe ou ID do aplicativo empacotado. Este valor é salvo no perfil do Stream Deck.",
+                unavailable: "Nenhum grupo disponível. Verifique o AudioPilot e reabra esta ação.",
+            },
+            ru: {
+                scope: ["Цель", "Выбрать…", "В фокусе", "Приложение", "Группа приложений"], group: "Группа",
+                press: ["Звук вкл/выкл", "Громкость +2", "Громкость −2", "Выкл. звук", "Вкл. звук"], balance: ["Сбросить баланс", "Влево 5", "Вправо 5"],
+                window: ["Окно", "Микшер", "Устройства", "Сейчас играет", "Сценарии", "Маршруты", "Баланс", "Настройки"],
+                hint: "Полный путь к .exe или ID приложения из пакета. Значение сохраняется в профиле Stream Deck.",
+                unavailable: "Нет доступных групп. Проверьте AudioPilot и откройте действие заново.",
+            },
+            ja: {
+                scope: ["対象", "選択…", "前面のアプリ", "アプリ", "保存済みグループ"], group: "グループ",
+                press: ["ミュート切替", "音量 +2", "音量 −2", "ミュート", "ミュート解除"], balance: ["バランスをリセット", "左へ 5", "右へ 5"],
+                window: ["ウィンドウ", "クイックミキサー", "デバイス", "再生中", "ルーチン", "ルーティング", "ミックスバランス", "設定"],
+                hint: ".exe のフルパスまたはパッケージアプリの ID。Stream Deck のプロファイルに保存されます。",
+                unavailable: "グループがありません。AudioPilot を確認してから、この操作を開き直してください。",
+            },
+            zh_CN: {
+                scope: ["目标", "选择…", "前台应用", "应用", "已保存的分组"], group: "分组",
+                press: ["切换静音", "音量 +2", "音量 −2", "静音", "取消静音"], balance: ["重置平衡", "向左 5", "向右 5"],
+                window: ["窗口", "快速混音器", "设备", "正在播放", "规则", "路由", "混音平衡", "设置"],
+                hint: "输入 .exe 的完整路径或打包应用的 ID。此值将保存到 Stream Deck 配置文件中。",
+                unavailable: "没有可用分组。请检查 AudioPilot 并重新打开此操作。",
+            },
+        };
+        function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, action) {
+            const field = id => document.getElementById(id);
+            const input = field("routine"), title = field("title"), language = field("language"), status = field("status");
+            const data = JSON.parse(action);
+            const actionName = data.action.split(".").pop();
+            const isRoutine = actionName === "routine", isApp = actionName === "application";
+            const dial = data.payload?.controller === "Encoder";
+            const raw = data.payload?.settings;
+            // A language change must not turn corrupt settings into a default command.
+            const settings = raw !== undefined && (!raw || typeof raw !== "object" || Array.isArray(raw))
+                ? { media: null, press: null, balance: null, window: null } : { ...raw };
+            const scope = field("scope"), app = field("app"), group = field("group"), hint = field("hint");
+            let emptyGroups = false;
+            function show(id, visible) {
+                field(id + "Label").hidden = field(id).hidden = !visible;
+            }
+            function selector(id, fallback) {
+                show(id, true);
+                const item = field(id);
+                item.value = settings[id] === undefined ? fallback : typeof settings[id] === "string" ? settings[id] : "";
+                item.onchange = () => save(id, item.value);
+            }
+            if (actionName === "media") selector("media", "play-pause");
+            if (actionName === "mix" && !dial) selector("balance", "reset");
+            if (actionName === "open") selector("window", "mixer");
+            if (!dial && (actionName === "output" || actionName === "input" || isApp)) selector("press", "toggle");
+            if (isApp) {
+                selector("scope", "");
+                app.value = typeof settings.app === "string" ? settings.app : "";
+                group.onchange = () => { emptyGroups = false; translate(); save("group", group.value); };
+            }
+            if (isRoutine) {
+                field("caption").hidden = input.hidden = hint.hidden = false;
+                input.value = typeof settings.routine === "string" ? settings.routine : "";
+            }
+            if (isRoutine || isApp) {
+                show("title", true);
+                title.value = typeof settings.caption === "string" ? settings.caption : "";
+            }
+            language.value = Object.hasOwn(messages, settings.feedbackLanguage) ? settings.feedbackLanguage : "";
+            function translate() {
+                const locale = feedbackLocale(info, language.value);
+                document.documentElement.lang = locale.replace("_", "-");
+                document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+                const labels = audioMessages[locale], command = mediaMessages[locale];
+                for (const [id, words] of [["media", command], ["press", [command[0], ...labels.press]],
+                    ["balance", [command[0], ...labels.balance]], ["scope", labels.scope], ["window", labels.window]]) {
+                    if (field(id).hidden) continue;
+                    field(id + "Label").textContent = words[0];
+                    const options = field(id).options;
+                    for (let i = 0; i < options.length; i++) options[i].textContent = words[i + 1];
+                }
+                [field("caption").textContent, input.placeholder, field("titleLabel").textContent, title.placeholder,
+                    hint.textContent, field("languageLabel").textContent, status.textContent] = messages[locale];
+                if (Object.hasOwn(endpointHints[locale], actionName)) {
+                    hint.hidden = false;
+                    hint.textContent = endpointHints[locale][actionName];
+                } else if (isApp) {
+                    show("app", scope.value === "app");
+                    show("group", scope.value === "group");
+                    field("appLabel").textContent = labels.scope[3];
+                    field("groupLabel").textContent = labels.group;
+                    group.options[0].textContent = labels.scope[1];
+                    hint.hidden = app.hidden && (group.hidden || !emptyGroups);
+                    hint.textContent = !app.hidden ? labels.hint : group.disabled ? labels.unavailable : labels.scope[1];
+                }
+            }
+            translate();
+            const socket = new WebSocket("ws://127.0.0.1:" + Number(port));
+            let pending = false;
+            function flush() {
+                if (!pending || socket.readyState !== WebSocket.OPEN) return;
+                socket.send(JSON.stringify({ event: "setSettings", context: uuid, payload: settings }));
+                pending = false;
+            }
+            function save(name, value) {
+                if ((settings[name] ?? "") === value) return;
+                if (value) settings[name] = value;
+                else if (name === "routine") settings.routine = "";
+                else delete settings[name];
+                pending = true;
+                flush();
+            }
+            language.onchange = () => { translate(); save("feedbackLanguage", language.value); };
+            function bind(control, name) {
+                function commit() {
+                    let value = control.value.trim();
+                    // Explorer's Copy as path wraps the entire file name in quotes.
+                    if (name === "app" && /^"[a-z]:[\\/][^"]+\.exe"$/i.test(value))
+                        control.value = value = value.slice(1, -1);
+                    save(name, value);
+                }
+                control.oninput = event => { if (!event?.isComposing) commit(); };
+                control.oncompositionend = commit;
+            }
+            if (isRoutine) bind(input, "routine");
+            if (isRoutine || isApp) bind(title, "caption");
+            function loadGroups() {
+                if (!isApp || group.hidden || socket.readyState !== WebSocket.OPEN) return;
+                group.disabled = true;
+                socket.send(JSON.stringify({ event: "sendToPlugin", action: data.action, context: data.context ?? uuid, payload: { request: "groups" } }));
+            }
+            if (isApp) {
+                bind(app, "app");
+                scope.onchange = () => {
+                    delete settings.app;
+                    delete settings.group;
+                    app.value = group.value = "";
+                    emptyGroups = false;
+                    save("scope", scope.value);
+                    translate();
+                    loadGroups();
+                };
+                socket.onmessage = event => {
+                    const response = JSON.parse(event.data);
+                    if (group.hidden || response.event !== "sendToPropertyInspector") return;
+                    group.options.length = 1;
+                    for (const item of response.payload?.groups ?? []) group.add(new Option(item.name, item.id));
+                    group.value = settings.group ?? "";
+                    group.disabled = group.options.length === 1;
+                    emptyGroups = group.disabled || (!!settings.group && !group.value);
+                    translate();
+                };
+            }
+            socket.onopen = () => {
+                socket.send(JSON.stringify({ event: registerEvent, uuid }));
+                flush();
+                loadGroups();
+            };
+            socket.onclose = () => {
+                input.readOnly = title.readOnly = app.readOnly = language.disabled = true;
+                for (const id of ["media", "scope", "group", "press", "balance", "window"]) field(id).disabled = true;
+                status.hidden = false;
+            };
+        }
+    </script>
+</body>
+</html>

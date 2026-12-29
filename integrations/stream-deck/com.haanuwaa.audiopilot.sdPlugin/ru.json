@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Управляйте устройствами, громкостью, отключением звука, сценариями и воспроизведением в AudioPilot с помощью клавиши или регулятора.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Громкость и отключение звука на выходе",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Изменить громкость",
+        "Push": "Включить или отключить звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Громкость и отключение звука на входе",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Изменить громкость",
+        "Push": "Включить или отключить звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Отключить звук и микрофон"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Сменить выход"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Сменить вход"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Запустить сценарий"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Управление медиа"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Звук приложений",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Изменить громкость",
+        "Push": "Включить или отключить звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Баланс",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Изменить баланс",
+        "Push": "Сбросить баланс"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Открыть AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Нет связи",
+    "Partial": "Частично",
+    "Deafened": "Всё выкл.",
+    "Deafen": "Откл. всё",
+    "Pick routine": "Сценарий",
+    "No output": "Нет выхода",
+    "No input": "Нет входа",
+    "Unavailable": "Недоступно",
+    "Muted": "Без звука",
+    "Input": "Ввод",
+    "Output": "Вывод",
+    "Play/pause": "Пуск/пауза",
+    "Play": "Пуск",
+    "Pause": "Пауза",
+    "Next": "Следующий",
+    "Previous": "Пред.",
+    "Forward": "Вперёд",
+    "Back": "Назад",
+    "Seek step": "Шаг",
+    "Cycle": "Сменить",
+    "Unpin": "Открепить",
+    "Mix balance": "Баланс",
+    "Toggle mute": "Вкл./выкл.",
+    "Vol +": "Громче",
+    "Vol −": "Тише",
+    "Mute": "Выкл. звук",
+    "Unmute": "Вкл. звук",
+    "Left": "Влево",
+    "Right": "Вправо",
+    "Center": "По центру",
+    "App": "Приложение",
+    "Group": "Группа",
+    "Focused app": "В фокусе",
+    "Quick Mixer": "Микшер",
+    "Devices": "Устройства",
+    "Now playing": "Играет",
+    "Routines": "Сценарии",
+    "Routing": "Маршруты",
+    "Settings": "Настройки"
+  }
+}

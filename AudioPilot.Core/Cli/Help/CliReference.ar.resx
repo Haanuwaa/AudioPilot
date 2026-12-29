@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>الاستخدام:</value></data>
+  <data name="topics" xml:space="preserve"><value>المواضيع:</value></data>
+  <data name="examples" xml:space="preserve"><value>أمثلة:</value></data>
+  <data name="notes" xml:space="preserve"><value>ملاحظات:</value></data>
+  <data name="help" xml:space="preserve"><value>استخدم help all لعرض صيغة الأوامر و help &lt;topic&gt; للأمثلة. في PowerShell شغّل .\AudioPilot.Cli.exe من مجلد البرنامج أو أضف المجلد إلى PATH.</value></data>
+  <data name="running" xml:space="preserve"><value>شغّل AudioPilot قبل استخدام الأوامر التالية.</value></data>
+  <data name="privacy" xml:space="preserve"><value>ينظّم --json المخرجات دون إخفاء البيانات. استخدم --redact لإخفاء البيانات الحساسة عند توفره.</value></data>
+  <data name="exit" xml:space="preserve"><value>رموز الخروج: 0 نجاح، 1 تشغيل الوسائط، 2 الاستخدام، 3 العملية، 4 التمرير، 5 شرط مسبق، 6 البروتوكول، 7 وقت التشغيل، 8 تسليم النتيجة، 70 خطأ داخلي، 71/73/74/75 مشغّل التطبيق. تحقق من الحالة قبل تكرار الكتابة.</value></data>
+  <data name="language" xml:space="preserve"><value>أضف --lang &lt;code&gt; في نهاية الأمر لاختيار اللغة. الإنجليزية هي اللغة الافتراضية عند إعادة توجيه النص. لا يتغير JSON.</value></data>
+  <data name="requires" xml:space="preserve"><value>يجب أن يكون AudioPilot قيد التشغيل.</value></data>
+  <data name="summary.core" xml:space="preserve"><value>عرض التطبيق أو إغلاقه أو فحص حالته</value></data>
+  <data name="notes.core" xml:space="preserve"><value>تتطلب أوامر show و hide و exit تشغيل التطبيق. يعمل status حتى عند إغلاقه. يعني الرمز 0 مع exit قبول طلب الخروج.</value></data>
+  <data name="summary.update" xml:space="preserve"><value>فحص التحديثات وإدارتها</value></data>
+  <data name="notes.update" xml:space="preserve"><value>لا ينزّل check أي حزمة. يتطلب apply و resume رقم الإصدار الدقيق وخيار --approve وتشغيل التطبيق. يشير الرمز 0 إلى قبول الطلب. تحقّق من اكتمال التثبيت باستخدام update status.</value></data>
+  <data name="summary.window" xml:space="preserve"><value>نقل النافذة أو تغيير حجمها أو إعادة ضبطها</value></data>
+  <data name="notes.window" xml:space="preserve"><value>تشمل وحدات البكسل الفعلية الإطار. يعيد set النافذة المكبرة إلى حجمها العادي. عند إغلاق التطبيق يتغير الموضع المحفوظ.</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>إنشاء الإكمال التلقائي في PowerShell أو Bash</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>يعرض البرنامج النصي دون تثبيته.</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>عرض السجل وتصدير بيانات التشخيص</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>يخفي export-bundle البيانات الحساسة. استخدم --include-sensitive فقط للفحص الخاص على جهازك. يعرض --detail manifest تفاصيل الملفات.</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>فحص اتصال المتصفح</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>يعرض الاتصالات وحالة التثبيت دون أسماء المواقع أو العناوين أو معرّفات علامات التبويب. يسري حد المستندات على كل اتصال على حدة.</value></data>
+  <data name="summary.media" xml:space="preserve"><value>التحكم بالتشغيل والتنقل</value></data>
+  <data name="notes.media" xml:space="preserve"><value>استخدم media status لفحص المشغّل و media cycle لتثبيت المشغّل التالي. قد يُقبل play و pause قبل تأكيد النتيجة. يقبل seek قيماً مثل 1.5s أو 1:30. يشترط --require-running تشغيل التطبيق.</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>كتم الإخراج أو الإدخال أو كليهما</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>عند حذف الوضع تتبدل الحالة. يعرض --json النتيجة. افتراضيًا يتبع mute output أدوار الإخراج المحددة ويشمل mute input جميع المداخل الافتراضية. عند اختلاف الحالات، يكتم التبديل الصوت أولًا. يتطلب mute deafen تشغيل تطبيق سطح المكتب ويكتم كل الأجهزة الافتراضية ولا يتراجع إلا عن تغييراته.</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>أضف --require-running في النهاية لتنفيذ الأمر فقط عندما يكون تطبيق سطح المكتب قيد التشغيل.</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>التحكم في الاستماع إلى صوت الإدخال</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>حدّد on أو off أو toggle. استخدم status للتحقق من حالة مراقبة الإدخال دون تغييرها.</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>فحص مستوى الصوت أو تعديله</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>يختار output جهاز الإخراج الرئيسي و input جهاز الإدخال الرئيسي. لاختيار جهاز آخر، استخدم --device أو --device-id. يقبل set من 0 إلى 100 ويقبل adjust من -100 إلى 100 نقطة مئوية ضمن حدود الجهاز. يكتم set 0 الصوت ولا يغيّر adjust 0 شيئاً.</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>شرح حالة الصوت</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>يعرض وسائل الحماية والروتينات النشطة دون تغيير الصوت.</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>ضبط توازن المزج</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>استخدم عدداً صحيحاً من -100 لليسار إلى 100 لليمين. يعيد reset التوازن إلى الوسط.</value></data>
+  <data name="summary.target" xml:space="preserve"><value>التحكم في الإخراج أو الإدخال أو صوت تطبيق</value></data>
+  <data name="notes.target" xml:space="preserve"><value>اختر output للمخرج الرئيسي أو input للمدخل الرئيسي أو foreground أو المسار الكامل للملف التنفيذي أو معرّف تطبيق مُحزّم. مع output و input يغيّر adjust المستوى بمقدار ±0.1 إلى ±100 نقطة مئوية (منزلة عشرية واحدة كحد أقصى) مع الحفاظ على حالة الكتم. يؤثر target mute output في جهاز الإخراج الرئيسي وحده وtarget mute input في جهاز الإدخال الرئيسي وحده. استخدم mute output أو mute input لتطبيق نطاق الكتم المحدد.</value></data>
+  <data name="summary.open" xml:space="preserve"><value>فتح لوحة في AudioPilot</value></data>
+  <data name="summary.app" xml:space="preserve"><value>فحص جلسات التطبيقات ومسارات الصوت</value></data>
+  <data name="notes.app" xml:space="preserve"><value>استخدم --pid عند تعدد النتائج. يقرأ list --input البيانات فقط. يتطلب group تشغيل التطبيق. يعيد route clear التطبيق إلى جهاز Windows الافتراضي. قد لا يسري المسار المحفوظ فوراً. عند ظهور الرمز 3 تحقق من الحالة قبل إعادة المحاولة.</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>فحص الروتينات أو تشغيلها أو إيقافها مؤقتاً</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>يوقف pause التشغيل التلقائي في الجلسة الحالية لمدة 1 إلى 1440 دقيقة أو حتى تنفيذ resume. لا يغيّر check --all الصوت. الرموز: 0 جاهز، 3 فحص غير مكتمل، 5 محظور. يدمج import البيانات ما لم تستخدم --replace.</value></data>
+  <data name="summary.config" xml:space="preserve"><value>فحص الإعدادات أو التحقق منها أو حفظها</value></data>
+  <data name="notes.config" xml:space="preserve"><value>يدمج import الإعدادات افتراضياً. جرّب --dry-run قبل --replace. لا يفحص validate --file الأجهزة المتصلة. يخفي --redact القيمة التي يعيدها get أو set فقط.</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>إدارة الإعدادات المؤقتة</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>يتطلب set و reset تشغيل التطبيق. تستمر التغييرات حتى الخروج. استخدم config set للحفظ.</value></data>
+  <data name="summary.network" xml:space="preserve"><value>البحث عن شبكات للروتينات</value></data>
+  <data name="notes.network" xml:space="preserve"><value>قد تكشف الأسماء عن موقعك. استخدم --redact قبل المشاركة.</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>البحث عن أجهزة الإدخال والإخراج وأجهزة MIDI</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>يبحث find عن جزء من الاسم أو المعرّف دون تمييز حالة الأحرف. لا يفتح list midi المنافذ.</value></data>
+  <data name="summary.references" xml:space="preserve"><value>البحث عن مراجع لأجهزة وتطبيقات مفقودة</value></data>
+  <data name="notes.references" xml:space="preserve"><value>لا تتغير الإعدادات. يشير الرمز 5 إلى ضرورة المراجعة والرمز 3 إلى عدم اكتمال الفحص.</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>فحص التبديل التلقائي إلى الجهاز البديل</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>عند إغلاق التطبيق تظهر السياسة المحفوظة فقط.</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>فحص ترتيب التبديل أو تعديله</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>يتطلب reorder جميع المعرّفات دون تكرار. يسري الحد والتوازن فوراً على المخرج النشط.</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>تبديل المخرج أو المدخل</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>يُستخدم الترتيب المحدد عند عدم اختيار جهاز. استخدم --device-id للأسماء المتكررة. لا يمكن الجمع بين --reverse واختيار جهاز. يعرض --dry-run معاينة. تنطبق خيارات الكتم على تبديل المخرج فقط.</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>متابعة تغييرات الصوت والروتينات وخطوة التنقل وتوازن المزج</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>يعرض السطر الأول الحالة الكاملة (snapshot). يحدد --events التغييرات التي ترسل الحالة الكاملة مجددًا. يخفي --redact أسماء الأجهزة ومعرّفات الروتينات. اضغط Ctrl+C للإيقاف.</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>انتظار توفر جهاز</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>اختر --input أو --output. إذا لم تحدد أياً منهما فسيُقبل النوعان.</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>ضبط بدء التشغيل مع Windows</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>يتطلب startup open تشغيل التطبيق.</value></data>
+  <data name="key.language" xml:space="preserve"><value>لغة التطبيق وسطر الأوامر التفاعلي. يتبع System لغة Windows.</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>فتح منافذ MIDI المطابقة. اترك القيمة فارغة لفتح الكل عدا المستبعد.</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>تجاهل منافذ MIDI هذه حتى لو كانت ضمن القائمة المسموحة.</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>تعيينات مستوى صوت MIDI. استخدم [] لمسحها.</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>المعرّف الثابت لمخرج المراقبة. حافظ على حالة الأحرف والمسافات.</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>فاصل الاستعلام عند غياب الأحداث. قد تفوت العمليات القصيرة.</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>مهلة الحفظ بعد آخر تعديل.</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>مهلة تجميع طلبات تبديل المخرج.</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>مهلة تجميع طلبات تبديل المدخل.</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>مهلة إعادة محاولة تبديل لم يتأكد نجاحه.</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>الانتظار بعد خطأ COM أثناء التبديل.</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>عدد محاولات التبديل بما فيها الأولى.</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>عدد المحاولات لكل جهاز Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>مهلة المحاولة دون وقت انتظار جهاز الصوت.</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>أقل فاصل بين محاولات الجهاز نفسه.</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>إعادة الاتصال فقط بالأجهزة المرجح استخدامها Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>أقصى انتظار لجهاز الصوت بعد إعادة الاتصال.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>مهلة التحقق بعد المحاولة.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>مهلة التحقق السريع.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>فاصل التحقق الأولي.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>فاصل التحقق في المرحلة الوسطى.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>فاصل التحقق المتأخر أو المؤجل.</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>فاصل التحقق بعد رصد الاتصال.</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>المدة المطلوبة لاستقرار النشاط.</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>مهلة إضافية عند انتهاء الوقت.</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>مدة المراقبة للتبديل المتأخر.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>عدد مرات انتهاء المهلة قبل تعليق المحاولات.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>مدة تعليق المحاولات.</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>مهلة تجميع إشعارات الأجهزة.</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>مهلة قصيرة عند إخفاء النافذة أو وصول أول إشعار.</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>إخفاء إشعارات الاتصال المكررة بعد التبديل. القيمة 0 تسمح بها.</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>مهلة تجميع تحديثات الجلسات.</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>تأخير تحديث المازج عند عرض النافذة.</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>تأخير تحديث المازج الظاهر عند تنشيطه.</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>مدة صلاحية التخزين المؤقت التفاعلي. القيمة 0 تمنع إعادة الاستخدام.</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>مدة صلاحية التخزين المؤقت في الخلفية.</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>فترة ملخص تشخيص المازج.</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>عدد التحديثات بين سجلات التخزين المؤقت.</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>مهلة إعادة تسجيل الاختصارات بعد الاستيقاظ.</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>عتبة بداية التشغيل في المتصفح نفسه.</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>عتبة البداية للجلسات المتوقفة مؤقتًا في التطبيق نفسه.</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>عتبة البداية للجلسات الملتبسة في التطبيق نفسه.</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>فاصل تجميع مواضع التشغيل المتعارضة في المتصفح.</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>أكبر فرق في الموضع لإعادة استخدام البيانات الوصفية.</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>أقل فاصل للتتبع عند وجود مصدر مفضل واحد. القيمة 0 بلا حد.</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>عدد الأحداث بين ملخصات الوسائط.</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>فاصل الملخصات الذي يُفحص عند وقوع الأحداث.</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>عدد الأوامر بين عمليات تنظيف الحالات القديمة.</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>فاصل التنظيف الذي يُفحص عند تنفيذ الأوامر.</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>مهلة تجميع أحداث Steam Big Picture.</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>مهلة تأكيد إغلاق Big Picture.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>عدد مرات فحص اتصال الأجهزة المقترنة.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>الفاصل بين الفحوص بعد الاقتران.</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>أجزاء أسماء تفصلها فاصلة إنجليزية أو قيمة فارغة</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>مصفوفة JSON من MidiVolumeMapping أو []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>محفوظ</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>لهذه الجلسة فقط</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>مؤقت، للحفظ استخدم config</value></data>
+  <data name="key.default" xml:space="preserve"><value>الافتراضي</value></data>
+</root>

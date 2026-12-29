@@ -1,0 +1,10 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/AudioPilot.Ui.Shared;component/Themes/DarkTheme.xaml" />
+        <ResourceDictionary Source="ListControls.xaml" />
+        <ResourceDictionary Source="CommonControls.xaml" />
+        <ResourceDictionary Source="ThemeStyles.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

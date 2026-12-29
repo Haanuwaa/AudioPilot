@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="id-ID">
+  <String Id="Language" Value="1057" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="Klik Berikutnya untuk folder ini atau Ubah untuk folder lain." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="Klik Berikutnya untuk melihat opsi penghapusan [ProductName]. Klik Batal untuk keluar tanpa perubahan." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}Hapus [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Klik Hapus untuk memilih apakah data Anda akan disimpan." />
+  <String Id="SwitchValueRange" Value="harus 0 atau 1 jika ditentukan." />
+  <String Id="InvalidDataFolder" Value="AudioPilot tidak dapat memverifikasi folder data. Untuk instalasi baru, gunakan AUDIOPILOT_DATA_FOLDER di baris perintah untuk menentukan folder lokal kosong yang dapat ditulisi. Saat menghapus instalasi, pertahankan data Anda." />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] memerlukan Windows 64-bit yang kompatibel." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] memerlukan Windows 10 versi 2004 (build 19041) atau yang lebih baru." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] hanya dapat diinstal per pengguna. Instalasi untuk semua pengguna komputer (ALLUSERS) tidak didukung." />
+  <String Id="ExitLaunchAudioPilot" Value="Buka AudioPilot" />
+  <String Id="SetupDialogTitle" Value="Instalasi [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Fitur opsional" />
+  <String Id="CliOptionsDescription" Value="Pilih opsi tambahan untuk instalasi Anda." />
+  <String Id="CliOptionsDesktopShortcut" Value="Buat pintasan di desktop" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Buat pintasan di menu Mulai" />
+  <String Id="CliOptionsAddToPath" Value="Tambahkan AudioPilot CLI ke PATH (disarankan untuk otomatisasi)" />
+  <String Id="CliOptionsInfo" Value="Dengan PATH, Anda dapat menjalankan 'AudioPilot.Cli.exe' dari terminal baru setelah instalasi. Opsi ini hanya berlaku untuk akun Windows Anda. Saat instalasi dihapus, pengaturan dan log tetap disimpan kecuali Anda memilih untuk menghapusnya." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}Hapus [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="Pilih apakah data AudioPilot yang tersimpan juga akan dihapus." />
+  <String Id="CleanUninstallBody" Value="Penghapusan biasa mempertahankan pengaturan, log, cadangan, referensi perangkat, dan posisi jendela agar dapat digunakan lagi saat diinstal ulang." />
+  <String Id="CleanUninstallDeleteData" Value="Hapus juga data AudioPilot yang tersimpan" />
+  <String Id="CleanUninstallWarning" Value="Pengaturan, cadangan, log lokal, referensi perangkat, dan posisi jendela pengguna Windows saat ini akan dihapus. Tindakan ini tidak dapat diurungkan." />
+  <String Id="DowngradeErrorMessage" Value="Versi [ProductName] yang lebih baru sudah terinstal." />
+  <String Id="SameVersionErrorMessage" Value="[ProductName] versi ini sudah terinstal." />
+  <String Id="UninstallShortcutName" Value="Hapus instalasi AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="Hapus instalasi dan pengaturan AudioPilot" />
+  <String Id="CleanUninstallShortcutDescription" Value="Hapus instalasi AudioPilot beserta pengaturan, log, dan cadangan" />
+  <String Id="CliPathFeatureTitle" Value="Tambahkan CLI ke PATH" />
+  <String Id="CliPathFeatureDescription" Value="Tambahkan AudioPilot CLI ke variabel lingkungan PATH pengguna" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="Cari &amp;di:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Kembali" />
+</WixLocalization>

@@ -1,0 +1,89 @@
+<Window x:Class="AudioPilot.MixBalanceWindow" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    FlowDirection="{loc:LayoutDirection}"
+    Title="{loc:Loc Balance_Title}" Width="534" Height="470" MinWidth="380" MinHeight="340"
+    Background="{DynamicResource WindowBackgroundBrush}" Foreground="{DynamicResource TextBrush}"
+    FontFamily="{DynamicResource AppFontFamily}" FontSize="{DynamicResource AppBodyFontSize}"
+    UseLayoutRounding="True" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="BalanceSlider.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="ChoiceTemplate">
+                <TextBlock Text="{Binding Label, Mode=OneTime}" FlowDirection="{loc:NameDirection}" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis">
+                    <i:Interaction.Behaviors>
+                        <b:HoverInfoPopupBehavior Text="{Binding Detail, Mode=OneTime}" />
+                    </i:Interaction.Behaviors>
+                </TextBlock>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Margin="18,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <i:Interaction.Behaviors>
+                <b:KeyboardFocusScrollBehavior />
+                <b:KeepScrollOnLanguageChangeBehavior />
+            </i:Interaction.Behaviors>
+            <StackPanel x:Name="Body" Margin="0,0,6,0">
+                <TextBlock Text="{loc:Loc Balance_Title}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock Text="{loc:Loc Balance_Help}" Margin="0,5,0,15" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" />
+                <Border Background="{DynamicResource PanelBackgroundBrush}" CornerRadius="6" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="14,12">
+                    <StackPanel>
+                        <Grid FlowDirection="LeftToRight">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel FlowDirection="{loc:LayoutDirection}">
+                                <TextBlock Text="{loc:Loc Balance_Left}" FontWeight="SemiBold" Margin="0,0,0,5" TextWrapping="Wrap" />
+                                <ComboBox x:Name="First" AutomationProperties.Name="{loc:Loc Balance_Left}" Height="32"
+                                          ItemContainerStyle="{DynamicResource LabeledOptionItemStyle}" ItemTemplate="{StaticResource ChoiceTemplate}" TextSearch.TextPath="Label" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" FlowDirection="{loc:LayoutDirection}">
+                                <TextBlock Text="{loc:Loc Balance_Right}" FontWeight="SemiBold" Margin="0,0,0,5" TextWrapping="Wrap" />
+                                <ComboBox x:Name="Second" AutomationProperties.Name="{loc:Loc Balance_Right}" Height="32"
+                                          ItemContainerStyle="{DynamicResource LabeledOptionItemStyle}" ItemTemplate="{StaticResource ChoiceTemplate}" TextSearch.TextPath="Label" />
+                            </StackPanel>
+                        </Grid>
+                        <Slider x:Name="Balance" FlowDirection="LeftToRight" Margin="0,12,0,8" Minimum="-100" Maximum="100" SmallChange="1" LargeChange="5"
+                                IsMoveToPointEnabled="True" IsSnapToTickEnabled="True" TickFrequency="1"
+                                AutomationProperties.Name="{loc:Loc Balance_Title}" Style="{StaticResource CenterBalanceSliderStyle}" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock x:Name="Amount" FlowDirection="LeftToRight" MinWidth="65" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource AccentTextBrush}" TextAlignment="Center" Margin="0,0,8,0" />
+                            <Button x:Name="Center" Content="{loc:Loc Ui_StereoBalanceCenterButton}" Click="Center_Click" MinWidth="80" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Expander x:Name="Shortcuts" Header="{loc:Loc Import_Group_Shortcuts}" Margin="0,10,0,4" Style="{StaticResource AppExpanderStyle}">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc Balance_Left}" Margin="0,6,0,3" TextWrapping="Wrap" />
+                        <controls:HotkeyCaptureBox x:Name="FavorLeft" FieldHeight="32" FieldName="{loc:Loc Balance_Left}" />
+                        <TextBlock Text="{loc:Loc Balance_Right}" Margin="0,6,0,3" TextWrapping="Wrap" />
+                        <controls:HotkeyCaptureBox x:Name="FavorRight" FieldHeight="32" FieldName="{loc:Loc Balance_Right}" />
+                        <TextBlock Text="{loc:Loc Ui_StereoBalanceCenterButton}" Margin="0,6,0,3" TextWrapping="Wrap" />
+                        <controls:HotkeyCaptureBox x:Name="ResetKey" FieldHeight="32" FieldName="{loc:Loc Ui_StereoBalanceCenterButton}" />
+                    </StackPanel>
+                </Expander>
+                <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,5,0,0" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel KeyboardNavigation.TabNavigation="Local" Grid.Row="1" LastChildFill="False" Margin="0,12,0,0">
+            <Button TabIndex="0" x:Name="Clear" Content="{loc:Loc Ui_Clear}" Click="Clear_Click" MinWidth="78" />
+            <Button TabIndex="2" DockPanel.Dock="Right" Content="{loc:Loc Ui_Close}" Click="Close_Click" MinWidth="84" />
+            <Button TabIndex="1" x:Name="Save" DockPanel.Dock="Right" Content="{loc:Loc Ui_VolumeCapSave}" Click="Save_Click"
+                    Style="{StaticResource AppPrimaryButtonStyle}" MinWidth="84" Margin="0,0,8,0" />
+        </DockPanel>
+    </Grid>
+</Window>

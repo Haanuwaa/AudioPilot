@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Controle dispositivos, volume, mudo, rotinas e reprodução no AudioPilot com uma tecla ou um botão giratório.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume e mudo da saída",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume e mudo da entrada",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Silenciar ambos"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Alternar saída"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Alternar entrada"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Executar rotina"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Controles de mídia"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Áudio de aplicativos",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar volume",
+        "Push": "Ativar ou desativar o som"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Mixagem",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Ajustar mixagem",
+        "Push": "Centralizar mixagem"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Abrir AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Offline",
+    "Partial": "Parcial",
+    "Deafened": "Silenciados",
+    "Deafen": "Silenciar",
+    "Pick routine": "Qual rotina?",
+    "No output": "Sem saída",
+    "No input": "Sem entrada",
+    "Unavailable": "Indisponível",
+    "Muted": "Silenciado",
+    "Input": "Entrada",
+    "Output": "Saída",
+    "Play/pause": "Repr./pausa",
+    "Play": "Reproduzir",
+    "Pause": "Pausar",
+    "Next": "Próxima",
+    "Previous": "Anterior",
+    "Forward": "Avançar",
+    "Back": "Retroceder",
+    "Seek step": "Intervalo",
+    "Cycle": "Alternar",
+    "Unpin": "Desafixar",
+    "Mix balance": "Mixagem",
+    "Toggle mute": "Alternar som",
+    "Vol +": "Vol +",
+    "Vol −": "Vol −",
+    "Mute": "Silenciar",
+    "Unmute": "Ativar som",
+    "Left": "Esquerda",
+    "Right": "Direita",
+    "Center": "Centro",
+    "App": "Aplicativo",
+    "Group": "Grupo",
+    "Focused app": "App ativo",
+    "Quick Mixer": "Mixer rápido",
+    "Devices": "Dispositivos",
+    "Now playing": "Tocando",
+    "Routines": "Rotinas",
+    "Routing": "Roteamento",
+    "Settings": "Ajustes"
+  }
+}

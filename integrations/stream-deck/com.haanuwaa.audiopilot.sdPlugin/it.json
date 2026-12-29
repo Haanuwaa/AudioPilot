@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Con AudioPilot puoi gestire dispositivi, volume, audio, routine e riproduzione multimediale con un tasto o una manopola.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume e silenziamento dell’uscita",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Regola il volume",
+        "Push": "Attiva o disattiva l’audio"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume e silenziamento dell’ingresso",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Regola il volume",
+        "Push": "Attiva o disattiva l’audio"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Silenzia microfono e uscita"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Cambia uscita"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Cambia ingresso"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Esegui routine"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Controlli multimediali"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Audio delle app",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Regola il volume",
+        "Push": "Attiva o disattiva l’audio"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Bilanciamento del mix",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Regola il bilanciamento",
+        "Push": "Riporta il bilanciamento al centro"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Apri AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Disconnesso",
+    "Partial": "Parziale",
+    "Deafened": "Tutto muto",
+    "Deafen": "Muto totale",
+    "Pick routine": "Routine…",
+    "No output": "Uscita n/d",
+    "No input": "Ingresso n/d",
+    "Unavailable": "Non disp.",
+    "Muted": "Silenziato",
+    "Input": "Ingresso",
+    "Output": "Uscita",
+    "Play/pause": "Avvia/pausa",
+    "Play": "Avvia",
+    "Pause": "Pausa",
+    "Next": "Successivo",
+    "Previous": "Precedente",
+    "Forward": "Avanti",
+    "Back": "Indietro",
+    "Seek step": "Intervallo",
+    "Cycle": "Cambia",
+    "Unpin": "Sgancia",
+    "Mix balance": "Balance",
+    "Toggle mute": "Audio sì/no",
+    "Vol +": "Vol +",
+    "Vol −": "Vol −",
+    "Mute": "Silenzia",
+    "Unmute": "Riattiva",
+    "Left": "Sinistra",
+    "Right": "Destra",
+    "Center": "Centro",
+    "App": "App",
+    "Group": "Gruppo",
+    "Focused app": "App attiva",
+    "Quick Mixer": "Mixer rapido",
+    "Devices": "Dispositivi",
+    "Now playing": "In ascolto",
+    "Routines": "Routine",
+    "Routing": "Routing",
+    "Settings": "Impostazioni"
+  }
+}

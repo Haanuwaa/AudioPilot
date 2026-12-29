@@ -1,0 +1,43 @@
+<UserControl
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="AudioPilot.Views.SettingsRoutinesPanel"
+    AutomationProperties.Name="{loc:Loc Common_Routines}">
+
+    <StackPanel>
+        <TextBlock Style="{DynamicResource SettingsSectionHeaderStyle}" Text="{loc:Loc Common_Routines}" />
+        <Grid Margin="{DynamicResource SettingsFormRowMargin}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MaxWidth="320" />
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Style="{DynamicResource SettingsFormLabelStyle}" Content="{loc:Loc Settings_ScheduleTimeZoneLabel}" Target="{Binding ElementName=SettingsScheduleTimeZoneComboBox}" />
+            <controls:TimeZoneComboBox Style="{DynamicResource {x:Type ComboBox}}" x:Name="SettingsScheduleTimeZoneComboBox" ItemContainerStyle="{DynamicResource PresentationOptionItemStyle}" Grid.Column="1" VerticalAlignment="Center"
+                HorizontalAlignment="Stretch"
+                MinWidth="{DynamicResource SettingsFieldWidth}"
+                AutomationProperties.Name="{loc:Loc Settings_ScheduleTimeZoneName}"
+                AutomationProperties.HelpText="{loc:LocBinding WindowsTimeZonePresentation, Format=Settings_ScheduleTimeZoneHelp}"
+                SelectedValuePath="Id"
+                ItemsSource="{Binding AvailableScheduleTimeZones, Mode=OneTime, IsAsync=True}"
+                SelectedValue="{Binding SettingsDefaultScheduleTimeZoneIdDraft, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{loc:LocBinding DisplayPresentation}" FlowDirection="{loc:NameDirection}" TextTrimming="CharacterEllipsis">
+                            <i:Interaction.Behaviors>
+                                <b:TrimmedTextPopupBehavior />
+                            </i:Interaction.Behaviors>
+                        </TextBlock>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                <i:Interaction.Behaviors>
+                    <b:HoverInfoPopupBehavior Text="{loc:LocBinding WindowsTimeZonePresentation, Format=Settings_ScheduleTimeZoneHelp}" />
+                </i:Interaction.Behaviors>
+            </controls:TimeZoneComboBox>
+        </Grid>
+        <controls:ObsConnectionPanel />
+    </StackPanel>
+</UserControl>

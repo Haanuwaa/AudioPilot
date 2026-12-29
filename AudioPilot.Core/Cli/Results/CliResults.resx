@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>Graceful shutdown requested. Process exit is not yet confirmed.</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>No networks detected.</value></data>
+  <data name="Valid" xml:space="preserve"><value>valid</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>has warnings</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>Offline replacement-import validation uses import defaults and normalization. Device availability is not checked. No settings were changed.</value></data>
+  <data name="Keys" xml:space="preserve"><value>Supported {0} keys</value></data>
+  <data name="Range" xml:space="preserve"><value>range</value></data>
+  <data name="Current" xml:space="preserve"><value>current</value></data>
+  <data name="Preview" xml:space="preserve"><value>Switch preview</value></data>
+  <data name="Timeout" xml:space="preserve"><value>Device wait timed out</value></data>
+  <data name="Matches" xml:space="preserve"><value>Matches</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>duplicate devices</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>disconnected devices</value></data>
+  <data name="Test" xml:space="preserve"><value>Test</value></data>
+  <data name="Added" xml:space="preserve"><value>Added</value></data>
+  <data name="Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="Updated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Cap" xml:space="preserve"><value>Volume limit</value></data>
+  <data name="Registration" xml:space="preserve"><value>registration</value></data>
+  <data name="Listening" xml:space="preserve"><value>listening</value></data>
+  <data name="Elevated" xml:space="preserve"><value>elevated</value></data>
+  <data name="Pin" xml:space="preserve"><value>pin state</value></data>
+  <data name="Connections" xml:space="preserve"><value>connections</value></data>
+  <data name="Shared" xml:space="preserve"><value>shared documents</value></data>
+  <data name="Limit" xml:space="preserve"><value>document limit per connection</value></data>
+  <data name="Full" xml:space="preserve"><value>full connections</value></data>
+  <data name="Controls" xml:space="preserve"><value>pinned player controls</value></data>
+  <data name="Title" xml:space="preserve"><value>title</value></data>
+  <data name="Artist" xml:space="preserve"><value>artist</value></data>
+  <data name="Album" xml:space="preserve"><value>album</value></data>
+  <data name="Source" xml:space="preserve"><value>source</value></data>
+  <data name="Position" xml:space="preserve"><value>position seconds</value></data>
+  <data name="Seek" xml:space="preserve"><value>Seek</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>Previous seek is still pending</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>Waiting for player position</value></data>
+  <data name="Start" xml:space="preserve"><value>Start of seekable media</value></data>
+  <data name="End" xml:space="preserve"><value>End of seekable media</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Timed out</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>Current range ends UTC</value></data>
+  <data name="NextRange" xml:space="preserve"><value>Next range ends UTC</value></data>
+  <data name="Next" xml:space="preserve"><value>Next scheduled occurrence</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Reminder UTC</value></data>
+  <data name="Resume" xml:space="preserve"><value>Automatic routines resumed.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Automatic routines paused until resumed.</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>No routines configured.</value></data>
+  <data name="Checked" xml:space="preserve"><value>Routines checked</value></data>
+  <data name="Readiness" xml:space="preserve"><value>This is a snapshot of current manual-run readiness. No audio actions or reconnects were attempted; execution can still fail if state changes or a device rejects an action.</value></data>
+  <data name="Run" xml:space="preserve"><value>Ran routine</value></data>
+  <data name="Imported" xml:space="preserve"><value>Imported</value></data>
+  <data name="Exported" xml:space="preserve"><value>Exported</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>at least one applied</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>none applied</value></data>
+  <data name="Triggers" xml:space="preserve"><value>Triggers (any)</value></data>
+  <data name="Permission" xml:space="preserve"><value>Requires local permission.</value></data>
+  <data name="Fixed" xml:space="preserve"><value>fixed</value></data>
+  <data name="Or" xml:space="preserve"><value>or</value></data>
+  <data name="Target" xml:space="preserve"><value>target</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>No missing device or application references.</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>Some references could not be verified.</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>Review unavailable or ambiguous references in Diagnostics.</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>Desktop app closed. Saved fallback policy only.</value></data>
+  <data name="Settled" xml:space="preserve"><value>last settled device observation</value></data>
+  <data name="Eligible" xml:space="preserve"><value>Eligible (preferred first)</value></data>
+  <data name="Owned" xml:space="preserve"><value>Owned</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Last attempt</value></data>
+  <data name="Window" xml:space="preserve"><value>Window</value></data>
+  <data name="Visible" xml:space="preserve"><value>visible</value></data>
+  <data name="Saved" xml:space="preserve"><value>saved</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>No execution history is available for the current session.</value></data>
+  <data name="Log" xml:space="preserve"><value>log file</value></data>
+  <data name="Backups" xml:space="preserve"><value>Backups</value></data>
+  <data name="Retention" xml:space="preserve"><value>Retention</value></data>
+  <data name="Redacted" xml:space="preserve"><value>paths redacted</value></data>
+  <data name="Process" xml:space="preserve"><value>process</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>automatic resume UTC</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>Contains sensitive data</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>Log content was truncated or backups omitted. Use --detail manifest for details.</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>Some entries are missing or truncated. Check manifest.json.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Per-application audio assignments were reset.</value></data>
+  <data name="NoReset" xml:space="preserve"><value>No persisted per-application audio assignments were found to reset.</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>Failed to reset per-application audio assignments.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows denied WMI access. AudioPilot can use polling.</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>Redacted</value></data>
+  <data name="Reason" xml:space="preserve"><value>reason</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Latest release</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>Integrated updates</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>Last checked</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>Active update job</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>Last update job</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>bytes</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>Update {0} accepted. Phase: {1}. Use update status to inspect the result.</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>Update {0} was not accepted ({1}).</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Update status unavailable. Run update status again before making another change.</value></data>
+</root>

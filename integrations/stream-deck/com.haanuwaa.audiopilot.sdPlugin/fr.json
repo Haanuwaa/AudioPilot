@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Contrôlez les appareils, le volume, le mode muet, les routines et la lecture avec AudioPilot grâce à une touche ou une molette.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume et sourdine de la sortie",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Régler le volume",
+        "Push": "Activer ou désactiver le son"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume et sourdine de l’entrée",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Régler le volume",
+        "Push": "Activer ou désactiver le son"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Couper le micro et la sortie"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Changer de sortie"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Changer d’entrée"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Exécuter une routine"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Commandes multimédias"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Audio des applications",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Régler le volume",
+        "Push": "Activer ou désactiver le son"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Balance",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Régler la balance",
+        "Push": "Centrer la balance"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Ouvrir AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Hors ligne",
+    "Partial": "Partiel",
+    "Deafened": "Sons coupés",
+    "Deafen": "Tout couper",
+    "Pick routine": "Choix routine",
+    "No output": "Sans sortie",
+    "No input": "Sans entrée",
+    "Unavailable": "Indisponible",
+    "Muted": "Son coupé",
+    "Input": "Entrée",
+    "Output": "Sortie",
+    "Play/pause": "Lire/pause",
+    "Play": "Lire",
+    "Pause": "Pause",
+    "Next": "Suivant",
+    "Previous": "Précédent",
+    "Forward": "Avancer",
+    "Back": "Reculer",
+    "Seek step": "Pas",
+    "Cycle": "Changer",
+    "Unpin": "Détacher",
+    "Mix balance": "Balance",
+    "Toggle mute": "Son on/off",
+    "Vol +": "Vol +",
+    "Vol −": "Vol −",
+    "Mute": "Couper",
+    "Unmute": "Rétablir",
+    "Left": "Gauche",
+    "Right": "Droite",
+    "Center": "Centre",
+    "App": "Appli",
+    "Group": "Groupe",
+    "Focused app": "Appli active",
+    "Quick Mixer": "Mixeur",
+    "Devices": "Appareils",
+    "Now playing": "Lecture",
+    "Routines": "Routines",
+    "Routing": "Routage",
+    "Settings": "Paramètres"
+  }
+}

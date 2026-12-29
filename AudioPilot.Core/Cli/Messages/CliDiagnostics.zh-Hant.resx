@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>用法</value></data>
+  <data name="More" xml:space="preserve"><value>更多說明</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>未知命令</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>未知選項</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>未知索引鍵</value></data>
+  <data name="Suggest" xml:space="preserve"><value>您是否指</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>選項重複</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>缺少命令。</value></data>
+  <data name="Missing" xml:space="preserve"><value>缺少引數</value></data>
+  <data name="Extra" xml:space="preserve"><value>引數過多</value></data>
+  <data name="Invalid" xml:space="preserve"><value>值無效</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>命令無效</value></data>
+  <data name="Allowed" xml:space="preserve"><value>允許的值</value></data>
+  <data name="Integer" xml:space="preserve"><value>整數</value></data>
+  <data name="Positive" xml:space="preserve"><value>正整數</value></data>
+  <data name="One" xml:space="preserve"><value>請選擇一個選項</value></data>
+  <data name="Requires" xml:space="preserve"><value>必要</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>不支援的選項</value></data>
+  <data name="Failed" xml:space="preserve"><value>命令執行失敗</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>AudioPilot CLI 發生未預期的錯誤。</value></data>
+  <data name="Start" xml:space="preserve"><value>請先啟動 AudioPilot 桌面應用程式。</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>連線已中斷。</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot 沒有回應。</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>結果未知。請先檢查目前狀態，再重試。</value></data>
+  <data name="NotSent" xml:space="preserve"><value>未傳送命令。</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot 尚未就緒。</value></data>
+  <data name="Protocol" xml:space="preserve"><value>CLI 通訊協定不相容。</value></data>
+  <data name="BadReply" xml:space="preserve"><value>AudioPilot 回應無效。</value></data>
+  <data name="Session" xml:space="preserve"><value>無法驗證 Windows 工作階段。</value></data>
+  <data name="Denied" xml:space="preserve"><value>存取遭拒。</value></data>
+  <data name="File" xml:space="preserve"><value>無法讀取或寫入檔案。</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>無法剖析設定。</value></data>
+  <data name="Platform" xml:space="preserve"><value>Windows 服務無法使用。</value></data>
+  <data name="Blocked" xml:space="preserve"><value>不允許使用此路徑</value></data>
+  <data name="NotFound" xml:space="preserve"><value>找不到</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>有多個相符項目</value></data>
+  <data name="Changed" xml:space="preserve"><value>變更</value></data>
+  <data name="Updated" xml:space="preserve"><value>已更新</value></data>
+  <data name="Reset" xml:space="preserve"><value>設定已重設</value></data>
+  <data name="Opened" xml:space="preserve"><value>已開啟啟動設定。</value></data>
+  <data name="Imported" xml:space="preserve"><value>已匯入設定</value></data>
+  <data name="Exported" xml:space="preserve"><value>已匯出設定</value></data>
+  <data name="Preview" xml:space="preserve"><value>匯入預覽。未儲存任何設定。</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>沒有變更</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>僅作用中</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>作用中與閒置</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>使用中的裝置</value></data>
+  <data name="Shared" xml:space="preserve"><value>共用輸入</value></data>
+  <data name="Sessions" xml:space="preserve"><value>工作階段</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>輸入工作階段</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>找不到相符的工作階段。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>結果可能不完整。</value></data>
+  <data name="Partial" xml:space="preserve"><value>部分變更可能已套用。</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>作用中的處理程序</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>已儲存。部分應用程式需要重新啟動音訊。</value></data>
+  <data name="Rejected" xml:space="preserve"><value>要求遭拒</value></data>
+  <data name="Accepted" xml:space="preserve"><value>已接受要求</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>已確認播放。</value></data>
+  <data name="Playing" xml:space="preserve"><value>播放中</value></data>
+  <data name="Already" xml:space="preserve"><value>已處於要求的狀態</value></data>
+  <data name="Busy" xml:space="preserve"><value>另一個要求尚待處理。</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>無法傳送輸出。請先檢查狀態，再重試。結束代碼</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>命令超過 64 KiB。</value></data>
+  <data name="Bundle" xml:space="preserve"><value>預設隱藏敏感資訊。僅限在本機私下排解問題時使用 --include-sensitive。</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>裝置可能已中斷連線，或正在進行其他切換。</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>請使用確切的處理程序名稱，不要包含路徑或萬用字元。</value></data>
+</root>

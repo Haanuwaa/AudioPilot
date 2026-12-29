@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>使い方:</value></data>
+  <data name="topics" xml:space="preserve"><value>トピック:</value></data>
+  <data name="examples" xml:space="preserve"><value>使用例:</value></data>
+  <data name="notes" xml:space="preserve"><value>補足:</value></data>
+  <data name="help" xml:space="preserve"><value>構文は help all、使用例は help &lt;topic&gt; で確認できます。PowerShell では格納先のフォルダーで .\AudioPilot.Cli.exe を実行するか、そのフォルダーを PATH に追加します。</value></data>
+  <data name="running" xml:space="preserve"><value>次のコマンドを使う前に AudioPilot を起動してください。</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json は出力を構造化します。機密情報を隠すには、対応するコマンドで --redact を使ってください。</value></data>
+  <data name="exit" xml:space="preserve"><value>終了コード: 0 成功、1 再生、2 構文、3 操作、4 転送、5 前提条件、6 プロトコル、7 実行時、8 出力の受け渡し、70 内部エラー、71/73/74/75 ランチャー。再度書き込む前に状態を確認してください。</value></data>
+  <data name="language" xml:space="preserve"><value>末尾に --lang &lt;code&gt; を付けて言語を選べます。リダイレクト時の既定は英語です。JSON は変わりません。</value></data>
+  <data name="requires" xml:space="preserve"><value>AudioPilot の起動が必要です。</value></data>
+  <data name="summary.core" xml:space="preserve"><value>アプリの表示、終了、状態確認</value></data>
+  <data name="notes.core" xml:space="preserve"><value>show、hide、exit には AudioPilot の起動が必要です。status は終了時も使えます。exit の 0 は終了要求の受理を示します。</value></data>
+  <data name="summary.update" xml:space="preserve"><value>更新の確認と管理</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check はパッケージをダウンロードしません。apply と resume には正確なバージョン、--approve、起動中の AudioPilot が必要です。終了コード 0 は要求の受理を示します。インストールが完了したかどうかは update status で確認してください。</value></data>
+  <data name="summary.window" xml:space="preserve"><value>メインウィンドウの移動、サイズ変更、リセット</value></data>
+  <data name="notes.window" xml:space="preserve"><value>物理ピクセルは枠を含みます。set は最大化したウィンドウを元に戻します。アプリ終了時は保存済みの位置を変更します。</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>PowerShell または Bash の補完を生成</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>スクリプトを出力するだけで、インストールはしません。</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>履歴の確認と診断情報のエクスポート</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle は機密情報を隠します。--include-sensitive はローカルでの非公開の調査に限ってください。--detail manifest でファイルの詳細を表示します。</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>ブラウザー接続の確認</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>接続と固定の状態を表示し、サイト名、タイトル、タブ ID は省きます。ドキュメントの上限は接続ごとに適用されます。</value></data>
+  <data name="summary.media" xml:space="preserve"><value>再生とシークの操作</value></data>
+  <data name="notes.media" xml:space="preserve"><value>media status でプレーヤーを確認し、media cycle で次のプレーヤーを固定します。play と pause は未確認でも受理されることがあります。seek には 1.5s や 1:30 を使えます。--require-running は起動中のアプリを必須にします。</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>出力、入力、または両方をミュート</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>モードを省略すると状態を切り替えます。--json で結果を表示します。初期設定では、mute output は選択した出力ロール、mute input はすべての既定の入力を対象とします。状態が混在している場合、最初の切り替えでミュートします。mute deafen にはデスクトップアプリの起動が必要です。すべての既定のデバイスをミュートし、自身の変更のみを元に戻します。</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>末尾に --require-running を付けると、デスクトップアプリの実行中にのみコマンドが実行されます。</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>入力音声のモニターを操作</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>on、off、toggle のいずれかを指定してください。入力モニターの状態を変更せずに確認するには、status を使用します。</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>音量の確認と調整</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output はメイン出力、input はメイン入力を選択します。別のデバイスを選ぶには --device または --device-id を使います。set は 0～100、adjust は -100～100 ポイントで、デバイスの上限に従います。set 0 はミュート、adjust 0 は変更なしです。</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>現在のオーディオ状態の説明</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>音声を変更せず、保護機能と実行中のルーチンを表示します。</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>ミックスバランスの調整</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>-100（左）から 100（右）までの整数を指定します。reset は中央に戻します。</value></data>
+  <data name="summary.target" xml:space="preserve"><value>出力、入力、アプリの音声を操作</value></data>
+  <data name="notes.target" xml:space="preserve"><value>メイン出力には output、メイン入力には input を指定します。foreground、実行ファイルのフルパス、パッケージアプリの ID も指定できます。output と input では、adjust はミュート状態を保ったまま ±0.1～±100 パーセントポイント（小数第 1 位まで）調整します。target mute output はメイン出力、target mute input はメイン入力のみを対象とします。設定した範囲に適用するには mute output または mute input を使います。</value></data>
+  <data name="summary.open" xml:space="preserve"><value>AudioPilot のパネルを開く</value></data>
+  <data name="summary.app" xml:space="preserve"><value>アプリのセッションと音声経路の確認</value></data>
+  <data name="notes.app" xml:space="preserve"><value>候補が複数なら --pid を使います。list --input は読み取り専用です。group は起動中のアプリが必要です。route clear はそのアプリを Windows の既定に戻します。保存した経路はすぐに反映されない場合があります。コード 3 では再試行前に状態を確認してください。</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>ルーチンの確認、実行、一時停止</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause はこのセッションの自動実行を 1～1440 分間または resume まで停止します。check --all は音声を変更しません。0 は準備完了、3 は確認未完了、5 は実行不可です。import は --replace がなければ統合します。</value></data>
+  <data name="summary.config" xml:space="preserve"><value>設定の確認、検証、保存</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import は既定で統合します。--replace の前に --dry-run で確認してください。validate --file は接続機器を確認しません。--redact は get と set の戻り値だけを隠します。</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>一時設定の管理</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set と reset は起動中のアプリが必要です。変更は終了まで有効です。保存するには config set を使います。</value></data>
+  <data name="summary.network" xml:space="preserve"><value>ルーチン用ネットワークの検索</value></data>
+  <data name="notes.network" xml:space="preserve"><value>名前から場所が分かる場合があります。共有前に --redact を使ってください。</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>入出力機器と MIDI 機器の検索</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find は大文字と小文字を区別せず、名前または ID の一部で検索します。list midi はポートを開きません。</value></data>
+  <data name="summary.references" xml:space="preserve"><value>見つからない機器やアプリの参照を検索</value></data>
+  <data name="notes.references" xml:space="preserve"><value>設定は変更しません。5 は要確認、3 はスキャン未完了です。</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>代替デバイスへの自動切り替えの確認</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>アプリ終了時は保存済みのポリシーのみ表示します。</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>切り替え順の確認と編集</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder はすべての ID を重複なく指定します。上限とバランスは現在の出力に即時反映されます。</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>出力または入力の切り替え</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>指定がなければ設定順に切り替えます。同名なら --device-id を使います。--reverse と機器指定は併用できません。--dry-run で事前確認できます。ミュート指定は出力切り替えのみです。</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>音声、ルーチン、シーク幅、ミックスバランスの変更を監視</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>最初の行には状態全体 (snapshot) が表示されます。--events で、どの変更時に状態全体を再表示するかを指定します。--redact で機器名とルーチン ID を隠します。Ctrl+C で停止します。</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>デバイスが使用可能になるまで待機</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>--input または --output を指定します。省略時はどちらも対象です。</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>Windows 起動時の実行を設定</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open には AudioPilot の起動が必要です。</value></data>
+  <data name="key.language" xml:space="preserve"><value>アプリと対話型 CLI の言語。System は Windows に従います。</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>一致する MIDI 入力ポートを開きます。空欄なら除外分以外をすべて開きます。</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>対象に含まれていても、これらの MIDI ポートを除外します。</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>MIDI 音量の割り当て。[] で消去します。</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>モニター出力の固定 ID。大文字小文字と空白を維持してください。</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>イベントがない場合の監視間隔。短時間のプロセスを見逃すことがあります。</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>最後の編集から自動保存までの時間。</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>出力切り替え要求をまとめる待ち時間。</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>入力切り替え要求をまとめる待ち時間。</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>切り替え未確認時の再試行待ち時間。</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>切り替え中の COM エラー後の待ち時間。</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>初回を含む切り替え試行回数。</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>Bluetooth デバイスごとの再接続試行回数。</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>各試行の制限時間。オーディオデバイスの待ち時間を除きます。</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>同一デバイスでの最短試行間隔。</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>Bluetooth と推定されるデバイスだけに再接続します。</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>再接続後にオーディオデバイスを待つ最長時間。</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>試行後の再確認までの時間。</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>簡易チェックまでの時間。</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>初期の確認間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>中期の確認間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>後期または延期した確認の間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>接続検出後の確認間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>安定した動作が必要な時間。</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>タイムアウト時の猶予時間。</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>遅れて切り替わる場合の監視時間。</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>再試行の休止までのタイムアウト回数。</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>再試行の休止時間。</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>デバイス通知をまとめる待ち時間。</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>非表示時または最初の通知時の短い待ち時間。</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>切り替え後に重複する接続通知を非表示にする時間。0 で抑制しません。</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>セッションの更新をまとめる待ち時間。</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>表示時のミキサー更新待ち時間。</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>表示中のミキサーをアクティブにしたときの更新待ち時間。</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>対話時のキャッシュ有効期間。0 で再利用しません。</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>バックグラウンドキャッシュの有効期間。</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>ミキサー診断の集計期間。</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>キャッシュログの記録間隔を更新回数で指定します。</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>復帰後にショートカット登録を再試行するまでの時間。</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>同じブラウザーで再生開始直後と見なす時間。</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>同じアプリの一時停止中のセッションを開始直後と見なす時間。</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>同じアプリの区別しにくいセッションを開始直後と見なす時間。</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>競合するブラウザーの再生位置をまとめる時間幅。</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>メタデータを再利用できる最大の再生位置差。</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>優先候補が 1 件の場合の最短トレース間隔。0 で無制限。</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>メディアの概要を記録するイベント数の間隔。</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>イベント発生時に確認する概要の記録間隔。</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>古い状態を削除するコマンド数の間隔。</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>コマンド実行時に確認する削除間隔。</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>Steam Big Picture のイベントをまとめる待ち時間。</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>Big Picture の終了確認までの時間。</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>ペアリング済みデバイスの接続確認回数。</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>ペアリング後の確認間隔。</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>名前の一部を半角コンマで区切るか空欄にします</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>MidiVolumeMapping の JSON 配列または []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>保存済み</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>このセッションのみ</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>一時設定、保存には config を使用</value></data>
+  <data name="key.default" xml:space="preserve"><value>既定値</value></data>
+</root>

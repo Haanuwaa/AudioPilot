@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>วิธีใช้:</value></data>
+  <data name="topics" xml:space="preserve"><value>หัวข้อ:</value></data>
+  <data name="examples" xml:space="preserve"><value>ตัวอย่าง:</value></data>
+  <data name="notes" xml:space="preserve"><value>หมายเหตุ:</value></data>
+  <data name="help" xml:space="preserve"><value>ใช้ help all เพื่อดูรูปแบบคำสั่งทั้งหมด และ help &lt;topic&gt; เพื่อดูตัวอย่าง ใน PowerShell ให้เรียก .\AudioPilot.Cli.exe จากโฟลเดอร์โปรแกรมหรือเพิ่มโฟลเดอร์นั้นลงใน PATH</value></data>
+  <data name="running" xml:space="preserve"><value>เปิด AudioPilot ก่อนใช้คำสั่งเหล่านี้</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json จัดโครงสร้างผลลัพธ์โดยไม่ซ่อนข้อมูล ใช้ --redact กับคำสั่งที่รองรับเพื่อซ่อนข้อมูลสำคัญ</value></data>
+  <data name="exit" xml:space="preserve"><value>รหัสออก: 0 สำเร็จ, 1 การเล่น, 2 การใช้งาน, 3 การดำเนินการ, 4 การส่งต่อ, 5 เงื่อนไขเบื้องต้น, 6 โพรโทคอล, 7 ขณะทำงาน, 8 การส่งผลลัพธ์, 70 ข้อผิดพลาดภายใน, 71/73/74/75 ตัวเปิดโปรแกรม ตรวจสอบสถานะก่อนเขียนซ้ำ</value></data>
+  <data name="language" xml:space="preserve"><value>ใส่ --lang &lt;code&gt; ต่อท้ายเพื่อเลือกภาษา ข้อความที่เปลี่ยนเส้นทางใช้ภาษาอังกฤษเป็นค่าเริ่มต้น JSON ไม่เปลี่ยนแปลง</value></data>
+  <data name="requires" xml:space="preserve"><value>ต้องเปิด AudioPilot อยู่</value></data>
+  <data name="summary.core" xml:space="preserve"><value>แสดง ปิด หรือตรวจสอบแอป</value></data>
+  <data name="notes.core" xml:space="preserve"><value>ต้องเปิดแอปเมื่อใช้ show, hide และ exit ส่วน status ใช้ได้แม้ปิดแอปแล้ว รหัส 0 ของ exit หมายถึงรับคำขอแล้ว</value></data>
+  <data name="summary.update" xml:space="preserve"><value>ตรวจสอบและจัดการการอัปเดต</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check ไม่ดาวน์โหลดแพ็กเกจ เมื่อใช้ apply และ resume ต้องระบุเวอร์ชันให้ตรง ใส่ --approve และเปิดแอปไว้ รหัส 0 หมายถึงรับคำขอแล้ว ใช้ update status เพื่อตรวจสอบว่าติดตั้งเสร็จหรือยัง</value></data>
+  <data name="summary.window" xml:space="preserve"><value>ย้าย ปรับขนาด หรือรีเซ็ตหน้าต่าง</value></data>
+  <data name="notes.window" xml:space="preserve"><value>พิกเซลจริงรวมกรอบหน้าต่างด้วย set คืนขนาดหน้าต่างที่ขยายเต็มจอ เมื่อปิดแอปจะเปลี่ยนตำแหน่งที่บันทึกไว้</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>สร้างการเติมคำสั่งอัตโนมัติสำหรับ PowerShell หรือ Bash</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>แสดงสคริปต์โดยไม่ติดตั้ง</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>ดูประวัติและส่งออกข้อมูลวินิจฉัย</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle ซ่อนข้อมูลสำคัญ ใช้ --include-sensitive เฉพาะเมื่อตรวจสอบแบบส่วนตัวในเครื่อง ใช้ --detail manifest เพื่อดูรายละเอียดไฟล์</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>ตรวจสอบการเชื่อมต่อเบราว์เซอร์</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>แสดงการเชื่อมต่อและสถานะการปักหมุดโดยไม่แสดงชื่อเว็บไซต์ ชื่อเรื่อง หรือ ID แท็บ จำกัดจำนวนเอกสารแยกตามการเชื่อมต่อ</value></data>
+  <data name="summary.media" xml:space="preserve"><value>ควบคุมการเล่นและการเลื่อนตำแหน่ง</value></data>
+  <data name="notes.media" xml:space="preserve"><value>ใช้ media status เพื่อตรวจสอบเครื่องเล่น และ media cycle เพื่อปักหมุดเครื่องเล่นถัดไป ระบบอาจรับคำขอ play และ pause ก่อนยืนยันผล ใช้ 1.5s หรือ 1:30 กับ seek ได้ ตัวเลือก --require-running กำหนดให้เปิดแอปไว้</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>ปิดเสียงเอาต์พุต อินพุต หรือทั้งคู่</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>หากไม่ระบุโหมดจะสลับสถานะ ใช้ --json เพื่อดูผล ตามค่าเริ่มต้น mute output จะใช้บทบาทเอาต์พุตที่เลือก และ mute input จะครอบคลุมอินพุตเริ่มต้นทั้งหมด หากสถานะต่างกัน การสลับครั้งแรกจะปิดเสียง คำสั่ง mute deafen ต้องเปิดแอปเดสก์ท็อปไว้ โดยจะปิดเสียงอุปกรณ์เริ่มต้นทุกเครื่องและย้อนเฉพาะการเปลี่ยนแปลงของคำสั่งนี้</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>เพิ่ม --require-running ต่อท้ายเพื่อให้คำสั่งทำงานเฉพาะเมื่อแอปเดสก์ท็อปกำลังทำงานอยู่</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>ควบคุมการฟังเสียงอินพุต</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>ระบุ on, off หรือ toggle ใช้ status เพื่อตรวจสอบสถานะการฟังเสียงอินพุตโดยไม่เปลี่ยนการตั้งค่า</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>ดูหรือปรับระดับเสียง</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output เลือกเอาต์พุตหลัก ส่วน input เลือกอินพุตหลัก ใช้ --device หรือ --device-id เพื่อเลือกอุปกรณ์อื่น set รับค่า 0 ถึง 100 ส่วน adjust รับค่า -100 ถึง 100 จุดเปอร์เซ็นต์ โดยใช้ขีดจำกัดของอุปกรณ์ด้วย set 0 ปิดเสียง ส่วน adjust 0 ไม่เปลี่ยนแปลงค่า</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>อธิบายสถานะเสียง</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>แสดงการป้องกันและกิจวัตรที่ทำงานอยู่โดยไม่เปลี่ยนเสียง</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>ปรับสมดุลเสียง</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>ใช้จำนวนเต็มตั้งแต่ -100 (ซ้าย) ถึง 100 (ขวา) คำสั่ง reset คืนค่ากึ่งกลาง</value></data>
+  <data name="summary.target" xml:space="preserve"><value>ควบคุมเอาต์พุต อินพุต หรือเสียงของแอป</value></data>
+  <data name="notes.target" xml:space="preserve"><value>ใช้ output สำหรับเอาต์พุตหลัก หรือ input สำหรับอินพุตหลัก นอกจากนี้ยังใช้ foreground, เส้นทางเต็มของไฟล์โปรแกรม หรือ ID ของแอปแบบแพ็กเกจได้ สำหรับ output และ input คำสั่ง adjust จะปรับระดับ ±0.1 ถึง ±100 จุดเปอร์เซ็นต์ (ทศนิยมไม่เกินหนึ่งตำแหน่ง) โดยคงสถานะปิดเสียงไว้ คำสั่ง target mute output มีผลเฉพาะกับเอาต์พุตหลัก ส่วน target mute input มีผลเฉพาะกับอินพุตหลัก ใช้ mute output หรือ mute input เพื่อปิดเสียงตามขอบเขตที่ตั้งไว้</value></data>
+  <data name="summary.open" xml:space="preserve"><value>เปิดแผง AudioPilot</value></data>
+  <data name="summary.app" xml:space="preserve"><value>ตรวจสอบเซสชันและเส้นทางเสียงของแอป</value></data>
+  <data name="notes.app" xml:space="preserve"><value>เมื่อพบหลายรายการให้ใช้ --pid คำสั่ง list --input อ่านอย่างเดียว และ group ต้องเปิดแอปไว้ ใช้ route clear เพื่อคืนอุปกรณ์เริ่มต้นของ Windows สำหรับแอปนั้น เส้นทางที่บันทึกอาจไม่มีผลทันที หากได้รหัส 3 ให้ตรวจสอบสถานะก่อนลองอีกครั้ง</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>ตรวจสอบ เรียกใช้ หรือหยุดกิจวัตรชั่วคราว</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause หยุดการทำงานอัตโนมัติในเซสชันนี้ 1–1440 นาทีหรือจนใช้ resume คำสั่ง check --all ไม่เปลี่ยนเสียง รหัส 0 พร้อม, 3 ตรวจสอบไม่ครบ, 5 ถูกบล็อก คำสั่ง import รวมข้อมูลหากไม่ใช้ --replace</value></data>
+  <data name="summary.config" xml:space="preserve"><value>ตรวจสอบหรือบันทึกการตั้งค่า</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import รวมข้อมูลเป็นค่าเริ่มต้น ลอง --dry-run ก่อนใช้ --replace คำสั่ง validate --file ไม่ตรวจสอบอุปกรณ์ที่เชื่อมต่อ ส่วน --redact ซ่อนเฉพาะค่าที่ get หรือ set ส่งกลับ</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>จัดการการตั้งค่าชั่วคราว</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set และ reset ต้องเปิดแอปไว้ การเปลี่ยนแปลงมีผลจนกว่าจะปิดแอป ใช้ config set เพื่อบันทึก</value></data>
+  <data name="summary.network" xml:space="preserve"><value>ค้นหาเครือข่ายสำหรับกิจวัตร</value></data>
+  <data name="notes.network" xml:space="preserve"><value>ชื่อเครือข่ายอาจเปิดเผยตำแหน่ง ใช้ --redact ก่อนแชร์</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>ค้นหาอุปกรณ์อินพุต เอาต์พุต และ MIDI</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find ค้นหาบางส่วนของชื่อหรือ ID โดยไม่แยกตัวพิมพ์เล็กและใหญ่ ส่วน list midi ไม่เปิดพอร์ต</value></data>
+  <data name="summary.references" xml:space="preserve"><value>ค้นหาการอ้างอิงถึงอุปกรณ์และแอปที่หายไป</value></data>
+  <data name="notes.references" xml:space="preserve"><value>ไม่เปลี่ยนการตั้งค่า รหัส 5 หมายถึงต้องตรวจทาน และ 3 หมายถึงสแกนไม่ครบ</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>ตรวจสอบการสลับไปยังอุปกรณ์สำรองอัตโนมัติ</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>เมื่อปิดแอปจะแสดงเฉพาะกฎที่บันทึกไว้</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>ดูหรือแก้ไขลำดับการสลับ</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder ต้องระบุ ID ทั้งหมดโดยไม่ซ้ำ ขีดจำกัดและสมดุลมีผลกับเอาต์พุตที่ใช้งานอยู่ทันที</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>สลับเอาต์พุตหรืออินพุต</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>หากไม่เลือกอุปกรณ์จะใช้ลำดับที่กำหนดไว้ หากชื่อซ้ำให้ใช้ --device-id ห้ามใช้ --reverse พร้อมกับการเลือกอุปกรณ์ ใช้ --dry-run เพื่อดูผลล่วงหน้า ตัวเลือกปิดเสียงใช้ได้เฉพาะการสลับเอาต์พุต</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>ติดตามการเปลี่ยนแปลงเสียง กิจวัตร ช่วงการเลื่อนตำแหน่ง และสมดุลเสียง</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>บรรทัดแรกแสดงสถานะทั้งหมด (snapshot) ใช้ --events เพื่อเลือกว่าการเปลี่ยนแปลงใดจะทำให้แสดงสถานะทั้งหมดอีกครั้ง ใช้ --redact เพื่อซ่อนชื่ออุปกรณ์และ ID กิจวัตร กด Ctrl+C เพื่อหยุด</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>รออุปกรณ์พร้อมใช้งาน</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>เลือก --input หรือ --output หากไม่ระบุจะรับทั้งสองประเภท</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>ตั้งค่าการเริ่มพร้อม Windows</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open ต้องเปิดแอปไว้</value></data>
+  <data name="key.language" xml:space="preserve"><value>ภาษาของแอปและ CLI แบบโต้ตอบ เลือก System เพื่อใช้ภาษาของ Windows</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>เปิดพอร์ต MIDI ที่ตรงกัน เว้นว่างเพื่อเปิดทุกพอร์ตที่ไม่ได้ยกเว้น</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>ข้ามพอร์ต MIDI เหล่านี้แม้จะอยู่ในรายการที่รวมไว้</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>การจับคู่ระดับเสียง MIDI ใช้ [] เพื่อล้าง</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>ID คงที่ของเอาต์พุตฟังเสียง โปรดคงตัวพิมพ์และช่องว่างไว้</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>ช่วงตรวจสอบเมื่อไม่มีเหตุการณ์ อาจพลาดโพรเซสที่ทำงานสั้น ๆ</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>เวลารอก่อนบันทึกหลังแก้ไขล่าสุด</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>เวลารอรวมคำขอเปลี่ยนเอาต์พุต</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>เวลารอรวมคำขอเปลี่ยนอินพุต</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>เวลารอก่อนลองเปลี่ยนอีกครั้งหากยังไม่ยืนยัน</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>เวลารอหลังเกิดข้อผิดพลาด COM ขณะเปลี่ยน</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>จำนวนครั้งที่ลองเปลี่ยนรวมครั้งแรก</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>จำนวนครั้งที่ลองต่ออุปกรณ์ Bluetooth แต่ละเครื่อง</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>เวลาต่อครั้งโดยไม่รวมเวลารออุปกรณ์เสียง</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>ช่วงห่างขั้นต่ำระหว่างการลองกับอุปกรณ์เดิม</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>เชื่อมต่อใหม่เฉพาะอุปกรณ์ที่น่าจะใช้ Bluetooth</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>เวลารออุปกรณ์เสียงสูงสุดเมื่อเชื่อมต่อใหม่</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>เวลารอตรวจสอบหลังลองเชื่อมต่อ</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>เวลารอตรวจสอบแบบเร็ว</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>ช่วงตรวจสอบระยะแรก</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>ช่วงตรวจสอบระยะกลาง</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>ช่วงตรวจสอบระยะท้ายหรือที่เลื่อนออกไป</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>ช่วงตรวจสอบหลังพบการเชื่อมต่อ</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>ระยะเวลาที่ต้องทำงานได้อย่างเสถียร</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>เวลาที่เพิ่มให้เมื่อหมดเวลา</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>ระยะเวลาเฝ้าดูเพื่อเปลี่ยนอุปกรณ์ภายหลัง</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>จำนวนครั้งที่หมดเวลาก่อนหยุดลองชั่วคราว</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>ระยะเวลาหยุดลองชั่วคราว</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>เวลารอรวมการแจ้งเตือนอุปกรณ์</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>เวลารอสั้นเมื่อซ่อนหน้าต่างหรือได้รับแจ้งครั้งแรก</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>ซ่อนการแจ้งเตือนเชื่อมต่อซ้ำหลังเปลี่ยน ตั้งเป็น 0 เพื่อให้แสดง</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>เวลารอรวมการรีเฟรชเซสชัน</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>เวลารอรีเฟรชมิกเซอร์เมื่อแสดงหน้าต่าง</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>เวลารอรีเฟรชเมื่อเปิดใช้งานมิกเซอร์ที่แสดงอยู่</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>อายุแคชแบบโต้ตอบ ตั้งเป็น 0 เพื่อไม่ใช้ซ้ำ</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>อายุแคชเบื้องหลัง</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>ช่วงสรุปการวินิจฉัยมิกเซอร์</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>จำนวนครั้งที่รีเฟรชระหว่างบันทึกแคช</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>เวลารอก่อนลงทะเบียนปุ่มลัดอีกครั้งหลังปลุกเครื่อง</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>เกณฑ์เวลาเริ่มเล่นในเบราว์เซอร์เดียวกัน</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>เกณฑ์เวลาเริ่มของเซสชันที่หยุดชั่วคราวในแอปเดียวกัน</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>เกณฑ์เวลาเริ่มของเซสชันที่แยกได้ยากในแอปเดียวกัน</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>ช่วงจัดกลุ่มตำแหน่งเล่นในเบราว์เซอร์ที่ไม่ตรงกัน</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>ผลต่างตำแหน่งสูงสุดเพื่อใช้ข้อมูลเมตาซ้ำ</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>ช่วงติดตามขั้นต่ำเมื่อมีแหล่งที่ต้องการเพียงแหล่งเดียว ตั้งเป็น 0 เพื่อไม่จำกัด</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>จำนวนเหตุการณ์ระหว่างสรุปสื่อ</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>ช่วงสรุปที่ตรวจเมื่อเกิดเหตุการณ์</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>จำนวนคำสั่งระหว่างการล้างสถานะเก่า</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>ช่วงการล้างที่ตรวจเมื่อใช้คำสั่ง</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>เวลารอรวมเหตุการณ์ Steam Big Picture</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>เวลารอยืนยันการปิด Big Picture</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>จำนวนครั้งที่ตรวจการเชื่อมต่ออุปกรณ์ที่จับคู่แล้ว</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>ช่วงตรวจสอบหลังจับคู่</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>ส่วนของชื่อคั่นด้วยจุลภาคหรือเว้นว่าง</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>อาร์เรย์ JSON ของ MidiVolumeMapping หรือ []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>บันทึกไว้</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>เฉพาะเซสชันนี้</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>ชั่วคราว บันทึกด้วย config</value></data>
+  <data name="key.default" xml:space="preserve"><value>ค่าเริ่มต้น</value></data>
+</root>

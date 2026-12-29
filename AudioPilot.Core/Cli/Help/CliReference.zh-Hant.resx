@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>用法：</value></data>
+  <data name="topics" xml:space="preserve"><value>主題：</value></data>
+  <data name="examples" xml:space="preserve"><value>範例：</value></data>
+  <data name="notes" xml:space="preserve"><value>說明：</value></data>
+  <data name="help" xml:space="preserve"><value>使用 help all 查看完整語法，使用 help &lt;topic&gt; 查看範例。在 PowerShell 中從程式資料夾執行 .\AudioPilot.Cli.exe，或將該資料夾加入 PATH。</value></data>
+  <data name="running" xml:space="preserve"><value>使用下列命令前請先啟動 AudioPilot。</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json 僅輸出結構化資料。若要隱藏敏感資訊，請在支援時使用 --redact。</value></data>
+  <data name="exit" xml:space="preserve"><value>結束代碼：0 成功，1 播放，2 用法，3 操作，4 轉送，5 先決條件，6 通訊協定，7 執行階段，8 輸出傳遞，70 內部錯誤，71/73/74/75 啟動器。再次寫入前請先檢查狀態。</value></data>
+  <data name="language" xml:space="preserve"><value>在最後加上 --lang &lt;code&gt; 選擇語言。重新導向的文字預設為英文。JSON 維持不變。</value></data>
+  <data name="requires" xml:space="preserve"><value>需要執行 AudioPilot。</value></data>
+  <data name="summary.core" xml:space="preserve"><value>顯示、關閉或檢查應用程式</value></data>
+  <data name="notes.core" xml:space="preserve"><value>show、hide 和 exit 需要執行 AudioPilot。應用程式關閉時也能使用 status。exit 傳回 0 表示已接受結束要求。</value></data>
+  <data name="summary.update" xml:space="preserve"><value>檢查及管理更新</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check 不下載更新套件。apply 和 resume 需要正確的版本號碼、--approve 和執行中的 AudioPilot。傳回代碼 0 表示已接受要求。請使用 update status 確認安裝是否完成。</value></data>
+  <data name="summary.window" xml:space="preserve"><value>移動、調整或重設主視窗</value></data>
+  <data name="notes.window" xml:space="preserve"><value>實體像素包含邊框。set 會還原最大化的視窗。應用程式關閉時變更已儲存的位置。</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>產生 PowerShell 或 Bash 自動完成指令碼</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>輸出指令碼，不會自動安裝。</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>查看歷程記錄及匯出診斷資訊</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle 隱藏敏感資料。僅在本機私下排解問題時使用 --include-sensitive。--detail manifest 顯示檔案詳細資料。</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>查看瀏覽器連線狀態</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>顯示連線和釘選狀態，不顯示網站名稱、標題或分頁 ID。每個連線分別計算文件上限。</value></data>
+  <data name="summary.media" xml:space="preserve"><value>控制播放與跳轉</value></data>
+  <data name="notes.media" xml:space="preserve"><value>使用 media status 檢查播放器，使用 media cycle 釘選下一個。play 和 pause 要求可能已接受但尚未確認。seek 支援 1.5s 或 1:30。使用 --require-running 時必須執行 AudioPilot。</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>將輸出、輸入或兩者都設為靜音</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>未指定模式時切換狀態。--json 顯示結果。依預設，mute output 使用選取的輸出角色，mute input 涵蓋所有預設輸入裝置。如果狀態不同，首次切換會將裝置靜音。使用 mute deafen 時，桌面應用程式必須正在執行。此命令會將所有預設裝置靜音，還原時只會復原本身所做的變更。</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>在結尾加上 --require-running，即可只在桌面應用程式執行時執行命令。</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>控制輸入監聽</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>請指定 on、off 或 toggle。使用 status 可查看輸入監聽狀態，不會變更設定。</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>查看或調整音量</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output 選取主要輸出裝置，input 選取主要輸入裝置。若要選取其他裝置，請使用 --device 或 --device-id。set 範圍為 0 到 100，adjust 為 -100 到 100 個百分點，受裝置上限限制。set 0 設為靜音，adjust 0 不做變更。</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>說明目前的音訊狀態</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>顯示保護措施和生效的自動化規則，不變更音訊。</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>調整混音平衡</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>使用 -100（左）到 100（右）的整數。reset 恢復置中。</value></data>
+  <data name="summary.target" xml:space="preserve"><value>控制輸出、輸入或應用程式音訊</value></data>
+  <data name="notes.target" xml:space="preserve"><value>主要輸出使用 output，主要輸入使用 input。也可指定 foreground、執行檔的完整路徑或封裝應用程式的識別碼。對於 output 和 input，adjust 可調整 ±0.1 至 ±100 個百分點（最多一位小數），並保留靜音狀態。target mute output 只會影響主要輸出裝置，target mute input 只會影響主要輸入裝置。若要套用設定的靜音範圍，請使用 mute output 或 mute input。</value></data>
+  <data name="summary.open" xml:space="preserve"><value>開啟 AudioPilot 面板</value></data>
+  <data name="summary.app" xml:space="preserve"><value>查看應用程式音訊工作階段及路由</value></data>
+  <data name="notes.app" xml:space="preserve"><value>符合多個項目時使用 --pid。list --input 唯讀。group 需要執行 AudioPilot。route clear 為應用程式還原 Windows 預設裝置。儲存的路由可能不會立即生效。傳回 3 時請先檢查狀態再重試。</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>檢查、執行或暫停自動化規則</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause 在本次工作階段中暫停自動執行 1 到 1440 分鐘或直到執行 resume。check --all 不變更音訊。代碼：0 就緒，3 檢查不完整，5 受阻。import 預設合併，使用 --replace 則取代。</value></data>
+  <data name="summary.config" xml:space="preserve"><value>查看、驗證或儲存設定</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import 預設合併。使用 --replace 前請用 --dry-run 預覽。validate --file 不檢查連線的裝置。--redact 只隱藏 get 或 set 傳回的值，不變更儲存的值。</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>管理暫存設定</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set 和 reset 需要執行 AudioPilot。變更僅持續到結束程式。使用 config set 儲存。</value></data>
+  <data name="summary.network" xml:space="preserve"><value>為自動化規則尋找網路</value></data>
+  <data name="notes.network" xml:space="preserve"><value>網路名稱可能透露位置。分享前請用 --redact。</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>尋找輸入、輸出和 MIDI 裝置</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find 依部分名稱或 ID 搜尋，不區分大小寫。list midi 不開啟連接埠。</value></data>
+  <data name="summary.references" xml:space="preserve"><value>尋找遺失的裝置和應用程式參照</value></data>
+  <data name="notes.references" xml:space="preserve"><value>不變更設定。代碼 5 表示需要檢閱，3 表示掃描不完整。</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>查看自動切換備用裝置的設定</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>AudioPilot 關閉時只顯示已儲存的原則。</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>查看或編輯切換順序</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder 需要提供所有 ID，不可重複。上限和平衡立即套用至目前的輸出。</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>切換輸出或輸入</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>未指定裝置時依設定順序切換。名稱重複時使用 --device-id。--reverse 不能指定裝置。--dry-run 僅預覽。靜音選項只適用於切換輸出。</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>監看音訊、自動化規則、跳轉間隔和混音平衡的變化</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>第一行顯示完整狀態 (snapshot)。使用 --events 指定哪些變更會觸發再次輸出完整狀態。--redact 隱藏裝置名稱和自動化規則 ID。按 Ctrl+C 停止。</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>等待裝置可用</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>選擇 --input 或 --output。兩者都省略時接受任一類型。</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>設定隨 Windows 啟動</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open 需要執行 AudioPilot。</value></data>
+  <data name="key.language" xml:space="preserve"><value>應用程式和互動式命令列的語言。System 沿用 Windows 設定。</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>開啟符合的 MIDI 輸入連接埠。留空會開啟所有未排除的連接埠。</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>忽略這些 MIDI 連接埠，排除規則優先。</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>MIDI 音量對應。使用 [] 清除。</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>監聽輸出的固定識別碼。請保留大小寫和空格。</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>沒有處理程序事件時的輪詢間隔。可能漏掉短暫執行的處理程序。</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>最後一次編輯後自動儲存的延遲。</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>合併輸出切換要求的等待時間。</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>合併輸入切換要求的等待時間。</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>切換未確認時的重試延遲。</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>切換時發生 COM 錯誤後的等待時間。</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>切換嘗試次數，包含第一次。</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>每個藍牙裝置的重新連線嘗試次數。</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>每次嘗試的時限，不含等待音訊裝置的時間。</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>同一裝置兩次嘗試的最短間隔。</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>只嘗試重新連線可能使用藍牙的裝置。</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>重新連線後等待音訊裝置的最長時間。</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>嘗試後再次檢查的延遲。</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>快速檢查延遲。</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>初期檢查間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>中期檢查間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>後期或延後檢查的間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>偵測到連線後的檢查間隔。</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>需要維持作用中狀態的時間。</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>逾時後額外等待的時間。</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>監看延遲切換的時間。</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>暫停重試前的逾時次數。</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>暫停重試的時間。</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>合併裝置通知的等待時間。</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>視窗隱藏或收到第一則通知時的短暫延遲。</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>切換後隱藏重複連線提示的時間。0 表示不隱藏。</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>合併工作階段重新整理要求的等待時間。</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>顯示視窗時重新整理混音器的延遲。</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>啟用可見混音器時的重新整理延遲。</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>互動式快取有效期。0 表示不重複使用。</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>背景快取有效期。</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>混音器診斷摘要的統計期間。</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>兩次快取記錄之間的重新整理次數。</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>喚醒後重試註冊快速鍵的延遲。</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>同一瀏覽器中判定剛開始播放的時間範圍。</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>同一應用程式中已暫停工作階段的起始時間範圍。</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>同一應用程式中難以區分的工作階段的起始時間範圍。</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>將衝突的瀏覽器播放位置分組的時間間隔。</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>重複使用媒體中繼資料時允許的最大位置差。</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>僅有一個偏好來源時的最短追蹤間隔。0 表示不限。</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>兩次媒體摘要之間的事件數。</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>收到事件時檢查的摘要間隔。</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>兩次清理過期狀態之間的命令數。</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>收到命令時檢查的清理間隔。</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>合併 Steam Big Picture 事件的延遲。</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>確認 Big Picture 關閉前的等待時間。</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>已配對裝置的連線檢查次數。</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>配對後各次檢查的間隔。</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>以半形逗號分隔名稱片段或留空</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>MidiVolumeMapping 的 JSON 陣列或 []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>儲存設定</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>僅限此工作階段</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>暫時設定，使用 config 儲存</value></data>
+  <data name="key.default" xml:space="preserve"><value>預設值</value></data>
+</root>

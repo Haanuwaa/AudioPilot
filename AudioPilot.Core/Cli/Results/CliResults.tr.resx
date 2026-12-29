@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>Kapatma istendi. İşlemin sona erdiği henüz doğrulanmadı.</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>Ağ algılanmadı.</value></data>
+  <data name="Valid" xml:space="preserve"><value>geçerli</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>uyarılar var</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>Çevrimdışı değiştirme denetimi, içe aktarma varsayılanlarını ve normalleştirmeyi kullanır. Cihaz kullanılabilirliği denetlenmedi. Ayarlar değiştirilmedi.</value></data>
+  <data name="Keys" xml:space="preserve"><value>Desteklenen {0} anahtarları</value></data>
+  <data name="Range" xml:space="preserve"><value>aralık</value></data>
+  <data name="Current" xml:space="preserve"><value>geçerli</value></data>
+  <data name="Preview" xml:space="preserve"><value>Geçiş önizlemesi</value></data>
+  <data name="Timeout" xml:space="preserve"><value>Cihaz bekleme süresi doldu</value></data>
+  <data name="Matches" xml:space="preserve"><value>Eşleşmeler</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>Yinelenen cihazlar</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Bağlantısı kesilen cihazlar</value></data>
+  <data name="Test" xml:space="preserve"><value>Test</value></data>
+  <data name="Added" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="Removed" xml:space="preserve"><value>Kaldırıldı</value></data>
+  <data name="Updated" xml:space="preserve"><value>Güncellendi</value></data>
+  <data name="Created" xml:space="preserve"><value>Oluşturuldu</value></data>
+  <data name="Cap" xml:space="preserve"><value>Ses sınırı</value></data>
+  <data name="Registration" xml:space="preserve"><value>kayıt</value></data>
+  <data name="Listening" xml:space="preserve"><value>dinlemede</value></data>
+  <data name="Elevated" xml:space="preserve"><value>yükseltilmiş yetkiler</value></data>
+  <data name="Pin" xml:space="preserve"><value>sabitleme durumu</value></data>
+  <data name="Connections" xml:space="preserve"><value>bağlantılar</value></data>
+  <data name="Shared" xml:space="preserve"><value>paylaşılan belgeler</value></data>
+  <data name="Limit" xml:space="preserve"><value>bağlantı başına belge sınırı</value></data>
+  <data name="Full" xml:space="preserve"><value>sınıra ulaşan bağlantılar</value></data>
+  <data name="Controls" xml:space="preserve"><value>sabitlenen oynatıcı denetimleri</value></data>
+  <data name="Title" xml:space="preserve"><value>başlık</value></data>
+  <data name="Artist" xml:space="preserve"><value>sanatçı</value></data>
+  <data name="Album" xml:space="preserve"><value>albüm</value></data>
+  <data name="Source" xml:space="preserve"><value>kaynak</value></data>
+  <data name="Position" xml:space="preserve"><value>konum (saniye)</value></data>
+  <data name="Seek" xml:space="preserve"><value>Sarma</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>Önceki sarma hâlâ beklemede</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>Oynatıcı konumu bekleniyor</value></data>
+  <data name="Start" xml:space="preserve"><value>Sarma aralığının başı</value></data>
+  <data name="End" xml:space="preserve"><value>Sarma aralığının sonu</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Zaman aşımı</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>İptal edildi</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>Geçerli aralığın sonu (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>Sonraki aralığın sonu (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>Sonraki zamanlanmış çalıştırma</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Hatırlatıcı (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>Otomatik rutinler sürdürüldü.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Otomatik rutinler sürdürülene kadar duraklatıldı.</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>Yapılandırılmış rutin yok.</value></data>
+  <data name="Checked" xml:space="preserve"><value>Denetlenen rutinler</value></data>
+  <data name="Readiness" xml:space="preserve"><value>Yalnızca şu anda elle çalıştırmaya hazır olup olmadığı denetlendi. Ses işlemi veya yeniden bağlantı denenmedi. Durum değişirse veya bir cihaz işlemi reddederse çalıştırma başarısız olabilir.</value></data>
+  <data name="Run" xml:space="preserve"><value>Rutin çalıştırıldı</value></data>
+  <data name="Imported" xml:space="preserve"><value>İçe aktarıldı</value></data>
+  <data name="Exported" xml:space="preserve"><value>Dışa aktarıldı</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>en az biri uygulandı</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>hiçbiri uygulanmadı</value></data>
+  <data name="Triggers" xml:space="preserve"><value>Tetikleyiciler (herhangi biri)</value></data>
+  <data name="Permission" xml:space="preserve"><value>Yerel izin gerekli.</value></data>
+  <data name="Fixed" xml:space="preserve"><value>sabit</value></data>
+  <data name="Or" xml:space="preserve"><value>veya</value></data>
+  <data name="Target" xml:space="preserve"><value>hedef</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>Eksik cihaz veya uygulama başvurusu yok.</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>Bazı başvurular doğrulanamadı.</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>Kullanılamayan veya belirsiz başvuruları Tanılama’da inceleyin.</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>Masaüstü uygulaması kapalı. Yalnızca kayıtlı yedek kurallar.</value></data>
+  <data name="Settled" xml:space="preserve"><value>son kararlı cihaz durumu</value></data>
+  <data name="Eligible" xml:space="preserve"><value>Uygun (öncelik sırasıyla)</value></data>
+  <data name="Owned" xml:space="preserve"><value>AudioPilot seçti</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Son deneme</value></data>
+  <data name="Window" xml:space="preserve"><value>Pencere</value></data>
+  <data name="Visible" xml:space="preserve"><value>görünür</value></data>
+  <data name="Saved" xml:space="preserve"><value>kaydedildi</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Bu oturumda çalıştırma geçmişi yok.</value></data>
+  <data name="Log" xml:space="preserve"><value>günlük dosyası</value></data>
+  <data name="Backups" xml:space="preserve"><value>Yedekler</value></data>
+  <data name="Retention" xml:space="preserve"><value>Saklama</value></data>
+  <data name="Redacted" xml:space="preserve"><value>yollar gizlendi</value></data>
+  <data name="Process" xml:space="preserve"><value>işlem</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>otomatik sürdürme (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>Hassas veri içerir</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>Günlük kısaltıldı veya yedekler atlandı. Ayrıntılar için --detail manifest kullanın.</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>Bazı girdiler eksik veya kesilmiş. manifest.json dosyasına bakın.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Uygulamaya özel ses atamaları sıfırlandı.</value></data>
+  <data name="NoReset" xml:space="preserve"><value>Kayıtlı uygulama ses ataması bulunamadı.</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>Uygulama ses atamaları sıfırlanamadı.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows WMI erişimini reddetti. AudioPilot düzenli yoklama kullanabilir.</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>Veriler gizlendi</value></data>
+  <data name="Reason" xml:space="preserve"><value>neden</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>En son sürüm</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>Yerleşik güncellemeler</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>Son denetim</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>Etkin güncelleme görevi</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>Son güncelleme görevi</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>bayt</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>“update {0}” komutu kabul edildi. Aşama: {1}. Sonucu görmek için “update status” komutunu çalıştırın.</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>“update {0}” komutu kabul edilmedi ({1}).</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Güncelleme durumu alınamadı. Başka bir değişiklik yapmadan önce “update status” komutunu çalıştırın.</value></data>
+</root>

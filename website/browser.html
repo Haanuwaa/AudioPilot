@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="@@LOCALE@@" dir="@@DIR@@">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>@@t.browserExtensionSetup@@ | AudioPilot</title>
+    @@ALTERNATES@@
+    <link rel="canonical" href="@@CANONICAL@@" />
+    <link rel="icon" href="@@ROOT@@assets/audiopilot.svg" />
+    <link rel="stylesheet" href="@@ROOT@@styles.css?v=@@STYLE_VERSION@@" />
+  </head>
+  <body>
+    <main class="wrap privacy-notice">
+      <header class="notice-bar">
+        <a href="./" class="brand">
+          <img src="@@ROOT@@assets/audiopilot.svg" width="28" height="28" alt="" />
+          <span class="brand-name">AudioPilot</span>
+        </a>
+        @@LANGUAGE_MENU@@
+      </header>
+      <article>
+        <h1>@@t.browserExtensionSetup@@</h1>
+        <p>@@t.setupIntro@@</p>
+        <h2 id="chrome">Chrome</h2>
+        <p>@@t.chromeStatus@@</p>
+        <h2 id="firefox">Firefox</h2>
+        <p>@@t.firefoxStatus@@</p>
+        <h2>@@t.connect@@</h2>
+        <p>@@t.connectStep@@</p>
+        <p>@@t.pinStep@@</p>
+        <p>@@t.spotifyHelp@@</p>
+        <p>@@t.stopStep@@</p>
+      </article>
+    </main>
+  </body>
+</html>

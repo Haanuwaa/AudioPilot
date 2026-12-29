@@ -1,0 +1,123 @@
+<Window x:Class="AudioPilot.AppGroupWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AudioPilot.Controls"
+        xmlns:b="clr-namespace:AudioPilot.Behaviors"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+        FlowDirection="{loc:LayoutDirection}"
+        Title="{loc:Loc Groups_Title}" Width="530" Height="554" MinWidth="396" MinHeight="410"
+        Background="{DynamicResource WindowBackgroundBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="{DynamicResource AppFontFamily}" FontSize="{DynamicResource AppBodyFontSize}"
+        ShowInTaskbar="False" UseLayoutRounding="True" WindowStartupLocation="Manual">
+    <Grid x:Name="Body" Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer x:Name="AppScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <i:Interaction.Behaviors>
+                <b:KeyboardFocusScrollBehavior />
+                <b:KeepScrollOnLanguageChangeBehavior />
+            </i:Interaction.Behaviors>
+            <StackPanel x:Name="Editor">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Groups_Title}" FontSize="19" FontWeight="SemiBold" />
+                    <TextBlock Text="{loc:Loc Groups_Help}" TextWrapping="Wrap" Foreground="{DynamicResource MutedTextBrush}" Margin="0,4,0,14" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{loc:Loc Groups_New}" Click="New_Click" />
+                        <Grid>
+                            <ComboBox x:Name="Saved" AutomationProperties.Name="{loc:Loc Groups_Title}" SelectionChanged="Saved_Changed"
+                                      Height="32" TextSearch.TextPath="Target">
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                                        <Setter Property="AutomationProperties.Name" Value="{Binding Target}" />
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Target, Mode=OneTime}" TextTrimming="CharacterEllipsis" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock x:Name="NewLabel" Text="{loc:Loc Groups_New}" Margin="10,0,34,0" IsHitTestVisible="False"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}" TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </DockPanel>
+                    <TextBlock x:Name="NameLabel" Text="{loc:Loc Groups_Name}" Margin="0,12,0,4" FontWeight="SemiBold" />
+                    <TextBox x:Name="GroupName" Padding="8,5" TextChanged="Name_Changed" AutomationProperties.LabeledBy="{Binding ElementName=NameLabel}" />
+                    <DockPanel Margin="0,14,0,6">
+                        <TextBlock x:Name="Available" DockPanel.Dock="Right" Foreground="{DynamicResource AccentTextBrush}" />
+                        <TextBlock Text="{loc:Loc Ui_Applications}" FontWeight="SemiBold" />
+                    </DockPanel>
+                </StackPanel>
+                <controls:VirtualizedMixerViewport ScrollOwner="{Binding ElementName=AppScroll}">
+                    <ItemsControl x:Name="Choices" PreviewMouseWheel="Choices_PreviewMouseWheel"
+                                  ItemContainerStyle="{StaticResource ApplicationRowPresenterStyle}"
+                                  VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel"
+                                  VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.CacheLength="0.25">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.Template>
+                            <ControlTemplate TargetType="ItemsControl">
+                                <Grid MinHeight="72">
+                                    <Border CornerRadius="6" Background="{DynamicResource PanelBackgroundBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" />
+                                    <TextBlock x:Name="Empty" Text="{loc:Loc Groups_Empty}" Margin="12" TextWrapping="Wrap"
+                                               VerticalAlignment="Center" TextAlignment="Center" Foreground="{DynamicResource MutedTextBrush}" />
+                                    <ScrollViewer Focusable="False" CanContentScroll="True" Margin="7,0"
+                                                  VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Grid>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="HasItems" Value="True">
+                                        <Setter TargetName="Empty" Property="Visibility" Value="Collapsed" />
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ItemsControl.Template>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="Member" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="4,5" Padding="6,0,4,0"
+                                          AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Target}"
+                                          IsChecked="{Binding Selected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource MutedTextBrush}" Margin="10,0,0,0"
+                                                       Text="{loc:Loc Tray_Unavailable}" Visibility="{Binding Unavailable}" />
+                                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" />
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Target}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                                   Foreground="{DynamicResource MutedTextBrush}" Margin="0,1,0,0">
+                                            <i:Interaction.Behaviors><b:TrimmedTextPopupBehavior /></i:Interaction.Behaviors>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </CheckBox>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Unavailable}" Value="Visible">
+                                        <Setter TargetName="Member" Property="AutomationProperties.ItemStatus" Value="{loc:Loc Tray_Unavailable}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </controls:VirtualizedMixerViewport>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1">
+            <WrapPanel Margin="0,4,0,0">
+                <Button x:Name="Save" Margin="0,6,8,0" Content="{loc:Loc Groups_Save}" Click="Save_Click" />
+                <Button x:Name="Shortcuts" Margin="0,6,8,0" Content="{loc:Loc Diag_ReviewShortcuts}" Click="Shortcuts_Click" />
+                <Button x:Name="Delete" Margin="0,6,0,0" Content="{loc:Loc Ui_Delete}" Click="Delete_Click" />
+            </WrapPanel>
+            <TextBlock x:Name="Error" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"
+                       Foreground="{DynamicResource HotkeyConflictBrush}" Margin="0,6,0,0" />
+            <WrapPanel HorizontalAlignment="Right">
+                <Button x:Name="Recall" Content="{loc:Loc Groups_Recall}" Margin="0,6,8,0" Style="{StaticResource AppPrimaryButtonStyle}" Click="Recall_Click" />
+                <Button IsCancel="True" MinWidth="80" Content="{loc:Loc Ui_Close}" Margin="0,6,0,0" />
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="ar-SA">
+  <String Id="Language" Value="1025" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="اضغط على «التالي» لاستخدام هذا المجلد أو «تغيير» لاختيار مجلد آخر." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="اضغط على «التالي» لمراجعة خيارات إزالة [ProductName] أو «إلغاء» للخروج دون تغيير أي شيء." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}إزالة [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="اضغط على «إزالة» لاختيار ما إذا كنت تريد الاحتفاظ ببياناتك المحفوظة." />
+  <String Id="SwitchValueRange" Value="يجب أن تكون القيمة 0 أو 1 عند تحديدها." />
+  <String Id="InvalidDataFolder" Value="تعذّر على AudioPilot التحقق من مجلد البيانات. عند التثبيت لأول مرة، حدّد مجلدًا محليًا فارغًا قابلًا للكتابة باستخدام AUDIOPILOT_DATA_FOLDER في سطر الأوامر. عند إزالة التثبيت، احتفظ ببياناتك المحفوظة." />
+  <String Id="LaunchRequire64Bit" Value="يتطلب [ProductName] إصدارًا متوافقًا من Windows بمعمارية 64 بت." />
+  <String Id="LaunchRequireWindows10" Value="يتطلب [ProductName] الإصدار 2004 من Windows 10 (النسخة 19041) أو إصدارًا أحدث." />
+  <String Id="LaunchPerUserOnly" Value="يُثبّت [ProductName] للمستخدم الحالي فقط ولا يدعم التثبيت لجميع المستخدمين (ALLUSERS)." />
+  <String Id="ExitLaunchAudioPilot" Value="تشغيل AudioPilot" />
+  <String Id="SetupDialogTitle" Value="تثبيت [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}ميزات اختيارية" />
+  <String Id="CliOptionsDescription" Value="حدّد خيارات التثبيت الإضافية." />
+  <String Id="CliOptionsDesktopShortcut" Value="إنشاء اختصار على سطح المكتب" />
+  <String Id="CliOptionsStartMenuShortcut" Value="إنشاء اختصارات في قائمة «ابدأ»" />
+  <String Id="CliOptionsAddToPath" Value="إضافة AudioPilot CLI إلى PATH (موصى به للأتمتة)" />
+  <String Id="CliOptionsInfo" Value="تتيح لك الإضافة إلى PATH تشغيل AudioPilot.Cli.exe من نافذة طرفية جديدة بعد التثبيت. تخصّ هذه الخيارات حسابك في Windows فقط. تبقى الإعدادات والسجلات عند إزالة التثبيت ما لم تختر حذفها." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}إزالة [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="حدّد ما إذا كنت تريد حذف بيانات AudioPilot المحفوظة." />
+  <String Id="CleanUninstallBody" Value="تحتفظ الإزالة العادية بالإعدادات والسجلات والنسخ الاحتياطية ومراجع الأجهزة ومواضع النوافذ لاستخدامها عند إعادة التثبيت." />
+  <String Id="CleanUninstallDeleteData" Value="حذف بيانات AudioPilot المحفوظة أيضًا" />
+  <String Id="CleanUninstallWarning" Value="سيتم حذف إعدادات مستخدم Windows الحالي ونسخه الاحتياطية وسجلاته المحلية ومراجع الأجهزة ومواضع النوافذ. لا يمكن التراجع عن هذا الإجراء." />
+  <String Id="DowngradeErrorMessage" Value="يوجد إصدار أحدث من [ProductName] على هذا الكمبيوتر." />
+  <String Id="SameVersionErrorMessage" Value="هذا الإصدار من [ProductName] مثبت بالفعل." />
+  <String Id="UninstallShortcutName" Value="إزالة تثبيت AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="إزالة تثبيت AudioPilot وحذف الإعدادات" />
+  <String Id="CleanUninstallShortcutDescription" Value="إزالة تثبيت AudioPilot وحذف الإعدادات والسجلات والنسخ الاحتياطية" />
+  <String Id="CliPathFeatureTitle" Value="إضافة CLI إلى PATH" />
+  <String Id="CliPathFeatureDescription" Value="إضافة AudioPilot CLI إلى متغيّر البيئة PATH الخاص بالمستخدم" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="ال&amp;بحث في:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;رجوع" />
+  <!-- Keep paths and the licence in their original direction. WiX localizes reading order per control. -->
+  <UI Dialog="ErrorDlg" Control="ErrorText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="BrowseDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="BrowseDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="BrowseDlg" Control="ComboLabel" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="BrowseDlg" Control="PathLabel" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="InstallDirDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="InstallDirDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="InstallDirDlg" Control="FolderLabel" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="InstallTitle" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="InstallText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="ChangeTitle" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="ChangeText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="RepairTitle" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="RepairText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="RemoveTitle" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="RemoveText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="UpdateTitle" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="VerifyReadyDlg" Control="UpdateText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CancelDlg" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="OutOfRbDiskDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="OutOfRbDiskDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="OutOfRbDiskDlg" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="OutOfDiskDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="OutOfDiskDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="OutOfDiskDlg" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ExitDialog" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ExitDialog" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="WelcomeDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="WelcomeDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="WelcomeDlg" Control="PatchDescription" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="LicenseAgreementDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="LicenseAgreementDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="LicenseAgreementDlg" Control="LicenseAcceptedCheckBox" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="ChangeText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RepairText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RemoveText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="ChangeDisabledText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RepairDisabledText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceTypeDlg" Control="RemoveDisabledText" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceWelcomeDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MaintenanceWelcomeDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="DiskCostDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="DiskCostDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="DiskCostDlg" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="FatalError" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="FatalError" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="FilesInUse" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="FilesInUse" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="FilesInUse" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MsiRMFilesInUse" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MsiRMFilesInUse" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="MsiRMFilesInUse" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="PrepareDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="PrepareDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TextInstalling" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TitleInstalling" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TextChanging" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TitleChanging" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TextRepairing" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TitleRepairing" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TextRemoving" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TitleRemoving" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TextUpdating" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="TitleUpdating" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ProgressDlg" Control="StatusLabel" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ResumeDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="ResumeDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="WaitForCostingDlg" Control="Text" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="UserExit" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="UserExit" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CliOptionsDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CliOptionsDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CliOptionsDlg" Control="DesktopShortcutCheckBox" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CliOptionsDlg" Control="StartMenuShortcutCheckBox" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CliOptionsDlg" Control="AddToPathCheckBox" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CliOptionsDlg" Control="Info" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CleanUninstallDlg" Control="Title" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CleanUninstallDlg" Control="Description" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CleanUninstallDlg" Control="Body" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CleanUninstallDlg" Control="DeleteUserDataCheckBox" RightToLeft="yes" RightAligned="yes" />
+  <UI Dialog="CleanUninstallDlg" Control="Warning" RightToLeft="yes" RightAligned="yes" />
+</WixLocalization>

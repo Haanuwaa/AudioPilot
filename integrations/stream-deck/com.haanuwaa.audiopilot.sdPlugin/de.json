@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Steuern Sie Geräte, Lautstärke, Stummschaltung, Routinen und Medien mit AudioPilot per Taste oder Drehregler.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Ausgabelautstärke und Stummschaltung",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Lautstärke anpassen",
+        "Push": "Stummschaltung umschalten"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Eingabelautstärke und Stummschaltung",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Lautstärke anpassen",
+        "Push": "Stummschaltung umschalten"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Beide stummschalten"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Ausgabe wechseln"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Eingabe wechseln"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Routine ausführen"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Mediensteuerung"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "App-Audio",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Lautstärke anpassen",
+        "Push": "Stummschaltung umschalten"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Mix-Balance",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Balance anpassen",
+        "Push": "Balance zurücksetzen"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "AudioPilot öffnen"
+  },
+  "Localization": {
+    "Offline": "Offline",
+    "Partial": "Teilweise",
+    "Deafened": "Beide stumm",
+    "Deafen": "Stumm",
+    "Pick routine": "Routine…",
+    "No output": "Kein Ausgang",
+    "No input": "Kein Eingang",
+    "Unavailable": "Nicht bereit",
+    "Muted": "Stumm",
+    "Input": "Eingabe",
+    "Output": "Ausgabe",
+    "Play/pause": "Start/Pause",
+    "Play": "Abspielen",
+    "Pause": "Pause",
+    "Next": "Weiter",
+    "Previous": "Zurück",
+    "Forward": "Vorspulen",
+    "Back": "Zurückspulen",
+    "Seek step": "Sprungweite",
+    "Cycle": "Wechseln",
+    "Unpin": "Lösen",
+    "Mix balance": "Mix-Balance",
+    "Toggle mute": "Ton an/aus",
+    "Vol +": "Lauter",
+    "Vol −": "Leiser",
+    "Mute": "Ton aus",
+    "Unmute": "Ton an",
+    "Left": "Links",
+    "Right": "Rechts",
+    "Center": "Mitte",
+    "App": "App",
+    "Group": "Gruppe",
+    "Focused app": "Aktive App",
+    "Quick Mixer": "Schnellmixer",
+    "Devices": "Geräte",
+    "Now playing": "Wiedergabe",
+    "Routines": "Routinen",
+    "Routing": "Routing",
+    "Settings": "Einstellungen"
+  }
+}

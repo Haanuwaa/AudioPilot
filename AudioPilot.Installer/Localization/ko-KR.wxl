@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="ko-KR">
+  <String Id="Language" Value="1042" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="이 폴더를 사용하려면 다음을, 바꾸려면 변경을 클릭하세요." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="[ProductName] 제거 옵션을 보려면 다음을 클릭하세요. 변경하지 않고 종료하려면 취소를 클릭하세요." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}[ProductName] 제거" />
+  <String Id="MaintenanceTypeDlgDescription" Value="저장된 데이터의 유지 여부를 선택하려면 제거를 클릭하세요." />
+  <String Id="SwitchValueRange" Value="값을 지정할 경우 0 또는 1이어야 합니다." />
+  <String Id="InvalidDataFolder" Value="AudioPilot에서 데이터 폴더를 확인할 수 없습니다. 새로 설치하려면 명령줄에서 AUDIOPILOT_DATA_FOLDER 속성에 쓰기 가능한 빈 로컬 폴더를 지정하세요. 제거할 때는 저장된 데이터를 유지하세요." />
+  <String Id="LaunchRequire64Bit" Value="[ProductName]을 사용하려면 호환되는 64비트 Windows가 필요합니다." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName]을 사용하려면 Windows 10 버전 2004(빌드 19041) 이상이 필요합니다." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName]은 사용자별로 설치되며 모든 사용자를 위한 설치(ALLUSERS)는 지원하지 않습니다." />
+  <String Id="ExitLaunchAudioPilot" Value="AudioPilot 실행" />
+  <String Id="SetupDialogTitle" Value="[ProductName] 설치" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}선택 기능" />
+  <String Id="CliOptionsDescription" Value="추가로 설치할 기능을 선택하세요." />
+  <String Id="CliOptionsDesktopShortcut" Value="바탕 화면에 바로 가기 만들기" />
+  <String Id="CliOptionsStartMenuShortcut" Value="시작 메뉴에 바로 가기 만들기" />
+  <String Id="CliOptionsAddToPath" Value="PATH에 AudioPilot CLI 추가(자동화에 권장)" />
+  <String Id="CliOptionsInfo" Value="PATH에 추가하면 설치 후 새 터미널에서 'AudioPilot.Cli.exe'를 실행할 수 있습니다. 이 옵션은 현재 Windows 계정에만 적용됩니다. 제거 시 삭제를 선택하지 않으면 설정과 로그가 유지됩니다." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}[ProductName] 제거" />
+  <String Id="CleanUninstallDescription" Value="저장된 AudioPilot 데이터를 삭제할지 선택하세요." />
+  <String Id="CleanUninstallBody" Value="일반 제거 시 다시 설치할 때 사용할 수 있도록 설정, 로그, 백업, 장치 참조 및 창 위치를 유지합니다." />
+  <String Id="CleanUninstallDeleteData" Value="저장된 AudioPilot 데이터도 삭제" />
+  <String Id="CleanUninstallWarning" Value="현재 Windows 사용자의 설정, 백업, 로컬 로그, 장치 참조 및 창 위치를 삭제합니다. 이 작업은 되돌릴 수 없습니다." />
+  <String Id="DowngradeErrorMessage" Value="더 최신 버전의 [ProductName]이 이미 설치되어 있습니다." />
+  <String Id="SameVersionErrorMessage" Value="이 버전의 [ProductName]이 이미 설치되어 있습니다." />
+  <String Id="UninstallShortcutName" Value="AudioPilot 제거" />
+  <String Id="CleanUninstallShortcutName" Value="AudioPilot 제거 및 설정 삭제" />
+  <String Id="CleanUninstallShortcutDescription" Value="AudioPilot을 제거하고 설정, 로그 및 백업을 삭제합니다." />
+  <String Id="CliPathFeatureTitle" Value="PATH에 CLI 추가" />
+  <String Id="CliPathFeatureDescription" Value="사용자 PATH 환경 변수에 AudioPilot CLI 추가" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="위치(&amp;L):" />
+  <String Id="WaitForCostingDlgReturn" Value="돌아가기(&amp;R)" />
+</WixLocalization>

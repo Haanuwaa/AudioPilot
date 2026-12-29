@@ -1,0 +1,23 @@
+<UserControl
+    x:Class="AudioPilot.Controls.SettingsHotkeyRow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    Focusable="False"
+    IsTabStop="False">
+    <!-- Keep the searchable metadata on the row. WPF creates the capture controls
+         and their behaviors only when the expander first measures its contents. -->
+    <UserControl.Template>
+        <ControlTemplate TargetType="{x:Type controls:SettingsHotkeyRow}">
+            <StackPanel Style="{DynamicResource SettingsFormRowStyle}">
+                <Label Style="{DynamicResource SettingsFormLabelStyle}" Content="{TemplateBinding Label}" />
+                <controls:HotkeyCaptureBox
+                    Width="{DynamicResource SettingsFieldWidth}"
+                    VerticalAlignment="Center"
+                    FieldName="{TemplateBinding FieldName}"
+                    Hotkey="{TemplateBinding Hotkey}"
+                    IsEnabled="{TemplateBinding IsFieldEnabled}" />
+            </StackPanel>
+        </ControlTemplate>
+    </UserControl.Template>
+</UserControl>

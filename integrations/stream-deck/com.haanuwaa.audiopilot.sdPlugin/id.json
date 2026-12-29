@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Kontrol perangkat, volume, fungsi bisu, rutinitas, dan media AudioPilot dengan tombol atau kenop.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Volume dan bisu output",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Atur volume",
+        "Push": "Aktifkan atau nonaktifkan bisu"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Volume dan bisu input",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Atur volume",
+        "Push": "Aktifkan atau nonaktifkan bisu"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Bisukan keduanya"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Ganti output"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Ganti input"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Jalankan rutinitas"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Kontrol media"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Audio aplikasi",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Atur volume",
+        "Push": "Aktifkan atau nonaktifkan bisu"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Keseimbangan campuran",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Atur keseimbangan",
+        "Push": "Atur ulang keseimbangan"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Buka AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Terputus",
+    "Partial": "Sebagian",
+    "Deafened": "Semua bisu",
+    "Deafen": "Bisukan",
+    "Pick routine": "Rutinitas…",
+    "No output": "Tanpa output",
+    "No input": "Tanpa input",
+    "Unavailable": "Tak tersedia",
+    "Muted": "Dibisukan",
+    "Input": "Input",
+    "Output": "Output",
+    "Play/pause": "Putar/jeda",
+    "Play": "Putar",
+    "Pause": "Jeda",
+    "Next": "Berikutnya",
+    "Previous": "Sebelumnya",
+    "Forward": "Maju",
+    "Back": "Mundur",
+    "Seek step": "Interval",
+    "Cycle": "Ganti",
+    "Unpin": "Lepas",
+    "Mix balance": "Balance",
+    "Toggle mute": "Alihkan bisu",
+    "Vol +": "Volume +",
+    "Vol −": "Volume −",
+    "Mute": "Bisukan",
+    "Unmute": "Bunyikan",
+    "Left": "Kiri",
+    "Right": "Kanan",
+    "Center": "Tengah",
+    "App": "Aplikasi",
+    "Group": "Grup",
+    "Focused app": "App aktif",
+    "Quick Mixer": "Mixer cepat",
+    "Devices": "Perangkat",
+    "Now playing": "Diputar",
+    "Routines": "Rutinitas",
+    "Routing": "Perutean",
+    "Settings": "Pengaturan"
+  }
+}

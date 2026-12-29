@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>Uso:</value></data>
+  <data name="topics" xml:space="preserve"><value>Temas:</value></data>
+  <data name="examples" xml:space="preserve"><value>Ejemplos:</value></data>
+  <data name="notes" xml:space="preserve"><value>Notas:</value></data>
+  <data name="help" xml:space="preserve"><value>Usa help all para ver la sintaxis y help &lt;topic&gt; para ver ejemplos. En PowerShell, ejecuta .\AudioPilot.Cli.exe desde su carpeta o añádela a PATH.</value></data>
+  <data name="running" xml:space="preserve"><value>Inicia AudioPilot antes de usar estos comandos.</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json estructura la salida, pero no oculta datos. Usa --redact cuando esté disponible.</value></data>
+  <data name="exit" xml:space="preserve"><value>Códigos de salida: 0 éxito, 1 reproducción, 2 uso, 3 operación, 4 reenvío, 5 condición previa, 6 protocolo, 7 ejecución, 8 entrega, 70 error interno, 71/73/74/75 iniciador. Comprueba el estado antes de repetir una escritura.</value></data>
+  <data name="language" xml:space="preserve"><value>Añade --lang &lt;code&gt; al final para elegir el idioma. El texto redirigido usa inglés por defecto. JSON no cambia.</value></data>
+  <data name="requires" xml:space="preserve"><value>AudioPilot debe estar en ejecución.</value></data>
+  <data name="summary.core" xml:space="preserve"><value>Mostrar, cerrar o consultar la aplicación</value></data>
+  <data name="notes.core" xml:space="preserve"><value>show, hide y exit requieren AudioPilot abierto. status funciona sin él. Si exit devuelve 0, se aceptó la solicitud de cierre.</value></data>
+  <data name="summary.update" xml:space="preserve"><value>Consultar y controlar actualizaciones</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check no descarga el paquete. apply y resume requieren la versión exacta, --approve y AudioPilot abierto. El código 0 confirma que se aceptó la solicitud. Usa update status para comprobar si terminó la instalación.</value></data>
+  <data name="summary.window" xml:space="preserve"><value>Mover, ajustar o restablecer la ventana</value></data>
+  <data name="notes.window" xml:space="preserve"><value>Los píxeles físicos incluyen el marco. set restaura una ventana maximizada. Sin la aplicación abierta, se cambia la posición guardada.</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>Generar autocompletado para PowerShell o Bash</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>Imprime el script sin instalarlo.</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>Consultar el historial y exportar diagnósticos</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle oculta datos sensibles. Reserva --include-sensitive para uso privado local. --detail manifest detalla los archivos.</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>Consultar la conexión del navegador</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>Muestra conexiones y pestañas fijadas sin nombres de sitios, títulos ni identificadores de pestañas. El límite de documentos es por conexión.</value></data>
+  <data name="summary.media" xml:space="preserve"><value>Controlar la reproducción y los saltos</value></data>
+  <data name="notes.media" xml:space="preserve"><value>Usa media status para comprobar el reproductor y media cycle para fijar el siguiente. play y pause pueden aceptarse sin confirmación. seek acepta 1.5s o 1:30. --require-running exige AudioPilot abierto.</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>Silenciar la salida, la entrada o ambas</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>Sin modo se alterna el estado. --json muestra el resultado. Por defecto, mute output usa los roles de salida seleccionados y mute input abarca todas las entradas predeterminadas. Si los estados difieren, el primer cambio silencia los dispositivos. mute deafen requiere la aplicación de escritorio en ejecución, silencia todos los dispositivos predeterminados y solo revierte sus propios cambios.</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>Añade --require-running al final para ejecutar el comando solo si la aplicación de escritorio está abierta.</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>Controlar la escucha de la entrada</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>Especifica on, off o toggle. Usa status para consultar la monitorización de entrada sin cambiarla.</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>Consultar o ajustar el volumen</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output selecciona la salida principal y input la entrada principal. Para elegir otro dispositivo, usa --device o --device-id. set admite de 0 a 100 y adjust de -100 a 100 puntos. Se aplican los límites del dispositivo. set 0 silencia y adjust 0 no cambia nada.</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>Explicar el estado del audio</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>Muestra las protecciones y rutinas activas sin modificar el audio.</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>Equilibrar la mezcla</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>Enteros de -100 (izquierda) a 100 (derecha). reset vuelve al centro.</value></data>
+  <data name="summary.target" xml:space="preserve"><value>Controlar la salida, la entrada o el audio de una aplicación</value></data>
+  <data name="notes.target" xml:space="preserve"><value>Usa output para la salida principal, input para la entrada principal, foreground, la ruta completa del ejecutable o el ID de una aplicación empaquetada. Con output y input, adjust admite cambios de ±0.1 a ±100 puntos porcentuales (un decimal como máximo) y conserva el estado de silencio. target mute output y target mute input solo afectan al dispositivo principal correspondiente. Usa mute output o mute input para aplicar el alcance configurado.</value></data>
+  <data name="summary.open" xml:space="preserve"><value>Abrir un panel de AudioPilot</value></data>
+  <data name="summary.app" xml:space="preserve"><value>Consultar sesiones y rutas de aplicaciones</value></data>
+  <data name="notes.app" xml:space="preserve"><value>En caso de duda usa --pid. list --input es de solo lectura. group requiere AudioPilot abierto. route clear restaura el dispositivo predeterminado de Windows para la aplicación. Guardar la ruta no garantiza un cambio inmediato. Si recibes el código 3, verifica el estado antes de repetir.</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>Consultar, ejecutar o pausar rutinas</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause suspende la automatización durante 1–1440 minutos o hasta resume en la sesión actual. check --all no modifica el audio. Códigos: 0 listas, 3 comprobación incompleta, 5 bloqueadas. import combina salvo con --replace.</value></data>
+  <data name="summary.config" xml:space="preserve"><value>Consultar, validar o guardar ajustes</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import combina por defecto. Usa --dry-run antes de --replace. validate --file no comprueba los dispositivos conectados. --redact oculta el valor devuelto por get o set, no el guardado.</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>Gestionar ajustes temporales</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set y reset requieren AudioPilot abierto. Los cambios duran hasta salir. Para guardarlos usa config set.</value></data>
+  <data name="summary.network" xml:space="preserve"><value>Buscar redes para rutinas</value></data>
+  <data name="notes.network" xml:space="preserve"><value>Los nombres pueden revelar ubicaciones. Usa --redact antes de compartirlos.</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>Buscar dispositivos de entrada, salida y MIDI</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find busca partes del nombre o ID sin distinguir mayúsculas. list midi no abre los puertos.</value></data>
+  <data name="summary.references" xml:space="preserve"><value>Detectar referencias a dispositivos y aplicaciones ausentes</value></data>
+  <data name="notes.references" xml:space="preserve"><value>No modifica ajustes. Código 5 si se requiere revisión y 3 si el análisis quedó incompleto.</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>Consultar el cambio automático a un dispositivo alternativo</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>Con AudioPilot cerrado solo se muestra la política guardada.</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>Consultar o editar el orden de cambio</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder requiere todos los ID sin duplicados. Los límites y el balance se aplican de inmediato a la salida activa.</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>Cambiar la salida o la entrada</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>Sin selector se sigue el orden configurado. Para nombres repetidos usa --device-id. --reverse no admite selector. --dry-run simula el cambio. Las opciones de silencio son solo para salida.</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>Seguir cambios de audio, rutinas, intervalo de salto y balance de mezcla</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>La primera línea muestra el estado completo (snapshot). --events elige qué cambios hacen que se vuelva a mostrar el estado completo. --redact oculta los nombres de los dispositivos y los ID de las rutinas. Pulsa Ctrl+C para detener la salida.</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>Esperar a que un dispositivo esté disponible</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>Elige --input o --output. Sin opciones se acepta cualquiera de los dos.</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>Configurar el inicio con Windows</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open requiere AudioPilot abierto.</value></data>
+  <data name="key.language" xml:space="preserve"><value>Idioma de la aplicación y la CLI interactiva. System sigue a Windows.</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>Abrir puertos MIDI coincidentes. Vacío incluye todos salvo los excluidos.</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>Ignorar estos puertos MIDI incluso si están incluidos.</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>Asignaciones de volumen MIDI. Usa [] para borrarlas.</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>ID estable de salida de monitorización. Conserva mayúsculas y espacios.</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>Sondeo sin eventos. Puede omitir procesos breves.</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>Espera tras editar antes de guardar.</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>Espera para agrupar cambios de salida.</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>Espera para agrupar cambios de entrada.</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>Espera para reintentar un cambio sin verificar.</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>Espera tras un error COM al cambiar.</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>Intentos de cambio, incluido el primero.</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>Intentos por dispositivo Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>Tiempo por intento sin contar la espera del dispositivo de audio.</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>Pausa mínima entre intentos por dispositivo.</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>Reconectar solo dispositivos que parezcan Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>Espera máxima del dispositivo de audio al reconectar.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>Demora de comprobación tras el intento.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>Demora de comprobación rápida.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>Intervalo inicial de comprobación.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>Intervalo intermedio de comprobación.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>Intervalo de comprobación tardía o diferida.</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>Intervalo tras detectar la conexión.</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>Tiempo de actividad estable requerido.</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>Margen al agotar el tiempo.</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>Seguimiento para un cambio tardío.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>Tiempos de espera agotados antes de suspender reintentos.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>Duración de la suspensión de reintentos.</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>Espera para agrupar avisos de dispositivos.</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>Demora breve con ventana oculta o primer aviso.</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>Suprimir avisos repetidos tras cambiar. 0 los permite.</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>Espera para agrupar actualizaciones de sesiones.</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>Demora de actualización del mezclador al mostrarlo.</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>Demora al activar el mezclador visible.</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>Vigencia de la caché interactiva. 0 desactiva la reutilización.</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>Vigencia de la caché en segundo plano.</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>Periodo del resumen de diagnóstico del mezclador.</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>Actualizaciones entre registros de caché.</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>Espera para volver a registrar atajos al reanudar.</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>Umbral de inicio para reproducción del mismo navegador.</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>Umbral de inicio para sesiones pausadas de la misma aplicación.</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>Umbral de inicio para sesiones ambiguas de la misma aplicación.</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>Intervalo para agrupar posiciones del navegador en conflicto.</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>Diferencia máxima de posición para reutilizar metadatos.</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>Intervalo mínimo de trazas con un candidato preferido. 0 sin límite.</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>Eventos entre resúmenes multimedia.</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>Intervalo entre resúmenes comprobado con cada evento.</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>Comandos entre limpiezas de estados obsoletos.</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>Intervalo de limpieza comprobado con cada comando.</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>Espera para agrupar eventos de Steam Big Picture.</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>Espera para confirmar el cierre de Big Picture.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>Comprobaciones de conexión de dispositivos emparejados.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>Espera entre comprobaciones tras emparejar.</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>partes del nombre separadas por comas o vacío</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>lista JSON de MidiVolumeMapping o []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>guardado</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>solo esta sesión</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>temporal, guardar con config</value></data>
+  <data name="key.default" xml:space="preserve"><value>por defecto</value></data>
+</root>

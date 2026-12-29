@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>Kullanım</value></data>
+  <data name="More" xml:space="preserve"><value>Daha fazla yardım</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>Bilinmeyen komut</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>Bilinmeyen seçenek</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>Bilinmeyen anahtar</value></data>
+  <data name="Suggest" xml:space="preserve"><value>Bunu mu demek istediniz</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Yinelenen seçenek</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>Komut eksik.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Bağımsız değişken eksik</value></data>
+  <data name="Extra" xml:space="preserve"><value>Çok fazla bağımsız değişken</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Geçersiz değer</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>Geçersiz komut</value></data>
+  <data name="Allowed" xml:space="preserve"><value>İzin verilen değerler</value></data>
+  <data name="Integer" xml:space="preserve"><value>Tam sayı</value></data>
+  <data name="Positive" xml:space="preserve"><value>Pozitif tam sayı</value></data>
+  <data name="One" xml:space="preserve"><value>Bir seçenek belirleyin</value></data>
+  <data name="Requires" xml:space="preserve"><value>Gerekli</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>Desteklenmeyen seçenek</value></data>
+  <data name="Failed" xml:space="preserve"><value>Komut başarısız oldu</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>AudioPilot CLI beklenmedik bir hatayla karşılaştı.</value></data>
+  <data name="Start" xml:space="preserve"><value>Önce AudioPilot masaüstü uygulamasını başlatın.</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Bağlantı kesildi.</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot yanıt vermiyor.</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>Sonuç bilinmiyor. Yeniden denemeden önce geçerli durumu kontrol edin.</value></data>
+  <data name="NotSent" xml:space="preserve"><value>Komut gönderilmedi.</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot hazır değil.</value></data>
+  <data name="Protocol" xml:space="preserve"><value>Uyumsuz CLI protokolü.</value></data>
+  <data name="BadReply" xml:space="preserve"><value>AudioPilot yanıtı geçersiz.</value></data>
+  <data name="Session" xml:space="preserve"><value>Windows oturumu doğrulanamadı.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Erişim reddedildi.</value></data>
+  <data name="File" xml:space="preserve"><value>Dosya okunamadı veya yazılamadı.</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>Ayarlar ayrıştırılamadı.</value></data>
+  <data name="Platform" xml:space="preserve"><value>Windows hizmetlerine erişilemiyor.</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Yola izin verilmiyor</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Bulunamadı</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>Birden fazla eşleşme</value></data>
+  <data name="Changed" xml:space="preserve"><value>Değişiklikler</value></data>
+  <data name="Updated" xml:space="preserve"><value>Güncellendi</value></data>
+  <data name="Reset" xml:space="preserve"><value>Ayarlar sıfırlandı</value></data>
+  <data name="Opened" xml:space="preserve"><value>Başlangıç ayarları açıldı.</value></data>
+  <data name="Imported" xml:space="preserve"><value>Ayarlar içe aktarıldı</value></data>
+  <data name="Exported" xml:space="preserve"><value>Ayarlar dışa aktarıldı</value></data>
+  <data name="Preview" xml:space="preserve"><value>İçe aktarma önizlemesi. Ayarlar kaydedilmedi.</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>Değişiklik yok</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>Yalnızca etkin</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>Etkin ve boşta</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>Etkin cihaz</value></data>
+  <data name="Shared" xml:space="preserve"><value>Paylaşılan giriş</value></data>
+  <data name="Sessions" xml:space="preserve"><value>Oturumlar</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>Giriş oturumları</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>Eşleşen oturum bulunamadı.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Sonuçlar eksik olabilir.</value></data>
+  <data name="Partial" xml:space="preserve"><value>Bazı değişiklikler uygulanmış olabilir.</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>Etkin işlemler</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>Kaydedildi. Bazı uygulamaların sesi yeniden başlatması gerekir.</value></data>
+  <data name="Rejected" xml:space="preserve"><value>İstek reddedildi</value></data>
+  <data name="Accepted" xml:space="preserve"><value>İstek kabul edildi</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Oynatma doğrulandı.</value></data>
+  <data name="Playing" xml:space="preserve"><value>Oynatılıyor</value></data>
+  <data name="Already" xml:space="preserve"><value>Zaten istenen durumda</value></data>
+  <data name="Busy" xml:space="preserve"><value>Başka bir istek bekliyor.</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>Çıktı iletilemedi. Yeniden denemeden önce durumu kontrol edin. Çıkış kodu</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>Komut 64 KiB sınırını aşıyor.</value></data>
+  <data name="Bundle" xml:space="preserve"><value>Hassas veriler varsayılan olarak gizlenir. --include-sensitive seçeneğini yalnızca bu bilgisayarda özel sorun giderme için kullanın.</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>Cihazın bağlantısı kesilmiş olabilir veya başka bir geçiş sürüyor olabilir.</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>Yol veya joker karakter olmadan tam işlem adını kullanın.</value></data>
+</root>

@@ -1,0 +1,101 @@
+<Window x:Class="AudioPilot.NowPlayingWindow" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:b="clr-namespace:AudioPilot.Behaviors"
+    xmlns:controls="clr-namespace:AudioPilot.Controls"
+    xmlns:loc="clr-namespace:AudioPilot.Localization;assembly=AudioPilot.Ui.Shared"
+    FlowDirection="{loc:LayoutDirection}"
+    Title="{loc:Loc Ui_NowPlaying}" Width="386" Height="284" WindowStyle="None" ResizeMode="NoResize"
+    Topmost="True" WindowStartupLocation="Manual" AllowsTransparency="True" ShowInTaskbar="False"
+    Background="Transparent" Foreground="{DynamicResource TextBrush}">
+    <Window.Resources>
+        <Style x:Key="TransportGlyph" TargetType="Path" BasedOn="{StaticResource QuickMixerGlyphStyle}">
+            <Setter Property="Width" Value="15" />
+            <Setter Property="Height" Value="15" />
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" />
+        </Style>
+    </Window.Resources>
+    <Border Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1" CornerRadius="12" Padding="16,12">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+                <DockPanel KeyboardNavigation.TabNavigation="Local" Background="Transparent" MouseLeftButtonDown="DragHeader">
+                    <Button TabIndex="1" DockPanel.Dock="Right" Content="{StaticResource FlyoutCloseGlyph}" Width="28" Padding="0" Click="Dismiss"
+                            AutomationProperties.Name="{loc:Loc Ui_Close}" AutomationProperties.AcceleratorKey="Esc">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Ui_Close}" /></i:Interaction.Behaviors>
+                    </Button>
+                    <ToggleButton TabIndex="0" x:Name="KeepOpen" DockPanel.Dock="Right" Margin="0,0,8,0" Style="{DynamicResource FlyoutPinButtonStyle}"
+                                  AutomationProperties.Name="{loc:Loc Flyout_KeepOpen}" AutomationProperties.AcceleratorKey="Ctrl+P"
+                                  AutomationProperties.HelpText="{loc:Loc NowPlaying_KeepOpenDescription}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc NowPlaying_KeepOpenHelp}" /></i:Interaction.Behaviors>
+                    </ToggleButton>
+                    <TextBlock Text="{loc:Loc Ui_NowPlaying}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <ComboBox x:Name="Players" Margin="0,10,0,0" AutomationProperties.Name="{loc:Loc NowPlaying_Target}"
+                          SelectionChanged="Choose">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Label, Mode=OneTime}" FlowDirection="{loc:NameDirection}" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis">
+                                <i:Interaction.Behaviors><b:TrimmedTextPopupBehavior /></i:Interaction.Behaviors>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc NowPlaying_TargetHelp}" /></i:Interaction.Behaviors>
+                </ComboBox>
+                <DockPanel Margin="0,14,0,10">
+                    <Border Width="60" Height="60" Background="{DynamicResource ControlBackgroundBrush}" CornerRadius="6" Margin="0,0,13,0">
+                        <Grid>
+                            <Path Data="{x:Static controls:AppMenuGlyphs.Media}" Style="{StaticResource QuickMixerGlyphStyle}"
+                                  Stroke="{DynamicResource AccentTextBrush}" Width="28" Height="28" />
+                            <Image x:Name="Cover" Stretch="UniformToFill" />
+                        </Grid>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="Track" FlowDirection="{loc:NameDirection}" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" FontSize="16" FontWeight="SemiBold">
+                            <i:Interaction.Behaviors><b:TrimmedTextPopupBehavior /></i:Interaction.Behaviors>
+                        </TextBlock>
+                        <TextBlock x:Name="Artist" FlowDirection="{loc:NameDirection}" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" Opacity="0.82">
+                            <i:Interaction.Behaviors><b:TrimmedTextPopupBehavior /></i:Interaction.Behaviors>
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+                <DockPanel Height="22" FlowDirection="LeftToRight">
+                    <TextBlock x:Name="Elapsed" DockPanel.Dock="Left" VerticalAlignment="Center" />
+                    <TextBlock x:Name="LengthText" DockPanel.Dock="Right" VerticalAlignment="Center" />
+                    <ProgressBar x:Name="Timeline" Height="4" Margin="10,0" Maximum="1" VerticalAlignment="Center"
+                                 Background="{DynamicResource BorderBrush}" BorderThickness="0"
+                                 Foreground="{DynamicResource AccentBrush}" AutomationProperties.Name="{loc:Loc Ui_NowPlaying}" />
+                </DockPanel>
+                <UniformGrid FlowDirection="LeftToRight" Columns="5" Margin="-3,8,-3,0">
+                    <Button x:Name="Back" Click="Transport" Margin="3,0" Padding="0" Height="38"
+                            AutomationProperties.Name="{loc:Loc Overlay_SeekBackward}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Overlay_SeekBackward}" /></i:Interaction.Behaviors>
+                        <Path Data="{x:Static controls:AppMenuGlyphs.SeekBackward}" Style="{StaticResource TransportGlyph}" />
+                    </Button>
+                    <Button x:Name="Previous" Click="Transport" Margin="3,0" Padding="0" Height="38"
+                            AutomationProperties.Name="{loc:Loc Overlay_PreviousTrack}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Overlay_PreviousTrack}" /></i:Interaction.Behaviors>
+                        <Path Data="{x:Static controls:AppMenuGlyphs.Previous}" Style="{StaticResource TransportGlyph}" />
+                    </Button>
+                    <Button x:Name="Toggle" Click="Transport" Margin="3,0" Padding="0" Height="38" Style="{StaticResource AppPrimaryButtonStyle}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{Binding (AutomationProperties.Name), ElementName=Toggle}" /></i:Interaction.Behaviors>
+                        <Path x:Name="ToggleGlyph" Data="{x:Static controls:AppMenuGlyphs.Pause}" Style="{StaticResource TransportGlyph}" />
+                    </Button>
+                    <Button x:Name="Next" Click="Transport" Margin="3,0" Padding="0" Height="38"
+                            AutomationProperties.Name="{loc:Loc Overlay_NextTrack}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Overlay_NextTrack}" /></i:Interaction.Behaviors>
+                        <Path Data="{x:Static controls:AppMenuGlyphs.Next}" Style="{StaticResource TransportGlyph}" />
+                    </Button>
+                    <Button x:Name="Forward" Click="Transport" Margin="3,0" Padding="0" Height="38"
+                            AutomationProperties.Name="{loc:Loc Overlay_SeekForward}">
+                        <i:Interaction.Behaviors><b:HoverInfoPopupBehavior Text="{loc:Loc Overlay_SeekForward}" /></i:Interaction.Behaviors>
+                        <Path Data="{x:Static controls:AppMenuGlyphs.SeekForward}" Style="{StaticResource TransportGlyph}" />
+                    </Button>
+                </UniformGrid>
+                <TextBlock x:Name="Feedback" Margin="0,8,0,0" FontSize="12" Opacity="0.8" TextAlignment="Center"
+                           AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</Window>

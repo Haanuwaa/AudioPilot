@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="it-IT">
+  <String Id="Language" Value="1040" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="Fai clic su Avanti per usare questa cartella o su Cambia per sceglierne un'altra." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="Fai clic su Avanti per esaminare le opzioni di rimozione di [ProductName] o su Annulla per uscire senza modifiche." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}Rimuovi [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Fai clic su Rimuovi per scegliere se conservare i dati salvati." />
+  <String Id="SwitchValueRange" Value="deve essere 0 o 1 se specificato." />
+  <String Id="InvalidDataFolder" Value="AudioPilot non ha potuto verificare la cartella dei dati. Per una nuova installazione, indica una cartella locale vuota e scrivibile con AUDIOPILOT_DATA_FOLDER nella riga di comando. Durante la disinstallazione, conserva i dati." />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] richiede una versione compatibile di Windows a 64 bit." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] richiede Windows 10 versione 2004 (build 19041) o successiva." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] può essere installato solo per l'utente corrente e non supporta l'installazione per tutti gli utenti (ALLUSERS)." />
+  <String Id="ExitLaunchAudioPilot" Value="Avvia AudioPilot" />
+  <String Id="SetupDialogTitle" Value="Installazione di [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}Funzionalità facoltative" />
+  <String Id="CliOptionsDescription" Value="Scegli le opzioni aggiuntive per l'installazione." />
+  <String Id="CliOptionsDesktopShortcut" Value="Crea un collegamento sul desktop" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Crea collegamenti nel menu Start" />
+  <String Id="CliOptionsAddToPath" Value="Aggiungi AudioPilot CLI al PATH (consigliato per l'automazione)" />
+  <String Id="CliOptionsInfo" Value="L'aggiunta al PATH consente di eseguire AudioPilot.Cli.exe da un nuovo terminale dopo l'installazione. Le opzioni valgono solo per il tuo account Windows. Impostazioni e registri vengono conservati alla disinstallazione, salvo se scegli di eliminarli." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}Rimuovi [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="Scegli se eliminare i dati salvati di AudioPilot." />
+  <String Id="CleanUninstallBody" Value="La disinstallazione normale conserva impostazioni, registri, backup, riferimenti ai dispositivi e posizione delle finestre per le installazioni future." />
+  <String Id="CleanUninstallDeleteData" Value="Elimina anche i dati salvati di AudioPilot" />
+  <String Id="CleanUninstallWarning" Value="Elimina impostazioni, backup, registri locali, riferimenti ai dispositivi e posizione delle finestre dell'utente Windows corrente. L'operazione è irreversibile." />
+  <String Id="DowngradeErrorMessage" Value="È già installata una versione più recente di [ProductName]." />
+  <String Id="SameVersionErrorMessage" Value="Questa versione di [ProductName] è già installata." />
+  <String Id="UninstallShortcutName" Value="Disinstalla AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="Disinstalla AudioPilot ed elimina le impostazioni" />
+  <String Id="CleanUninstallShortcutDescription" Value="Disinstalla AudioPilot ed elimina impostazioni, registri e backup" />
+  <String Id="CliPathFeatureTitle" Value="Aggiungi la CLI al PATH" />
+  <String Id="CliPathFeatureDescription" Value="Aggiungi AudioPilot CLI alla variabile d'ambiente PATH dell'utente" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="&amp;In:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Indietro" />
+</WixLocalization>

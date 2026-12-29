@@ -1,0 +1,7 @@
+{
+  "name": "audiopilot-stream-deck-validation",
+  "private": true,
+  "devDependencies": {
+    "@elgato/cli": "1.10.8"
+  }
+}

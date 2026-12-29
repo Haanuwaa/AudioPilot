@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256"
+     role="img" aria-labelledby="title description">
+  <title id="title">Quick Mixer opening and layout time in milliseconds</title>
+  <desc id="description">Each line spans 16 case medians. The middle values are 62.0 milliseconds
+    for 8 apps, 61.7 for 64 and 64.3 for 256. The ranges overlap.</desc>
+  <rect width="760" height="256" rx="14" fill="#f5f8fc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#16263a">
+    <text x="24" y="34" font-size="21" font-weight="bold">Quick Mixer opening and layout</text>
+    <text x="24" y="60" fill="#45566c">Range of 16 case medians per row. Dots mark the middle value.</text>
+    <path stroke="#c5d2e1" d="M120 80V206 M250 80V206 M380 80V206 M510 80V206 M640 80V206"/>
+    <g text-anchor="middle" fill="#45566c">
+      <text x="120" y="232">40 ms</text>
+      <text x="250" y="232">50 ms</text>
+      <text x="380" y="232">60 ms</text>
+      <text x="510" y="232">70 ms</text>
+      <text x="640" y="232">80 ms</text>
+    </g>
+    <text x="24" y="104">8 apps</text>
+    <text x="24" y="149">64 apps</text>
+    <text x="24" y="194">256 apps</text>
+    <path d="M307.2 98H454.1 M251.7 143H483.9 M336 188H608.1" stroke="#4284bc" stroke-width="5"/>
+    <g fill="#0a3e71" stroke="#f5f8fc" stroke-width="2">
+      <circle cx="405.7" cy="98" r="8"/>
+      <circle cx="402.3" cy="143" r="8"/>
+      <circle cx="436.1" cy="188" r="8"/>
+    </g>
+    <g font-weight="bold" text-anchor="end">
+      <text x="734" y="104">62.0 ms</text>
+      <text x="734" y="149">61.7 ms</text>
+      <text x="734" y="194">64.3 ms</text>
+    </g>
+  </g>
+</svg>

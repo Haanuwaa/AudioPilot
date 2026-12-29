@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>使い方</value></data>
+  <data name="More" xml:space="preserve"><value>詳しいヘルプ</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>不明なコマンド</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>不明なオプション</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>不明なキー</value></data>
+  <data name="Suggest" xml:space="preserve"><value>候補</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>オプションが重複しています</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>コマンドを指定してください。</value></data>
+  <data name="Missing" xml:space="preserve"><value>引数が不足しています</value></data>
+  <data name="Extra" xml:space="preserve"><value>引数が多すぎます</value></data>
+  <data name="Invalid" xml:space="preserve"><value>無効な値</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>無効なコマンド</value></data>
+  <data name="Allowed" xml:space="preserve"><value>指定可能な値</value></data>
+  <data name="Integer" xml:space="preserve"><value>整数</value></data>
+  <data name="Positive" xml:space="preserve"><value>正の整数</value></data>
+  <data name="One" xml:space="preserve"><value>いずれか 1 つを選択してください</value></data>
+  <data name="Requires" xml:space="preserve"><value>必須</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>未対応のオプション</value></data>
+  <data name="Failed" xml:space="preserve"><value>コマンドの実行に失敗しました</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>AudioPilot CLI で予期しないエラーが発生しました。</value></data>
+  <data name="Start" xml:space="preserve"><value>まず AudioPilot デスクトップアプリを起動してください。</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>接続が切れました。</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot が応答していません。</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>結果は不明です。再試行する前に現在の状態を確認してください。</value></data>
+  <data name="NotSent" xml:space="preserve"><value>コマンドは送信されませんでした。</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot の準備ができていません。</value></data>
+  <data name="Protocol" xml:space="preserve"><value>CLI プロトコルに互換性がありません。</value></data>
+  <data name="BadReply" xml:space="preserve"><value>AudioPilot の応答が無効です。</value></data>
+  <data name="Session" xml:space="preserve"><value>Windows セッションを確認できません。</value></data>
+  <data name="Denied" xml:space="preserve"><value>アクセスが拒否されました。</value></data>
+  <data name="File" xml:space="preserve"><value>ファイルを読み書きできません。</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>設定を解析できません。</value></data>
+  <data name="Platform" xml:space="preserve"><value>Windows サービスを利用できません。</value></data>
+  <data name="Blocked" xml:space="preserve"><value>許可されていないパス</value></data>
+  <data name="NotFound" xml:space="preserve"><value>見つかりません</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>複数の候補があります</value></data>
+  <data name="Changed" xml:space="preserve"><value>変更</value></data>
+  <data name="Updated" xml:space="preserve"><value>更新しました</value></data>
+  <data name="Reset" xml:space="preserve"><value>設定をリセットしました</value></data>
+  <data name="Opened" xml:space="preserve"><value>起動設定を開きました。</value></data>
+  <data name="Imported" xml:space="preserve"><value>設定をインポートしました</value></data>
+  <data name="Exported" xml:space="preserve"><value>設定をエクスポートしました</value></data>
+  <data name="Preview" xml:space="preserve"><value>インポートのプレビューです。設定は保存されていません。</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>変更なし</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>アクティブのみ</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>アクティブとアイドル</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>使用中のデバイス</value></data>
+  <data name="Shared" xml:space="preserve"><value>共有入力</value></data>
+  <data name="Sessions" xml:space="preserve"><value>セッション</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>入力セッション</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>一致するセッションがありません。</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>結果が不完全な可能性があります。</value></data>
+  <data name="Partial" xml:space="preserve"><value>一部の変更は既に適用されている可能性があります。</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>アクティブなプロセス</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>保存しました。一部のアプリでは音声の再開が必要です。</value></data>
+  <data name="Rejected" xml:space="preserve"><value>要求が拒否されました</value></data>
+  <data name="Accepted" xml:space="preserve"><value>要求が受理されました</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>再生を確認しました。</value></data>
+  <data name="Playing" xml:space="preserve"><value>再生中</value></data>
+  <data name="Already" xml:space="preserve"><value>既に指定された状態です</value></data>
+  <data name="Busy" xml:space="preserve"><value>別の要求が保留中です。</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>出力を渡せませんでした。再試行する前に状態を確認してください。終了コード</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>コマンドが 64 KiB を超えています。</value></data>
+  <data name="Bundle" xml:space="preserve"><value>機密情報は既定で非表示です。--include-sensitive はこの PC で個人的に問題を調査する場合に限り使用してください。</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>デバイスが切断されたか、別の切り替えが進行中の可能性があります。</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>パスやワイルドカードを含めずに正確なプロセス名を指定してください。</value></data>
+</root>

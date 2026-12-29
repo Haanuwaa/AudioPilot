@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="zh-TW">
+  <String Id="Language" Value="1028" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="按一下「下一步」使用此資料夾，或按一下「變更」選擇其他資料夾。" />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="按一下「下一步」查看 [ProductName] 的移除選項。按一下「取消」即可結束，不做任何變更。" />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}移除 [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="按一下「移除」即可選擇是否保留已儲存的資料。" />
+  <String Id="SwitchValueRange" Value="若有指定，值必須為 0 或 1。" />
+  <String Id="InvalidDataFolder" Value="AudioPilot 無法驗證資料夾。全新安裝時，請在命令列中使用 AUDIOPILOT_DATA_FOLDER 指定本機上可寫入的空白資料夾。解除安裝時，請保留已儲存的資料。" />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] 需要相容的 64 位元版 Windows。" />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] 需要 Windows 10 版本 2004（組建 19041）或更新版本。" />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] 只能為目前的使用者安裝，不支援為電腦上的所有使用者安裝 (ALLUSERS)。" />
+  <String Id="ExitLaunchAudioPilot" Value="啟動 AudioPilot" />
+  <String Id="SetupDialogTitle" Value="[ProductName] 安裝程式" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}選用功能" />
+  <String Id="CliOptionsDescription" Value="請選擇其他安裝選項。" />
+  <String Id="CliOptionsDesktopShortcut" Value="建立桌面捷徑" />
+  <String Id="CliOptionsStartMenuShortcut" Value="在「開始」功能表中建立捷徑" />
+  <String Id="CliOptionsAddToPath" Value="將 AudioPilot CLI 加入 PATH（建議用於自動化作業）" />
+  <String Id="CliOptionsInfo" Value="將 CLI 加入 PATH 後，安裝完成時即可開啟新的終端機執行 AudioPilot.Cli.exe。這些選項僅適用於您的 Windows 帳戶。解除安裝時會預設保留設定和記錄，您也可以選擇刪除。" />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}移除 [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="請選擇是否刪除已儲存的 AudioPilot 資料。" />
+  <String Id="CleanUninstallBody" Value="一般解除安裝會保留設定、記錄、備份、裝置參考資料和視窗位置，方便日後重新安裝時繼續使用。" />
+  <String Id="CleanUninstallDeleteData" Value="一併刪除已儲存的 AudioPilot 資料" />
+  <String Id="CleanUninstallWarning" Value="這會刪除目前 Windows 使用者已儲存的設定和備份，以及本機記錄、裝置參考資料和視窗位置。此動作無法復原。" />
+  <String Id="DowngradeErrorMessage" Value="已安裝較新版本的 [ProductName]。" />
+  <String Id="SameVersionErrorMessage" Value="已安裝此版本的 [ProductName]。" />
+  <String Id="UninstallShortcutName" Value="解除安裝 AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="解除安裝 AudioPilot 並刪除設定" />
+  <String Id="CleanUninstallShortcutDescription" Value="解除安裝 AudioPilot 並刪除設定、記錄和備份" />
+  <String Id="CliPathFeatureTitle" Value="將 CLI 加入 PATH" />
+  <String Id="CliPathFeatureDescription" Value="將 AudioPilot CLI 加入使用者環境變數 PATH" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="查詢位置(&amp;L):" />
+  <String Id="WaitForCostingDlgReturn" Value="返回(&amp;R)" />
+</WixLocalization>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>ขอให้ปิดแล้ว ยังไม่ยืนยันว่าโพรเซสสิ้นสุดแล้ว</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>ไม่พบเครือข่าย</value></data>
+  <data name="Valid" xml:space="preserve"><value>ถูกต้อง</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>มีคำเตือน</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>การตรวจสอบการนำเข้าแบบแทนที่ออฟไลน์ใช้ค่าเริ่มต้นและการปรับค่าให้เป็นมาตรฐาน ไม่ได้ตรวจสอบความพร้อมของอุปกรณ์หรือเปลี่ยนการตั้งค่า</value></data>
+  <data name="Keys" xml:space="preserve"><value>คีย์ {0} ที่รองรับ</value></data>
+  <data name="Range" xml:space="preserve"><value>ช่วง</value></data>
+  <data name="Current" xml:space="preserve"><value>ปัจจุบัน</value></data>
+  <data name="Preview" xml:space="preserve"><value>ตัวอย่างการสลับ</value></data>
+  <data name="Timeout" xml:space="preserve"><value>หมดเวลารออุปกรณ์</value></data>
+  <data name="Matches" xml:space="preserve"><value>ผลที่ตรงกัน</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>อุปกรณ์ซ้ำ</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>อุปกรณ์ที่ตัดการเชื่อมต่อ</value></data>
+  <data name="Test" xml:space="preserve"><value>ทดสอบ</value></data>
+  <data name="Added" xml:space="preserve"><value>เพิ่มแล้ว</value></data>
+  <data name="Removed" xml:space="preserve"><value>นำออกแล้ว</value></data>
+  <data name="Updated" xml:space="preserve"><value>อัปเดตแล้ว</value></data>
+  <data name="Created" xml:space="preserve"><value>สร้างแล้ว</value></data>
+  <data name="Cap" xml:space="preserve"><value>ขีดจำกัดระดับเสียง</value></data>
+  <data name="Registration" xml:space="preserve"><value>การลงทะเบียน</value></data>
+  <data name="Listening" xml:space="preserve"><value>รอการเชื่อมต่อ</value></data>
+  <data name="Elevated" xml:space="preserve"><value>สิทธิ์ระดับสูง</value></data>
+  <data name="Pin" xml:space="preserve"><value>สถานะการปักหมุด</value></data>
+  <data name="Connections" xml:space="preserve"><value>การเชื่อมต่อ</value></data>
+  <data name="Shared" xml:space="preserve"><value>เอกสารที่แชร์</value></data>
+  <data name="Limit" xml:space="preserve"><value>ขีดจำกัดเอกสารต่อการเชื่อมต่อ</value></data>
+  <data name="Full" xml:space="preserve"><value>การเชื่อมต่อที่ถึงขีดจำกัด</value></data>
+  <data name="Controls" xml:space="preserve"><value>ตัวควบคุมเครื่องเล่นที่ปักหมุด</value></data>
+  <data name="Title" xml:space="preserve"><value>ชื่อเรื่อง</value></data>
+  <data name="Artist" xml:space="preserve"><value>ศิลปิน</value></data>
+  <data name="Album" xml:space="preserve"><value>อัลบั้ม</value></data>
+  <data name="Source" xml:space="preserve"><value>แหล่งที่มา</value></data>
+  <data name="Position" xml:space="preserve"><value>ตำแหน่ง (วินาที)</value></data>
+  <data name="Seek" xml:space="preserve"><value>เลื่อนตำแหน่ง</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>การเลื่อนก่อนหน้ายังค้างอยู่</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>รอตำแหน่งเครื่องเล่น</value></data>
+  <data name="Start" xml:space="preserve"><value>จุดเริ่มต้นช่วงที่เลื่อนได้</value></data>
+  <data name="End" xml:space="preserve"><value>จุดสิ้นสุดช่วงที่เลื่อนได้</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>หมดเวลา</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>ยกเลิกแล้ว</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>สิ้นสุดช่วงปัจจุบัน (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>สิ้นสุดช่วงถัดไป (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>กำหนดการถัดไป</value></data>
+  <data name="Reminder" xml:space="preserve"><value>การแจ้งเตือน (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>ดำเนินกิจวัตรอัตโนมัติต่อแล้ว</value></data>
+  <data name="Paused" xml:space="preserve"><value>หยุดกิจวัตรอัตโนมัติจนกว่าจะสั่งให้ทำต่อ</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>ยังไม่ได้ตั้งค่ากิจวัตร</value></data>
+  <data name="Checked" xml:space="preserve"><value>กิจวัตรที่ตรวจสอบ</value></data>
+  <data name="Readiness" xml:space="preserve"><value>ตรวจสอบเฉพาะความพร้อมในการเรียกใช้เองขณะนี้ ไม่ได้ลองปรับเสียงหรือเชื่อมต่อใหม่ การทำงานอาจล้มเหลวหากสถานะเปลี่ยนหรืออุปกรณ์ปฏิเสธคำสั่ง</value></data>
+  <data name="Run" xml:space="preserve"><value>เรียกใช้กิจวัตรแล้ว</value></data>
+  <data name="Imported" xml:space="preserve"><value>นำเข้าแล้ว</value></data>
+  <data name="Exported" xml:space="preserve"><value>ส่งออกแล้ว</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>ใช้อย่างน้อยหนึ่งรายการ</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>ไม่ได้ใช้รายการใด</value></data>
+  <data name="Triggers" xml:space="preserve"><value>ตัวกระตุ้น (ข้อใดก็ได้)</value></data>
+  <data name="Permission" xml:space="preserve"><value>ต้องได้รับอนุญาตในเครื่อง</value></data>
+  <data name="Fixed" xml:space="preserve"><value>คงที่</value></data>
+  <data name="Or" xml:space="preserve"><value>หรือ</value></data>
+  <data name="Target" xml:space="preserve"><value>เป้าหมาย</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>ไม่พบการอ้างอิงอุปกรณ์หรือแอปที่หายไป</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>ตรวจสอบการอ้างอิงบางรายการไม่ได้</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>ตรวจสอบข้อมูลอ้างอิงที่ไม่พร้อมใช้งานหรือกำกวมในการวินิจฉัย</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>ปิดแอปเดสก์ท็อปแล้ว แสดงเฉพาะนโยบายสำรองที่บันทึกไว้</value></data>
+  <data name="Settled" xml:space="preserve"><value>สถานะอุปกรณ์ที่เสถียรล่าสุด</value></data>
+  <data name="Eligible" xml:space="preserve"><value>ที่ใช้ได้ (เรียงตามลำดับความสำคัญ)</value></data>
+  <data name="Owned" xml:space="preserve"><value>เลือกโดย AudioPilot</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>ความพยายามล่าสุด</value></data>
+  <data name="Window" xml:space="preserve"><value>หน้าต่าง</value></data>
+  <data name="Visible" xml:space="preserve"><value>มองเห็น</value></data>
+  <data name="Saved" xml:space="preserve"><value>บันทึกแล้ว</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>ไม่มีประวัติการทำงานในเซสชันนี้</value></data>
+  <data name="Log" xml:space="preserve"><value>ไฟล์บันทึก</value></data>
+  <data name="Backups" xml:space="preserve"><value>สำเนาสำรอง</value></data>
+  <data name="Retention" xml:space="preserve"><value>ระยะเก็บรักษา</value></data>
+  <data name="Redacted" xml:space="preserve"><value>ซ่อนเส้นทาง</value></data>
+  <data name="Process" xml:space="preserve"><value>โพรเซส</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>เริ่มใหม่อัตโนมัติ (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>มีข้อมูลที่ละเอียดอ่อน</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>บันทึกถูกตัดหรือข้ามสำเนาสำรอง ดู --detail manifest</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>บางรายการหายไปหรือถูกตัด ดู manifest.json</value></data>
+  <data name="Reset" xml:space="preserve"><value>รีเซ็ตการกำหนดเสียงรายแอปแล้ว</value></data>
+  <data name="NoReset" xml:space="preserve"><value>ไม่พบการกำหนดเสียงรายแอปที่บันทึกไว้</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>รีเซ็ตการกำหนดเสียงรายแอปไม่สำเร็จ</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows ปฏิเสธการเข้าถึง WMI โดย AudioPilot สามารถใช้การตรวจสอบเป็นระยะได้</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>ปกปิดข้อมูลแล้ว</value></data>
+  <data name="Reason" xml:space="preserve"><value>เหตุผล</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>รุ่นล่าสุด</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>การอัปเดตในแอป</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>ตรวจสอบล่าสุด</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>งานอัปเดตที่กำลังดำเนินอยู่</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>งานอัปเดตล่าสุด</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>ไบต์</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>รับคำสั่ง update {0} แล้ว ขั้นตอน: {1} ใช้ update status เพื่อตรวจสอบผลลัพธ์</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>ไม่รับคำสั่ง update {0} ({1})</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>ไม่สามารถดูสถานะการอัปเดตได้ โปรดใช้ update status ก่อนทำการเปลี่ยนแปลงอื่น</value></data>
+</root>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>बंद करने का अनुरोध किया गया। प्रक्रिया समाप्त होने की पुष्टि बाकी है।</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>कोई नेटवर्क नहीं मिला।</value></data>
+  <data name="Valid" xml:space="preserve"><value>मान्य</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>चेतावनियाँ हैं</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>ऑफ़लाइन प्रतिस्थापन जाँच में आयात के डिफ़ॉल्ट मान और सामान्यीकरण लागू होते हैं। डिवाइस की उपलब्धता नहीं जाँची गई। सेटिंग नहीं बदली गईं।</value></data>
+  <data name="Keys" xml:space="preserve"><value>समर्थित {0} कुंजियाँ</value></data>
+  <data name="Range" xml:space="preserve"><value>सीमा</value></data>
+  <data name="Current" xml:space="preserve"><value>वर्तमान</value></data>
+  <data name="Preview" xml:space="preserve"><value>बदलाव का पूर्वावलोकन</value></data>
+  <data name="Timeout" xml:space="preserve"><value>डिवाइस की प्रतीक्षा का समय समाप्त हुआ</value></data>
+  <data name="Matches" xml:space="preserve"><value>मेल</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>डुप्लिकेट डिवाइस</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>डिस्कनेक्ट किए गए डिवाइस</value></data>
+  <data name="Test" xml:space="preserve"><value>परीक्षण</value></data>
+  <data name="Added" xml:space="preserve"><value>जोड़ा गया</value></data>
+  <data name="Removed" xml:space="preserve"><value>हटाया गया</value></data>
+  <data name="Updated" xml:space="preserve"><value>अपडेट किया गया</value></data>
+  <data name="Created" xml:space="preserve"><value>बनाया गया</value></data>
+  <data name="Cap" xml:space="preserve"><value>वॉल्यूम सीमा</value></data>
+  <data name="Registration" xml:space="preserve"><value>पंजीकरण</value></data>
+  <data name="Listening" xml:space="preserve"><value>कनेक्शन की प्रतीक्षा</value></data>
+  <data name="Elevated" xml:space="preserve"><value>उन्नत विशेषाधिकार</value></data>
+  <data name="Pin" xml:space="preserve"><value>पिन की स्थिति</value></data>
+  <data name="Connections" xml:space="preserve"><value>कनेक्शन</value></data>
+  <data name="Shared" xml:space="preserve"><value>साझा दस्तावेज़</value></data>
+  <data name="Limit" xml:space="preserve"><value>प्रति कनेक्शन दस्तावेज़ सीमा</value></data>
+  <data name="Full" xml:space="preserve"><value>सीमा तक पहुँचे कनेक्शन</value></data>
+  <data name="Controls" xml:space="preserve"><value>पिन किए गए प्लेयर के नियंत्रण</value></data>
+  <data name="Title" xml:space="preserve"><value>शीर्षक</value></data>
+  <data name="Artist" xml:space="preserve"><value>कलाकार</value></data>
+  <data name="Album" xml:space="preserve"><value>एल्बम</value></data>
+  <data name="Source" xml:space="preserve"><value>स्रोत</value></data>
+  <data name="Position" xml:space="preserve"><value>स्थिति (सेकंड)</value></data>
+  <data name="Seek" xml:space="preserve"><value>स्थिति बदलें</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>पिछला अनुरोध लंबित है</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>प्लेयर की स्थिति की प्रतीक्षा</value></data>
+  <data name="Start" xml:space="preserve"><value>उपलब्ध सीमा का आरंभ</value></data>
+  <data name="End" xml:space="preserve"><value>उपलब्ध सीमा का अंत</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>समय समाप्त हुआ</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>रद्द हुआ</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>वर्तमान अवधि का अंत (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>अगली अवधि का अंत (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>अगला निर्धारित समय</value></data>
+  <data name="Reminder" xml:space="preserve"><value>रिमाइंडर (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>स्वचालित रूटीन फिर से शुरू हुए।</value></data>
+  <data name="Paused" xml:space="preserve"><value>स्वचालित रूटीन फिर से शुरू करने तक रुके हैं।</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>कोई रूटीन सेट नहीं है।</value></data>
+  <data name="Checked" xml:space="preserve"><value>जाँचे गए रूटीन</value></data>
+  <data name="Readiness" xml:space="preserve"><value>केवल मैन्युअल रूप से चलाने की मौजूदा तैयारी जाँची गई। ऑडियो कार्रवाई या दोबारा कनेक्ट करने का प्रयास नहीं किया गया। स्थिति बदलने या डिवाइस के मना करने पर कार्रवाई विफल हो सकती है।</value></data>
+  <data name="Run" xml:space="preserve"><value>रूटीन चलाया गया</value></data>
+  <data name="Imported" xml:space="preserve"><value>आयात किया गया</value></data>
+  <data name="Exported" xml:space="preserve"><value>निर्यात किया गया</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>कम से कम एक लागू</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>कोई लागू नहीं</value></data>
+  <data name="Triggers" xml:space="preserve"><value>ट्रिगर (कोई भी)</value></data>
+  <data name="Permission" xml:space="preserve"><value>स्थानीय अनुमति चाहिए।</value></data>
+  <data name="Fixed" xml:space="preserve"><value>स्थिर</value></data>
+  <data name="Or" xml:space="preserve"><value>या</value></data>
+  <data name="Target" xml:space="preserve"><value>लक्ष्य</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>डिवाइस या ऐप के सभी संदर्भ उपलब्ध हैं।</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>कुछ संदर्भों की पुष्टि नहीं हो सकी।</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>निदान में अनुपलब्ध या अस्पष्ट संदर्भों की समीक्षा करें।</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>डेस्कटॉप ऐप बंद है। केवल सहेजी गई फ़ॉलबैक नीति।</value></data>
+  <data name="Settled" xml:space="preserve"><value>डिवाइस की पिछली स्थिर स्थिति</value></data>
+  <data name="Eligible" xml:space="preserve"><value>योग्य (पसंदीदा पहले)</value></data>
+  <data name="Owned" xml:space="preserve"><value>AudioPilot ने चुना</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>अंतिम प्रयास</value></data>
+  <data name="Window" xml:space="preserve"><value>विंडो</value></data>
+  <data name="Visible" xml:space="preserve"><value>दृश्य</value></data>
+  <data name="Saved" xml:space="preserve"><value>सहेजा गया</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>वर्तमान सत्र का कोई निष्पादन इतिहास नहीं है।</value></data>
+  <data name="Log" xml:space="preserve"><value>लॉग फ़ाइल</value></data>
+  <data name="Backups" xml:space="preserve"><value>बैकअप</value></data>
+  <data name="Retention" xml:space="preserve"><value>प्रतिधारण</value></data>
+  <data name="Redacted" xml:space="preserve"><value>पथ छिपाए गए</value></data>
+  <data name="Process" xml:space="preserve"><value>प्रक्रिया</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>स्वतः दोबारा शुरू (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>संवेदनशील डेटा शामिल है</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>लॉग छोटा किया गया या बैकअप छोड़े गए। --detail manifest देखें।</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>कुछ प्रविष्टियाँ अनुपलब्ध या अधूरी हैं। manifest.json देखें।</value></data>
+  <data name="Reset" xml:space="preserve"><value>ऐप के ऑडियो असाइनमेंट रीसेट हुए।</value></data>
+  <data name="NoReset" xml:space="preserve"><value>ऐप के लिए कोई सहेजा गया ऑडियो असाइनमेंट नहीं मिला।</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>ऐप के ऑडियो असाइनमेंट रीसेट नहीं हुए।</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows ने WMI की अनुमति नहीं दी। AudioPilot नियमित जाँच कर सकता है।</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>डेटा छिपाया गया</value></data>
+  <data name="Reason" xml:space="preserve"><value>कारण</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>नवीनतम रिलीज़</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>अंतर्निहित अपडेट</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>पिछली जाँच</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>सक्रिय अपडेट प्रक्रिया</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>पिछली अपडेट प्रक्रिया</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>बाइट</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>update {0} कमांड स्वीकार की गई। चरण: {1}। परिणाम देखने के लिए update status चलाएँ।</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>update {0} कमांड स्वीकार नहीं की गई ({1})।</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>अपडेट की स्थिति उपलब्ध नहीं है। कोई और बदलाव करने से पहले update status चलाएँ।</value></data>
+</root>

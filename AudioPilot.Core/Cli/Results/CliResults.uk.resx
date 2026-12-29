@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>Запитано завершення. Вихід із процесу ще не підтверджено.</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>Мереж не виявлено.</value></data>
+  <data name="Valid" xml:space="preserve"><value>дійсна</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>є попередження</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>Автономна перевірка імпорту із заміною використовує типові значення та нормалізацію. Доступність пристроїв не перевірялася. Налаштування не змінено.</value></data>
+  <data name="Keys" xml:space="preserve"><value>Підтримувані ключі {0}</value></data>
+  <data name="Range" xml:space="preserve"><value>діапазон</value></data>
+  <data name="Current" xml:space="preserve"><value>зараз</value></data>
+  <data name="Preview" xml:space="preserve"><value>Перегляд перемикання</value></data>
+  <data name="Timeout" xml:space="preserve"><value>Час очікування пристрою вичерпано</value></data>
+  <data name="Matches" xml:space="preserve"><value>Збіги</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>Повторювані пристрої</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Відключені пристрої</value></data>
+  <data name="Test" xml:space="preserve"><value>Перевірка</value></data>
+  <data name="Added" xml:space="preserve"><value>Додано</value></data>
+  <data name="Removed" xml:space="preserve"><value>Вилучено</value></data>
+  <data name="Updated" xml:space="preserve"><value>Оновлено</value></data>
+  <data name="Created" xml:space="preserve"><value>Створено</value></data>
+  <data name="Cap" xml:space="preserve"><value>Обмеження гучності</value></data>
+  <data name="Registration" xml:space="preserve"><value>реєстрація</value></data>
+  <data name="Listening" xml:space="preserve"><value>очікування підключень</value></data>
+  <data name="Elevated" xml:space="preserve"><value>підвищені права</value></data>
+  <data name="Pin" xml:space="preserve"><value>стан закріплення</value></data>
+  <data name="Connections" xml:space="preserve"><value>підключення</value></data>
+  <data name="Shared" xml:space="preserve"><value>документи зі спільним доступом</value></data>
+  <data name="Limit" xml:space="preserve"><value>ліміт документів на підключення</value></data>
+  <data name="Full" xml:space="preserve"><value>підключення на межі</value></data>
+  <data name="Controls" xml:space="preserve"><value>керування закріпленим програвачем</value></data>
+  <data name="Title" xml:space="preserve"><value>назва</value></data>
+  <data name="Artist" xml:space="preserve"><value>виконавець</value></data>
+  <data name="Album" xml:space="preserve"><value>альбом</value></data>
+  <data name="Source" xml:space="preserve"><value>джерело</value></data>
+  <data name="Position" xml:space="preserve"><value>позиція (с)</value></data>
+  <data name="Seek" xml:space="preserve"><value>Перемотування</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>Попереднє перемотування ще не завершено</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>Очікування позиції програвача</value></data>
+  <data name="Start" xml:space="preserve"><value>Початок діапазону перемотування</value></data>
+  <data name="End" xml:space="preserve"><value>Кінець діапазону перемотування</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Час очікування вичерпано</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Скасовано</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>Кінець поточного інтервалу (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>Кінець наступного інтервалу (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>Наступний запуск за розкладом</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Нагадування (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>Автоматичні сценарії поновлено.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Автоматичні сценарії призупинено до поновлення.</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>Сценарії не налаштовано.</value></data>
+  <data name="Checked" xml:space="preserve"><value>Перевірено сценаріїв</value></data>
+  <data name="Readiness" xml:space="preserve"><value>Перевірено лише поточну готовність до ручного запуску. Не було дій зі звуком чи спроб повторного підключення. У разі зміни стану або відмови пристрою можливий збій.</value></data>
+  <data name="Run" xml:space="preserve"><value>Сценарій виконано</value></data>
+  <data name="Imported" xml:space="preserve"><value>Імпортовано</value></data>
+  <data name="Exported" xml:space="preserve"><value>Експортовано</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>застосовано принаймні одне</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>жодного не застосовано</value></data>
+  <data name="Triggers" xml:space="preserve"><value>Тригери (будь-який)</value></data>
+  <data name="Permission" xml:space="preserve"><value>Потрібен локальний дозвіл.</value></data>
+  <data name="Fixed" xml:space="preserve"><value>фіксований</value></data>
+  <data name="Or" xml:space="preserve"><value>або</value></data>
+  <data name="Target" xml:space="preserve"><value>ціль</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>Усі посилання на пристрої та програми наявні.</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>Деякі посилання не вдалося перевірити.</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>Перевірте недоступні або неоднозначні посилання в діагностиці.</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>Програму закрито. Показано лише збережені правила заміни.</value></data>
+  <data name="Settled" xml:space="preserve"><value>останній стабільний стан пристроїв</value></data>
+  <data name="Eligible" xml:space="preserve"><value>Придатні (за пріоритетом)</value></data>
+  <data name="Owned" xml:space="preserve"><value>Вибрано в AudioPilot</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Остання спроба</value></data>
+  <data name="Window" xml:space="preserve"><value>Вікно</value></data>
+  <data name="Visible" xml:space="preserve"><value>видимість</value></data>
+  <data name="Saved" xml:space="preserve"><value>збережено</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>У поточному сеансі немає історії виконання.</value></data>
+  <data name="Log" xml:space="preserve"><value>файл журналу</value></data>
+  <data name="Backups" xml:space="preserve"><value>Резервні копії</value></data>
+  <data name="Retention" xml:space="preserve"><value>Зберігання</value></data>
+  <data name="Redacted" xml:space="preserve"><value>шляхи приховано</value></data>
+  <data name="Process" xml:space="preserve"><value>процес</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>автоматичне поновлення (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>Містить конфіденційні дані</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>Журнал обрізано або пропущено резервні копії. Див. --detail manifest.</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>Деякі записи відсутні або обрізані. Див. manifest.json.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Звукові призначення для програм скинуто.</value></data>
+  <data name="NoReset" xml:space="preserve"><value>Немає збережених звукових призначень для програм.</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>Не вдалося скинути звукові призначення для програм.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows заборонила доступ до WMI. AudioPilot може використовувати опитування.</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>Дані приховано</value></data>
+  <data name="Reason" xml:space="preserve"><value>причина</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Остання версія</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>Вбудовані оновлення</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>Остання перевірка</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>Активне завдання оновлення</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>Останнє завдання оновлення</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>байтів</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>Команду «update {0}» прийнято. Етап: {1}. Перевірте результат за допомогою «update status».</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>Команду «update {0}» не прийнято ({1}).</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Стан оновлення недоступний. Перш ніж вносити інші зміни, виконайте «update status».</value></data>
+</root>

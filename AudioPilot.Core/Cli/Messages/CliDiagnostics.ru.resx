@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>Использование</value></data>
+  <data name="More" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>Неизвестная команда</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>Неизвестный параметр</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>Неизвестный ключ</value></data>
+  <data name="Suggest" xml:space="preserve"><value>Возможно, вы имели в виду</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Повтор параметра</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>Не указана команда.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Не указан аргумент</value></data>
+  <data name="Extra" xml:space="preserve"><value>Слишком много аргументов</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Недопустимое значение</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>Недопустимая команда</value></data>
+  <data name="Allowed" xml:space="preserve"><value>Допустимые значения</value></data>
+  <data name="Integer" xml:space="preserve"><value>Целое число</value></data>
+  <data name="Positive" xml:space="preserve"><value>Положительное целое число</value></data>
+  <data name="One" xml:space="preserve"><value>Выберите один параметр</value></data>
+  <data name="Requires" xml:space="preserve"><value>Требуется</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>Неподдерживаемый параметр</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не удалось выполнить команду</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Непредвиденная ошибка CLI AudioPilot.</value></data>
+  <data name="Start" xml:space="preserve"><value>Сначала запустите настольное приложение AudioPilot.</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Связь потеряна.</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot не отвечает.</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>Результат неизвестен. Перед повторной попыткой проверьте текущее состояние.</value></data>
+  <data name="NotSent" xml:space="preserve"><value>Команда не отправлена.</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot ещё не готов.</value></data>
+  <data name="Protocol" xml:space="preserve"><value>Несовместимый протокол CLI.</value></data>
+  <data name="BadReply" xml:space="preserve"><value>Недопустимый ответ AudioPilot.</value></data>
+  <data name="Session" xml:space="preserve"><value>Не удалось проверить сеанс Windows.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Доступ запрещён.</value></data>
+  <data name="File" xml:space="preserve"><value>Не удалось прочитать или записать файл.</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>Не удалось разобрать настройки.</value></data>
+  <data name="Platform" xml:space="preserve"><value>Службы Windows недоступны.</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Недопустимый путь</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Не найдено</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>Несколько совпадений</value></data>
+  <data name="Changed" xml:space="preserve"><value>Изменено</value></data>
+  <data name="Updated" xml:space="preserve"><value>Обновлено</value></data>
+  <data name="Reset" xml:space="preserve"><value>Настройки сброшены</value></data>
+  <data name="Opened" xml:space="preserve"><value>Открыты параметры запуска.</value></data>
+  <data name="Imported" xml:space="preserve"><value>Настройки импортированы</value></data>
+  <data name="Exported" xml:space="preserve"><value>Настройки экспортированы</value></data>
+  <data name="Preview" xml:space="preserve"><value>Предпросмотр импорта. Настройки не сохранены.</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>Без изменений</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>Только активные</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>Активные и бездействующие</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>Активно на</value></data>
+  <data name="Shared" xml:space="preserve"><value>Общий вход</value></data>
+  <data name="Sessions" xml:space="preserve"><value>Сеансы</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>Сеансы ввода</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>Подходящие сеансы не найдены.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Результаты могут быть неполными.</value></data>
+  <data name="Partial" xml:space="preserve"><value>Некоторые изменения уже могли вступить в силу.</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>Активные процессы</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>Сохранено. Некоторым приложениям нужно перезапустить звук.</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Запрос отклонён</value></data>
+  <data name="Accepted" xml:space="preserve"><value>Запрос принят</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Воспроизведение подтверждено.</value></data>
+  <data name="Playing" xml:space="preserve"><value>Воспроизведение</value></data>
+  <data name="Already" xml:space="preserve"><value>Уже в запрошенном состоянии</value></data>
+  <data name="Busy" xml:space="preserve"><value>Другой запрос ещё выполняется.</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>Не удалось передать результат. Проверьте состояние перед повторной попыткой. Код выхода</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>Команда превышает 64 КиБ.</value></data>
+  <data name="Bundle" xml:space="preserve"><value>По умолчанию конфиденциальные данные скрыты. Используйте --include-sensitive только для личной диагностики на этом компьютере.</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>Возможно, устройство отключено или уже выполняется другое переключение.</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>Укажите точное имя процесса без пути и подстановочных знаков.</value></data>
+</root>

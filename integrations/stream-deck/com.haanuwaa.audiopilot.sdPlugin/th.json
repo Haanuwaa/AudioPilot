@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "ใช้ปุ่มหรือแป้นหมุนควบคุมอุปกรณ์ ระดับเสียง การปิดเสียง กิจวัตร และการเล่นสื่อใน AudioPilot",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "ระดับเสียงและการปิดเสียงเอาต์พุต",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ปรับระดับเสียง",
+        "Push": "สลับการปิดเสียง"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "ระดับเสียงและการปิดเสียงอินพุต",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ปรับระดับเสียง",
+        "Push": "สลับการปิดเสียง"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "ปิดเสียงทั้งสองทาง"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "สลับเอาต์พุต"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "สลับอินพุต"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "เรียกใช้กิจวัตร"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "ควบคุมสื่อ"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "เสียงของแอป",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ปรับระดับเสียง",
+        "Push": "สลับการปิดเสียง"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "สมดุลเสียง",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ปรับสมดุลเสียง",
+        "Push": "รีเซ็ตสมดุลเสียง"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "เปิด AudioPilot"
+  },
+  "Localization": {
+    "Offline": "ออฟไลน์",
+    "Partial": "บางส่วน",
+    "Deafened": "ปิดทั้งคู่แล้ว",
+    "Deafen": "ปิดทั้งคู่",
+    "Pick routine": "เลือกกิจวัตร",
+    "No output": "ไม่มีเอาต์พุต",
+    "No input": "ไม่มีอินพุต",
+    "Unavailable": "ใช้ไม่ได้",
+    "Muted": "ปิดเสียงแล้ว",
+    "Input": "อินพุต",
+    "Output": "เอาต์พุต",
+    "Play/pause": "เล่น/พัก",
+    "Play": "เล่น",
+    "Pause": "หยุดชั่วคราว",
+    "Next": "ถัดไป",
+    "Previous": "ก่อนหน้า",
+    "Forward": "ไปข้างหน้า",
+    "Back": "ย้อนกลับ",
+    "Seek step": "ระยะเลื่อน",
+    "Cycle": "สลับ",
+    "Unpin": "เลิกปักหมุด",
+    "Mix balance": "สมดุลเสียง",
+    "Toggle mute": "สลับปิดเสียง",
+    "Vol +": "เสียง +",
+    "Vol −": "เสียง −",
+    "Mute": "ปิดเสียง",
+    "Unmute": "เปิดเสียง",
+    "Left": "ซ้าย",
+    "Right": "ขวา",
+    "Center": "กึ่งกลาง",
+    "App": "แอป",
+    "Group": "กลุ่ม",
+    "Focused app": "แอปที่มีโฟกัส",
+    "Quick Mixer": "มิกเซอร์ด่วน",
+    "Devices": "อุปกรณ์",
+    "Now playing": "กำลังเล่น",
+    "Routines": "กิจวัตร",
+    "Routing": "เส้นทางเสียง",
+    "Settings": "การตั้งค่า"
+  }
+}

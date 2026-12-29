@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>Використання:</value></data>
+  <data name="topics" xml:space="preserve"><value>Теми:</value></data>
+  <data name="examples" xml:space="preserve"><value>Приклади:</value></data>
+  <data name="notes" xml:space="preserve"><value>Примітки:</value></data>
+  <data name="help" xml:space="preserve"><value>Команда help all показує синтаксис, а help &lt;topic&gt; наводить приклади. У PowerShell запустіть .\AudioPilot.Cli.exe з папки програми або додайте її до PATH.</value></data>
+  <data name="running" xml:space="preserve"><value>Перед цими командами запустіть AudioPilot.</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json структурує вивід без приховування даних. Використовуйте --redact, якщо команда його підтримує.</value></data>
+  <data name="exit" xml:space="preserve"><value>Коди виходу: 0 успіх, 1 відтворення, 2 синтаксис, 3 операція, 4 пересилання, 5 передумова, 6 протокол, 7 виконання, 8 доставлення результату, 70 внутрішня помилка, 71/73/74/75 запуск. Перед повторним записом перевірте стан.</value></data>
+  <data name="language" xml:space="preserve"><value>Щоб вибрати мову, додайте --lang &lt;code&gt; наприкінці. За замовчуванням переспрямований текст англійською. JSON не змінюється.</value></data>
+  <data name="requires" xml:space="preserve"><value>Потрібно запустити AudioPilot.</value></data>
+  <data name="summary.core" xml:space="preserve"><value>Показати, закрити або перевірити програму</value></data>
+  <data name="notes.core" xml:space="preserve"><value>Для show, hide і exit потрібна запущена програма. status працює й після закриття. Для exit код 0 означає, що запит прийнято.</value></data>
+  <data name="summary.update" xml:space="preserve"><value>Перевірити оновлення й керувати ними</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check не завантажує пакет. Для apply і resume потрібні точна версія, --approve і запущений AudioPilot. Код 0 означає, що запит прийнято. Перевірте, чи завершено інсталяцію, командою update status.</value></data>
+  <data name="summary.window" xml:space="preserve"><value>Перемістити вікно, змінити розмір або скинути налаштування</value></data>
+  <data name="notes.window" xml:space="preserve"><value>Фізичні пікселі охоплюють рамку. set відновлює розгорнуте вікно. Якщо програму закрито, змінюється збережене положення.</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>Створити автодоповнення для PowerShell або Bash</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>Виводить скрипт без встановлення.</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>Переглянути історію й експортувати діагностику</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle приховує конфіденційні дані. Використовуйте --include-sensitive лише для приватної локальної перевірки. --detail manifest показує відомості про файли.</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>Перевірити підключення браузера</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>Показує підключення та стан закріплення без назв сайтів, заголовків і ID вкладок. Обмеження документів діє окремо для кожного підключення.</value></data>
+  <data name="summary.media" xml:space="preserve"><value>Керувати відтворенням і перемотуванням</value></data>
+  <data name="notes.media" xml:space="preserve"><value>media status показує програвач, media cycle закріплює наступний. play і pause можуть бути прийняті без підтвердження результату. seek приймає 1.5s або 1:30. Для --require-running потрібна запущена програма.</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>Вимкнути звук на виході, вході або обох пристроях</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>Без режиму стан змінюється на протилежний. --json показує результат. За замовчуванням mute output враховує вибрані ролі виходу, а mute input охоплює всі стандартні входи. Якщо стани різні, перше перемикання вимикає звук. Команда mute deafen потребує запущеної настільної програми, вимикає звук на всіх стандартних пристроях і скасовує лише власні зміни.</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>Додайте --require-running у кінці, щоб виконувати команду лише тоді, коли запущено настільний застосунок.</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>Керувати прослуховуванням пристрою введення</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>Укажіть on, off або toggle. Щоб перевірити стан прослуховування входу, не змінюючи його, скористайтеся командою status.</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>Перевірити або змінити гучність</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output вибирає основний пристрій виведення, а input вибирає основний пристрій введення. Щоб вибрати інший пристрій, скористайтеся --device або --device-id. set приймає 0–100, adjust від -100 до 100 відсоткових пунктів з урахуванням обмежень пристрою. set 0 вимикає звук, adjust 0 нічого не змінює.</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>Пояснити стан звуку</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>Показує засоби захисту й активні сценарії без зміни звуку.</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>Налаштувати баланс міксу</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>Цілі числа від -100 (ліворуч) до 100 (праворуч). reset повертає баланс у центр.</value></data>
+  <data name="summary.target" xml:space="preserve"><value>Керування виведенням, введенням або звуком програми</value></data>
+  <data name="notes.target" xml:space="preserve"><value>Виберіть output для основного виходу, input для основного входу, foreground, повний шлях до виконуваного файлу або ідентифікатор упакованої програми. Для output і input команда adjust змінює рівень на ±0.1–±100 відсоткових пунктів (до одного знака після крапки), зберігаючи стан вимкнення звуку. Команди target mute output і target mute input діють лише на відповідний основний пристрій. Щоб застосувати налаштовану область дії, скористайтеся mute output або mute input.</value></data>
+  <data name="summary.open" xml:space="preserve"><value>Відкрити панель AudioPilot</value></data>
+  <data name="summary.app" xml:space="preserve"><value>Перевірити сеанси та маршрути звуку програм</value></data>
+  <data name="notes.app" xml:space="preserve"><value>Якщо є кілька збігів, укажіть --pid. list --input лише читає дані. Для group потрібен запущений AudioPilot. route clear відновлює для програми стандартний пристрій Windows. Маршрут може змінитися не відразу. За коду 3 перевірте стан перед повторною спробою.</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>Перевірити, запустити або призупинити сценарії</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause призупиняє автоматичний запуск у цьому сеансі на 1–1440 хвилин або до resume. check --all не змінює звук. Коди: 0 готові, 3 перевірка неповна, 5 заблоковані. import без --replace об’єднує сценарії.</value></data>
+  <data name="summary.config" xml:space="preserve"><value>Перевірити або зберегти налаштування</value></data>
+  <data name="notes.config" xml:space="preserve"><value>За замовчуванням import об’єднує налаштування. Перед --replace використовуйте --dry-run. validate --file не перевіряє підключені пристрої. --redact приховує лише значення, яке повертає get або set.</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>Керувати тимчасовими налаштуваннями</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>Для set і reset потрібен запущений AudioPilot. Зміни діють до виходу. Для збереження використовуйте config set.</value></data>
+  <data name="summary.network" xml:space="preserve"><value>Знайти мережі для сценаріїв</value></data>
+  <data name="notes.network" xml:space="preserve"><value>Назви можуть розкрити місцеперебування. Перед поширенням використовуйте --redact.</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>Знайти пристрої введення, виведення та MIDI</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find шукає за частиною імені або ID без урахування регістру. list midi не відкриває порти.</value></data>
+  <data name="summary.references" xml:space="preserve"><value>Знайти посилання на відсутні пристрої та програми</value></data>
+  <data name="notes.references" xml:space="preserve"><value>Налаштування не змінюються. Код 5 означає потребу в перевірці, а код 3 означає, що сканування неповне.</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>Перевірити автоматичний перехід на резервний пристрій</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>Якщо програму закрито, видно лише збережене правило.</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>Перевірити або змінити порядок перемикання</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder вимагає всі ID без повторів. Обмеження й баланс одразу застосовуються до активного виходу.</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>Перемкнути виведення або введення</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>Без вибору пристрою діє заданий порядок. Якщо назви збігаються, використовуйте --device-id. --reverse виключає вибір пристрою. --dry-run показує результат без змін. Вимкнення звуку доступне лише під час зміни виходу.</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>Стежити за змінами звуку, сценаріїв, кроку перемотування й балансу міксу</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>У першому рядку виводиться повний стан (snapshot). Параметр --events визначає, за яких змін знову виводити повний стан. Параметр --redact приховує назви пристроїв та ідентифікатори сценаріїв. Щоб зупинити, натисніть Ctrl+C.</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>Дочекатися пристрою</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>Виберіть --input або --output. Без параметрів підходять обидва типи.</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>Налаштувати запуск разом із Windows</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>Для startup open потрібен запущений AudioPilot.</value></data>
+  <data name="key.language" xml:space="preserve"><value>Мова програми й інтерактивної консолі. System використовує мову Windows.</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>Відкрити відповідні порти MIDI. Порожнє значення охоплює всі, крім виключених.</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>Ігнорувати ці порти MIDI, навіть якщо їх включено.</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>Призначення гучності MIDI. Щоб очистити, задайте [].</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>Сталий ID виходу моніторингу. Збережіть регістр і пробіли.</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>Інтервал опитування без подій. Короткі процеси можна пропустити.</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>Затримка збереження після останньої зміни.</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>Затримка для об’єднання перемикань виходу.</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>Затримка для об’єднання перемикань входу.</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>Пауза перед повтором непідтвердженого перемикання.</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>Пауза після помилки COM під час перемикання.</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>Кількість спроб перемикання включно з першою.</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>Спроби на пристрій Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>Час на спробу без очікування аудіопристрою.</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>Мінімальна пауза між спробами для одного пристрою.</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>Повторно підключати лише ймовірні пристрої Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>Граничний час очікування аудіопристрою після підключення.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>Затримка перевірки після спроби.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>Затримка швидкої перевірки.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>Початковий інтервал перевірки.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>Проміжний інтервал перевірки.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>Інтервал пізньої чи відкладеної перевірки.</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>Інтервал після виявлення з’єднання.</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>Потрібний час стабільної роботи.</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>Додатковий час після вичерпання ліміту.</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>Час спостереження для пізнього перемикання.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>Кількість перевищень часу до призупинення спроб.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>Тривалість призупинення спроб.</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>Затримка для об’єднання сповіщень про пристрої.</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>Коротка пауза для прихованого вікна чи першого сповіщення.</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>Приховувати повторні сповіщення після перемикання. 0 дозволяє їх.</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>Затримка для об’єднання оновлень сеансів.</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>Затримка оновлення мікшера під час показу.</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>Затримка під час активації видимого мікшера.</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>Час дії інтерактивного кешу. 0 вимикає повторне використання.</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>Час дії фонового кешу.</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>Період зведення діагностики мікшера.</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>Оновлення між записами журналу кешу.</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>Пауза перед повторною реєстрацією клавіш після сну.</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>Межа початку відтворення в тому самому браузері.</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>Межа початку призупинених сеансів тієї самої програми.</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>Межа початку неоднозначних сеансів тієї самої програми.</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>Інтервал групування розбіжних позицій браузера.</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>Найбільша різниця позицій для повторного використання метаданих.</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>Мінімальний інтервал трасування для єдиного пріоритетного джерела. 0 без обмежень.</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>Події між зведеннями медіа.</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>Інтервал зведень, що перевіряється під час подій.</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>Команди між очищеннями застарілих станів.</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>Інтервал очищення, що перевіряється під час команд.</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>Затримка для об’єднання подій Steam Big Picture.</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>Пауза для підтвердження закриття Big Picture.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>Перевірки з’єднання зі спареним пристроєм.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>Пауза між перевірками після сполучення.</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>частини назв через кому або порожнє значення</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>масив JSON із MidiVolumeMapping або []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>зберігається</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>лише в цьому сеансі</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>тимчасово, збереження через config</value></data>
+  <data name="key.default" xml:space="preserve"><value>типово</value></data>
+</root>

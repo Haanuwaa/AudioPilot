@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="th-TH">
+  <String Id="Language" Value="1054" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="คลิก ถัดไป เพื่อใช้โฟลเดอร์นี้ หรือ เปลี่ยน เพื่อเลือกใหม่" />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="คลิก ถัดไป เพื่อดูตัวเลือกการถอนการติดตั้ง [ProductName] หรือคลิก ยกเลิก เพื่อออกโดยไม่เปลี่ยนแปลง" />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}ถอนการติดตั้ง [ProductName]" />
+  <String Id="MaintenanceTypeDlgDescription" Value="คลิก เอาออก เพื่อเลือกว่าจะเก็บข้อมูลที่บันทึกไว้หรือไม่" />
+  <String Id="SwitchValueRange" Value="หากระบุ ต้องเป็น 0 หรือ 1" />
+  <String Id="InvalidDataFolder" Value="AudioPilot ตรวจสอบโฟลเดอร์ข้อมูลไม่ได้ หากติดตั้งใหม่ ให้ใช้ AUDIOPILOT_DATA_FOLDER ในบรรทัดคำสั่งเพื่อระบุโฟลเดอร์ว่างในเครื่องที่เขียนได้ เมื่อถอนการติดตั้ง ให้เก็บข้อมูลที่บันทึกไว้" />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] ต้องใช้ Windows รุ่น 64 บิตที่เข้ากันได้" />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] ต้องใช้ Windows 10 รุ่น 2004 (บิลด์ 19041) ขึ้นไป" />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] ติดตั้งได้เฉพาะผู้ใช้แต่ละราย ไม่รองรับการติดตั้งทั้งเครื่อง (ALLUSERS)" />
+  <String Id="ExitLaunchAudioPilot" Value="เปิด AudioPilot" />
+  <String Id="SetupDialogTitle" Value="การติดตั้ง [ProductName]" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}คุณสมบัติเสริม" />
+  <String Id="CliOptionsDescription" Value="เลือกตัวเลือกเพิ่มเติมสำหรับการติดตั้ง" />
+  <String Id="CliOptionsDesktopShortcut" Value="สร้างทางลัดบนเดสก์ท็อป" />
+  <String Id="CliOptionsStartMenuShortcut" Value="สร้างทางลัดในเมนูเริ่ม" />
+  <String Id="CliOptionsAddToPath" Value="เพิ่ม AudioPilot CLI ใน PATH (แนะนำสำหรับงานอัตโนมัติ)" />
+  <String Id="CliOptionsInfo" Value="การเพิ่มใน PATH ช่วยให้เรียกใช้ 'AudioPilot.Cli.exe' จากเทอร์มินัลที่เปิดใหม่หลังติดตั้งได้ ตัวเลือกเหล่านี้ใช้กับบัญชี Windows ของคุณเท่านั้น เมื่อถอนการติดตั้ง ระบบจะเก็บการตั้งค่าและบันทึกเหตุการณ์ไว้ เว้นแต่คุณเลือกให้ลบ" />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}ถอนการติดตั้ง [ProductName]" />
+  <String Id="CleanUninstallDescription" Value="เลือกว่าจะลบข้อมูล AudioPilot ที่บันทึกไว้หรือไม่" />
+  <String Id="CleanUninstallBody" Value="โดยปกติการถอนการติดตั้งจะเก็บการตั้งค่า บันทึกเหตุการณ์ ข้อมูลสำรอง ข้อมูลอ้างอิงอุปกรณ์ และตำแหน่งหน้าต่างไว้ใช้เมื่อติดตั้งอีกครั้ง" />
+  <String Id="CleanUninstallDeleteData" Value="ลบข้อมูล AudioPilot ที่บันทึกไว้ด้วย" />
+  <String Id="CleanUninstallWarning" Value="ลบการตั้งค่าและข้อมูลสำรองที่บันทึกไว้ รวมทั้งบันทึกเหตุการณ์ในเครื่อง ข้อมูลอ้างอิงอุปกรณ์ และตำแหน่งหน้าต่างของผู้ใช้ Windows ปัจจุบัน การลบนี้เลิกทำไม่ได้" />
+  <String Id="DowngradeErrorMessage" Value="ติดตั้ง [ProductName] รุ่นใหม่กว่าไว้แล้ว" />
+  <String Id="SameVersionErrorMessage" Value="ติดตั้ง [ProductName] รุ่นนี้ไว้แล้ว" />
+  <String Id="UninstallShortcutName" Value="ถอนการติดตั้ง AudioPilot" />
+  <String Id="CleanUninstallShortcutName" Value="ถอนการติดตั้ง AudioPilot และลบการตั้งค่า" />
+  <String Id="CleanUninstallShortcutDescription" Value="ถอนการติดตั้ง AudioPilot และลบการตั้งค่า บันทึกเหตุการณ์ และข้อมูลสำรอง" />
+  <String Id="CliPathFeatureTitle" Value="เพิ่ม CLI ใน PATH" />
+  <String Id="CliPathFeatureDescription" Value="เพิ่ม AudioPilot CLI ในตัวแปรสภาพแวดล้อม PATH ของผู้ใช้" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="ค้นหาใน (&amp;L):" />
+  <String Id="WaitForCostingDlgReturn" Value="กลับ (&amp;R)" />
+</WixLocalization>

@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "透過按鍵或旋鈕使用 AudioPilot 控制裝置、音量、靜音、自動化規則和媒體播放。",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "輸出音量與靜音",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "調整音量",
+        "Push": "切換靜音"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "輸入音量與靜音",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "調整音量",
+        "Push": "切換靜音"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "全部靜音"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "切換輸出"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "切換輸入"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "執行規則"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "媒體控制"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "應用程式音訊",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "調整音量",
+        "Push": "切換靜音"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "混音平衡",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "調整平衡",
+        "Push": "重設平衡"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "開啟 AudioPilot"
+  },
+  "Localization": {
+    "Offline": "未連線",
+    "Partial": "部分靜音",
+    "Deafened": "已全部靜音",
+    "Deafen": "全部靜音",
+    "Pick routine": "選擇規則",
+    "No output": "無輸出",
+    "No input": "無輸入",
+    "Unavailable": "無法使用",
+    "Muted": "已靜音",
+    "Input": "輸入",
+    "Output": "輸出",
+    "Play/pause": "播放/暫停",
+    "Play": "播放",
+    "Pause": "暫停",
+    "Next": "下一首",
+    "Previous": "上一首",
+    "Forward": "快轉",
+    "Back": "倒轉",
+    "Seek step": "跳轉間隔",
+    "Cycle": "切換",
+    "Unpin": "取消固定",
+    "Mix balance": "混音平衡",
+    "Toggle mute": "切換靜音",
+    "Vol +": "音量＋",
+    "Vol −": "音量−",
+    "Mute": "靜音",
+    "Unmute": "取消靜音",
+    "Left": "向左",
+    "Right": "向右",
+    "Center": "置中",
+    "App": "應用程式",
+    "Group": "群組",
+    "Focused app": "前景應用程式",
+    "Quick Mixer": "快速混音器",
+    "Devices": "裝置",
+    "Now playing": "正在播放",
+    "Routines": "自動化規則",
+    "Routing": "路由",
+    "Settings": "設定"
+  }
+}

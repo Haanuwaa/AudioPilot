@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="tr-TR">
+  <String Id="Language" Value="1055" />
+  <!-- The destination hint has a single line. This package supports removal only in maintenance mode. -->
+  <String Id="InstallDirDlgDescription" Value="Bu klasör için İleri'ye, başka klasör için Değiştir'e tıklayın." />
+  <String Id="MaintenanceWelcomeDlgDescription" Value="[ProductName] kaldırma seçeneklerini görmek için İleri'ye, değişiklik yapmadan çıkmak için İptal'e tıklayın." />
+  <String Id="MaintenanceTypeDlgTitle" Value="{\WixUI_Font_Title}[ProductName] uygulamasını kaldır" />
+  <String Id="MaintenanceTypeDlgDescription" Value="Verilerinizi saklayıp saklamayacağınızı seçmek için Kaldır'a tıklayın." />
+  <String Id="SwitchValueRange" Value="belirtilirse değeri 0 veya 1 olmalıdır." />
+  <String Id="InvalidDataFolder" Value="AudioPilot veri klasörünü doğrulayamadı. Yeni kurulum için komut satırında AUDIOPILOT_DATA_FOLDER ile yazma izniniz olan boş bir yerel klasör belirtin. Uygulamayı kaldırırken kayıtlı verilerinizi koruyun." />
+  <String Id="LaunchRequire64Bit" Value="[ProductName] için uyumlu bir 64 bit Windows sürümü gerekir." />
+  <String Id="LaunchRequireWindows10" Value="[ProductName] için Windows 10 sürüm 2004 (derleme 19041) veya üzeri gerekir." />
+  <String Id="LaunchPerUserOnly" Value="[ProductName] yalnızca geçerli kullanıcı için kurulur. Tüm kullanıcılar için kurulum (ALLUSERS) desteklenmez." />
+  <String Id="ExitLaunchAudioPilot" Value="AudioPilot'u başlat" />
+  <String Id="SetupDialogTitle" Value="[ProductName] Kurulumu" />
+  <String Id="CliOptionsTitle" Value="{\WixUI_Font_Title}İsteğe bağlı özellikler" />
+  <String Id="CliOptionsDescription" Value="Kurulum için ek seçenekleri belirleyin." />
+  <String Id="CliOptionsDesktopShortcut" Value="Masaüstü kısayolu oluştur" />
+  <String Id="CliOptionsStartMenuShortcut" Value="Başlat menüsü kısayolları oluştur" />
+  <String Id="CliOptionsAddToPath" Value="AudioPilot CLI'yi PATH'e ekle (otomasyon için önerilir)" />
+  <String Id="CliOptionsInfo" Value="PATH'e eklerseniz kurulumdan sonra 'AudioPilot.Cli.exe' komutunu yeni bir terminalde çalıştırabilirsiniz. Seçenekler yalnızca Windows hesabınız için geçerlidir. Kaldırırken silmeyi seçmezseniz ayarlar ve günlükler korunur." />
+  <String Id="CleanUninstallTitle" Value="{\WixUI_Font_Title}[ProductName] uygulamasını kaldır" />
+  <String Id="CleanUninstallDescription" Value="Kayıtlı AudioPilot verilerinin silinip silinmeyeceğini seçin." />
+  <String Id="CleanUninstallBody" Value="Normal kaldırma işleminde ayarlar, günlükler, yedekler, cihaz başvuruları ve pencere konumları sonraki kurulumda kullanılmak üzere saklanır." />
+  <String Id="CleanUninstallDeleteData" Value="Kayıtlı AudioPilot verilerini de sil" />
+  <String Id="CleanUninstallWarning" Value="Geçerli Windows kullanıcısının ayarları, yedekleri, yerel günlükleri, cihaz başvuruları ve pencere konumları silinir. Bu işlem geri alınamaz." />
+  <String Id="DowngradeErrorMessage" Value="[ProductName] uygulamasının daha yeni bir sürümü zaten yüklü." />
+  <String Id="SameVersionErrorMessage" Value="[ProductName] uygulamasının bu sürümü zaten yüklü." />
+  <String Id="UninstallShortcutName" Value="AudioPilot'u kaldır" />
+  <String Id="CleanUninstallShortcutName" Value="AudioPilot'u kaldır ve ayarları sil" />
+  <String Id="CleanUninstallShortcutDescription" Value="AudioPilot'u kaldır ve ayarları, günlükleri ve yedekleri sil" />
+  <String Id="CliPathFeatureTitle" Value="CLI'yi PATH'e ekle" />
+  <String Id="CliPathFeatureDescription" Value="AudioPilot CLI'yi kullanıcının PATH ortam değişkenine ekle" />
+  <!-- Keep the WiX folder label and costing dialog button on a single line. -->
+  <String Id="BrowseDlgComboLabel" Value="&amp;Konum:" />
+  <String Id="WaitForCostingDlgReturn" Value="&amp;Geri dön" />
+</WixLocalization>

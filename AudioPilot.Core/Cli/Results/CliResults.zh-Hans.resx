@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>已请求正常关闭。尚未确认进程已退出。</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>未检测到网络。</value></data>
+  <data name="Valid" xml:space="preserve"><value>有效</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>有警告</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>离线检查替换导入时会应用默认值并规范化数据。未检查设备可用性，也未更改设置。</value></data>
+  <data name="Keys" xml:space="preserve"><value>支持的 {0} 键</value></data>
+  <data name="Range" xml:space="preserve"><value>范围</value></data>
+  <data name="Current" xml:space="preserve"><value>当前</value></data>
+  <data name="Preview" xml:space="preserve"><value>切换预览</value></data>
+  <data name="Timeout" xml:space="preserve"><value>等待设备超时</value></data>
+  <data name="Matches" xml:space="preserve"><value>匹配项</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>重复设备</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>已断开的设备</value></data>
+  <data name="Test" xml:space="preserve"><value>测试</value></data>
+  <data name="Added" xml:space="preserve"><value>已添加</value></data>
+  <data name="Removed" xml:space="preserve"><value>已移除</value></data>
+  <data name="Updated" xml:space="preserve"><value>已更新</value></data>
+  <data name="Created" xml:space="preserve"><value>已创建</value></data>
+  <data name="Cap" xml:space="preserve"><value>音量上限</value></data>
+  <data name="Registration" xml:space="preserve"><value>注册</value></data>
+  <data name="Listening" xml:space="preserve"><value>正在侦听</value></data>
+  <data name="Elevated" xml:space="preserve"><value>已提升权限</value></data>
+  <data name="Pin" xml:space="preserve"><value>固定状态</value></data>
+  <data name="Connections" xml:space="preserve"><value>连接数</value></data>
+  <data name="Shared" xml:space="preserve"><value>共享文档</value></data>
+  <data name="Limit" xml:space="preserve"><value>每个连接的文档上限</value></data>
+  <data name="Full" xml:space="preserve"><value>已达上限的连接</value></data>
+  <data name="Controls" xml:space="preserve"><value>固定播放器的控件</value></data>
+  <data name="Title" xml:space="preserve"><value>标题</value></data>
+  <data name="Artist" xml:space="preserve"><value>艺术家</value></data>
+  <data name="Album" xml:space="preserve"><value>专辑</value></data>
+  <data name="Source" xml:space="preserve"><value>来源</value></data>
+  <data name="Position" xml:space="preserve"><value>位置（秒）</value></data>
+  <data name="Seek" xml:space="preserve"><value>跳转</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>上次跳转仍在等待</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>正在等待播放器位置</value></data>
+  <data name="Start" xml:space="preserve"><value>可跳转范围起点</value></data>
+  <data name="End" xml:space="preserve"><value>可跳转范围终点</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>已超时</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>当前时段结束 (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>下一时段结束 (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>下次计划运行</value></data>
+  <data name="Reminder" xml:space="preserve"><value>提醒 (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>已恢复自动运行。</value></data>
+  <data name="Paused" xml:space="preserve"><value>自动运行已暂停，等待手动恢复。</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>未配置自动化规则。</value></data>
+  <data name="Checked" xml:space="preserve"><value>已检查的规则数</value></data>
+  <data name="Readiness" xml:space="preserve"><value>仅检查当前能否手动运行。未尝试音频操作或重新连接。状态变化或设备拒绝操作仍可能导致运行失败。</value></data>
+  <data name="Run" xml:space="preserve"><value>已运行规则</value></data>
+  <data name="Imported" xml:space="preserve"><value>已导入</value></data>
+  <data name="Exported" xml:space="preserve"><value>已导出</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>已应用至少一条</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>未应用任何规则</value></data>
+  <data name="Triggers" xml:space="preserve"><value>触发器（任一）</value></data>
+  <data name="Permission" xml:space="preserve"><value>需要本地许可。</value></data>
+  <data name="Fixed" xml:space="preserve"><value>固定</value></data>
+  <data name="Or" xml:space="preserve"><value>或</value></data>
+  <data name="Target" xml:space="preserve"><value>目标</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>没有缺失的设备或应用引用。</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>无法验证部分引用。</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>请在“诊断”中检查不可用或不明确的引用。</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>桌面应用已关闭。仅显示已保存的回退策略。</value></data>
+  <data name="Settled" xml:space="preserve"><value>上次稳定的设备状态</value></data>
+  <data name="Eligible" xml:space="preserve"><value>符合条件的设备（按优先级）</value></data>
+  <data name="Owned" xml:space="preserve"><value>由 AudioPilot 选择</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>上次尝试</value></data>
+  <data name="Window" xml:space="preserve"><value>窗口</value></data>
+  <data name="Visible" xml:space="preserve"><value>可见</value></data>
+  <data name="Saved" xml:space="preserve"><value>已保存</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>当前会话没有执行历史记录。</value></data>
+  <data name="Log" xml:space="preserve"><value>日志文件</value></data>
+  <data name="Backups" xml:space="preserve"><value>备份</value></data>
+  <data name="Retention" xml:space="preserve"><value>保留设置</value></data>
+  <data name="Redacted" xml:space="preserve"><value>路径已隐藏</value></data>
+  <data name="Process" xml:space="preserve"><value>进程</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>自动恢复 (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>包含敏感数据</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>日志被截断或备份被省略。详见 --detail manifest。</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>部分条目缺失或被截断。请查看 manifest.json。</value></data>
+  <data name="Reset" xml:space="preserve"><value>已重置各应用的音频分配。</value></data>
+  <data name="NoReset" xml:space="preserve"><value>没有已保存的应用音频分配。</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>无法重置各应用的音频分配。</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows 拒绝访问 WMI。AudioPilot 可改用轮询。</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>已脱敏</value></data>
+  <data name="Reason" xml:space="preserve"><value>原因</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>最新版本</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>内置更新</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>上次检查</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>当前更新任务</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>上次更新任务</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>字节数</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>已接受“update {0}”命令。阶段：{1}。请使用“update status”查看结果。</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>未接受“update {0}”命令（{1}）。</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>无法获取更新状态。请在进行其他更改前使用“update status”重新检查。</value></data>
+</root>

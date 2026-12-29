@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "AudioPilot에서 버튼이나 다이얼로 장치, 볼륨, 음소거, 루틴 및 미디어 재생을 제어합니다.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "출력 볼륨 및 음소거",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "볼륨 조절",
+        "Push": "음소거 전환"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "입력 볼륨 및 음소거",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "볼륨 조절",
+        "Push": "음소거 전환"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "마이크와 출력 음소거"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "출력 전환"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "입력 전환"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "루틴 실행"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "미디어 제어"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "앱 오디오",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "볼륨 조절",
+        "Push": "음소거 전환"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "믹스 밸런스",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "밸런스 조절",
+        "Push": "밸런스를 가운데로 재설정"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "AudioPilot 열기"
+  },
+  "Localization": {
+    "Offline": "연결 끊김",
+    "Partial": "일부만",
+    "Deafened": "모두 음소거됨",
+    "Deafen": "모두 음소거",
+    "Pick routine": "루틴 선택",
+    "No output": "출력 없음",
+    "No input": "입력 없음",
+    "Unavailable": "사용 불가",
+    "Muted": "음소거됨",
+    "Input": "입력",
+    "Output": "출력",
+    "Play/pause": "재생/일시정지",
+    "Play": "재생",
+    "Pause": "일시 중지",
+    "Next": "다음",
+    "Previous": "이전",
+    "Forward": "앞으로",
+    "Back": "뒤로",
+    "Seek step": "탐색 간격",
+    "Cycle": "순환",
+    "Unpin": "고정 해제",
+    "Mix balance": "믹스 밸런스",
+    "Toggle mute": "음소거 전환",
+    "Vol +": "볼륨 +",
+    "Vol −": "볼륨 −",
+    "Mute": "음소거",
+    "Unmute": "음소거 해제",
+    "Left": "왼쪽",
+    "Right": "오른쪽",
+    "Center": "가운데",
+    "App": "앱",
+    "Group": "그룹",
+    "Focused app": "포그라운드 앱",
+    "Quick Mixer": "빠른 믹서",
+    "Devices": "장치",
+    "Now playing": "지금 재생 중",
+    "Routines": "루틴",
+    "Routing": "라우팅",
+    "Settings": "설정"
+  }
+}

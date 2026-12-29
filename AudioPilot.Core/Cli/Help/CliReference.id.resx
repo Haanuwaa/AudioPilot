@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>Penggunaan:</value></data>
+  <data name="topics" xml:space="preserve"><value>Topik:</value></data>
+  <data name="examples" xml:space="preserve"><value>Contoh:</value></data>
+  <data name="notes" xml:space="preserve"><value>Catatan:</value></data>
+  <data name="help" xml:space="preserve"><value>Gunakan help all untuk sintaks dan help &lt;topic&gt; untuk contoh. Di PowerShell, jalankan .\AudioPilot.Cli.exe dari foldernya atau tambahkan folder itu ke PATH.</value></data>
+  <data name="running" xml:space="preserve"><value>Jalankan AudioPilot sebelum menggunakan perintah ini.</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json menata hasil tanpa menyamarkan data. Gunakan --redact jika tersedia.</value></data>
+  <data name="exit" xml:space="preserve"><value>Kode keluar: 0 berhasil, 1 pemutaran, 2 penggunaan, 3 operasi, 4 penerusan, 5 prasyarat, 6 protokol, 7 eksekusi, 8 pengiriman hasil, 70 kesalahan internal, 71/73/74/75 peluncur. Periksa status sebelum mengulangi penulisan.</value></data>
+  <data name="language" xml:space="preserve"><value>Tambahkan --lang &lt;code&gt; di akhir untuk memilih bahasa. Teks yang dialihkan secara default memakai bahasa Inggris. JSON tidak berubah.</value></data>
+  <data name="requires" xml:space="preserve"><value>AudioPilot harus berjalan.</value></data>
+  <data name="summary.core" xml:space="preserve"><value>Tampilkan, tutup, atau periksa aplikasi</value></data>
+  <data name="notes.core" xml:space="preserve"><value>show, hide, dan exit memerlukan AudioPilot berjalan. status juga berfungsi jika aplikasi ditutup. Kode 0 pada exit berarti permintaan diterima.</value></data>
+  <data name="summary.update" xml:space="preserve"><value>Periksa dan kelola pembaruan</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check tidak mengunduh paket. apply dan resume memerlukan versi yang tepat, --approve, dan AudioPilot berjalan. Kode 0 berarti permintaan diterima. Gunakan update status untuk memeriksa apakah instalasi sudah selesai.</value></data>
+  <data name="summary.window" xml:space="preserve"><value>Pindahkan, ubah ukuran, atau atur ulang jendela</value></data>
+  <data name="notes.window" xml:space="preserve"><value>Piksel fisik mencakup bingkai. set memulihkan jendela yang dimaksimalkan. Saat aplikasi ditutup, posisi tersimpan diubah.</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>Buat pelengkapan otomatis PowerShell atau Bash</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>Menampilkan skrip tanpa memasangnya.</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>Periksa riwayat dan ekspor diagnostik</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle menyamarkan data sensitif. Gunakan --include-sensitive hanya untuk keperluan pribadi di PC lokal. --detail manifest menampilkan detail berkas.</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>Periksa koneksi browser</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>Menampilkan koneksi dan status sematan tanpa nama situs, judul, atau ID tab. Batas dokumen berlaku per koneksi.</value></data>
+  <data name="summary.media" xml:space="preserve"><value>Kontrol pemutaran dan lompatan</value></data>
+  <data name="notes.media" xml:space="preserve"><value>Gunakan media status untuk memeriksa pemutar dan media cycle untuk menyematkan pemutar berikutnya. play dan pause dapat diterima tanpa konfirmasi. seek menerima 1.5s atau 1:30. --require-running mengharuskan AudioPilot berjalan.</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>Bisukan output, input, atau keduanya</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>Tanpa mode, status dibalik. --json menampilkan hasilnya. Secara default, mute output mengikuti peran output yang dipilih dan mute input mencakup semua input default. Jika status berbeda, tombol alih membisukan semuanya terlebih dahulu. mute deafen memerlukan aplikasi desktop yang sedang berjalan, membisukan semua perangkat default, dan hanya membatalkan perubahannya sendiri.</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>Tambahkan --require-running di akhir agar perintah hanya dijalankan saat aplikasi desktop berjalan.</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>Kontrol pemantauan input</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>Tentukan on, off, atau toggle. Gunakan status untuk memeriksa pemantauan input tanpa mengubahnya.</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>Periksa atau atur volume</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>Gunakan output untuk perangkat keluaran utama dan input untuk perangkat masukan utama. Gunakan --device atau --device-id untuk memilih perangkat lain. set menerima 0–100, adjust menerima -100 hingga 100 poin. Batas perangkat berlaku. set 0 membisukan suara dan adjust 0 tidak mengubah apa pun.</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>Jelaskan status audio</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>Menampilkan perlindungan dan rutinitas aktif tanpa mengubah audio.</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>Atur keseimbangan campuran</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>Bilangan bulat dari -100 (kiri) hingga 100 (kanan). reset kembali ke tengah.</value></data>
+  <data name="summary.target" xml:space="preserve"><value>Kontrol output, input, atau audio aplikasi</value></data>
+  <data name="notes.target" xml:space="preserve"><value>Pilih output untuk output utama, input untuk input utama, foreground, jalur lengkap file program, atau ID aplikasi dalam paket. Untuk output dan input, adjust mengubah level sebesar ±0.1 hingga ±100 poin persentase (maksimal satu angka desimal) tanpa mengubah status bisu. target mute output dan target mute input hanya berlaku untuk perangkat utama masing-masing. Gunakan mute output atau mute input untuk cakupan yang telah diatur.</value></data>
+  <data name="summary.open" xml:space="preserve"><value>Buka panel AudioPilot</value></data>
+  <data name="summary.app" xml:space="preserve"><value>Periksa sesi dan rute audio aplikasi</value></data>
+  <data name="notes.app" xml:space="preserve"><value>Jika ada beberapa kecocokan gunakan --pid. list --input hanya membaca. group memerlukan AudioPilot berjalan. route clear mengembalikan perangkat default Windows untuk aplikasi. Rute tersimpan mungkin tidak langsung berlaku. Jika kodenya 3, periksa status sebelum mencoba lagi.</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>Periksa, jalankan, atau jeda rutinitas</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause menjeda otomatisasi selama 1–1440 menit atau hingga resume dalam sesi ini. check --all tidak mengubah audio. Kode: 0 siap, 3 pemeriksaan belum lengkap, 5 terhalang. import menggabungkan kecuali dengan --replace.</value></data>
+  <data name="summary.config" xml:space="preserve"><value>Periksa, validasi, atau simpan pengaturan</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import menggabungkan secara default. Coba --dry-run sebelum --replace. validate --file tidak memeriksa perangkat terhubung. --redact hanya menyamarkan nilai hasil get atau set.</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>Kelola pengaturan sementara</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set dan reset memerlukan AudioPilot berjalan. Perubahan berlaku hingga aplikasi ditutup. Gunakan config set untuk menyimpan.</value></data>
+  <data name="summary.network" xml:space="preserve"><value>Temukan jaringan untuk rutinitas</value></data>
+  <data name="notes.network" xml:space="preserve"><value>Nama jaringan dapat mengungkap lokasi. Gunakan --redact sebelum berbagi.</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>Temukan perangkat input, output, dan MIDI</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find mencari bagian nama atau ID tanpa membedakan huruf besar dan kecil. list midi tidak membuka porta.</value></data>
+  <data name="summary.references" xml:space="preserve"><value>Temukan perangkat dan aplikasi yang hilang</value></data>
+  <data name="notes.references" xml:space="preserve"><value>Tidak mengubah pengaturan. Kode 5 jika perlu ditinjau dan 3 jika pemindaian belum lengkap.</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>Periksa pengalihan otomatis ke perangkat cadangan</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>Saat AudioPilot ditutup, hanya aturan tersimpan yang tersedia.</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>Periksa atau ubah urutan peralihan</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder memerlukan semua ID tanpa duplikat. Batas dan keseimbangan langsung berlaku pada output aktif.</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>Ganti output atau input</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>Tanpa pilihan, urutan yang diatur akan dipakai. Untuk nama yang sama gunakan --device-id. --reverse tidak bisa disertai pilihan perangkat. --dry-run menyimulasikan peralihan. Opsi bisu hanya berlaku saat beralih output.</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>Pantau perubahan audio, rutinitas, interval lompatan, dan keseimbangan campuran</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>Baris pertama menampilkan status lengkap (snapshot). Gunakan --events untuk memilih perubahan yang memicu tampilan ulang status lengkap. --redact menyamarkan nama perangkat dan ID rutinitas. Tekan Ctrl+C untuk berhenti.</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>Tunggu perangkat tersedia</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>Pilih --input atau --output. Tanpa opsi, keduanya diterima.</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>Atur peluncuran bersama Windows</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open memerlukan AudioPilot berjalan.</value></data>
+  <data name="key.language" xml:space="preserve"><value>Bahasa aplikasi dan CLI interaktif. System mengikuti Windows.</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>Buka port MIDI yang cocok. Kosong berarti semua kecuali yang dikecualikan.</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>Abaikan port MIDI ini meski disertakan.</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>Pemetaan volume MIDI. Gunakan [] untuk menghapus.</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>ID tetap keluaran pemantauan. Pertahankan kapitalisasi dan spasi.</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>Interval pemeriksaan tanpa peristiwa. Proses singkat bisa terlewat.</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>Jeda sebelum menyimpan setelah perubahan terakhir.</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>Jeda untuk menggabungkan pergantian keluaran.</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>Jeda untuk menggabungkan pergantian masukan.</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>Jeda sebelum mengulangi pergantian yang belum terverifikasi.</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>Jeda setelah kesalahan COM saat beralih.</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>Jumlah percobaan termasuk yang pertama.</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>Percobaan per perangkat Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>Batas waktu per percobaan tanpa menunggu perangkat audio.</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>Jeda minimum antarpercobaan pada perangkat yang sama.</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>Sambungkan kembali hanya perangkat yang diduga memakai Bluetooth.</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>Batas menunggu perangkat audio setelah tersambung kembali.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>Jeda pemeriksaan setelah percobaan.</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>Jeda pemeriksaan cepat.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>Interval pemeriksaan awal.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>Interval pemeriksaan tengah.</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>Interval pemeriksaan akhir atau tertunda.</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>Interval setelah koneksi terdeteksi.</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>Durasi aktif stabil yang diperlukan.</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>Waktu tambahan saat batas tercapai.</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>Durasi pemantauan untuk pergantian terlambat.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>Jumlah kejadian habis waktu sebelum percobaan dijeda.</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>Durasi jeda percobaan ulang.</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>Jeda penggabungan notifikasi perangkat.</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>Jeda singkat saat jendela tersembunyi atau notifikasi pertama.</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>Sembunyikan notifikasi koneksi berulang setelah beralih. 0 menampilkannya.</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>Jeda penggabungan pembaruan sesi.</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>Jeda pembaruan mixer saat ditampilkan.</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>Jeda saat mengaktifkan mixer yang terlihat.</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>Masa berlaku cache interaktif. 0 menonaktifkan pemakaian ulang.</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>Masa berlaku cache latar belakang.</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>Periode ringkasan diagnostik mixer.</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>Pembaruan antarcatatan cache.</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>Jeda pendaftaran ulang pintasan setelah bangun.</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>Ambang awal pemutaran di peramban yang sama.</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>Ambang awal sesi dijeda di aplikasi yang sama.</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>Ambang awal sesi ambigu di aplikasi yang sama.</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>Interval pengelompokan posisi peramban yang berbeda.</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>Selisih posisi maksimum untuk memakai kembali metadata.</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>Interval minimum pelacakan satu kandidat pilihan. 0 tanpa batas.</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>Peristiwa antarringkasan media.</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>Interval ringkasan yang diperiksa setiap peristiwa.</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>Perintah antarpembersihan status lama.</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>Interval pembersihan yang diperiksa setiap perintah.</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>Jeda penggabungan peristiwa Steam Big Picture.</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>Jeda konfirmasi penutupan Big Picture.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>Pemeriksaan koneksi perangkat yang dipasangkan.</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>Jeda antarpemeriksaan setelah pemasangan.</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>bagian nama dipisahkan koma atau kosong</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>larik JSON MidiVolumeMapping atau []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>tersimpan</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>hanya sesi ini</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>sementara, simpan dengan config</value></data>
+  <data name="key.default" xml:space="preserve"><value>bawaan</value></data>
+</root>

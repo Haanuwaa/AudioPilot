@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>Penutupan diminta. Proses belum dipastikan berhenti.</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>Tidak ada jaringan terdeteksi.</value></data>
+  <data name="Valid" xml:space="preserve"><value>valid</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>ada peringatan</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>Pemeriksaan impor pengganti luring menggunakan nilai bawaan dan normalisasi impor. Ketersediaan perangkat tidak diperiksa. Pengaturan tidak diubah.</value></data>
+  <data name="Keys" xml:space="preserve"><value>Kunci {0} yang didukung</value></data>
+  <data name="Range" xml:space="preserve"><value>rentang</value></data>
+  <data name="Current" xml:space="preserve"><value>saat ini</value></data>
+  <data name="Preview" xml:space="preserve"><value>Pratinjau peralihan</value></data>
+  <data name="Timeout" xml:space="preserve"><value>Waktu tunggu perangkat habis</value></data>
+  <data name="Matches" xml:space="preserve"><value>Kecocokan</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>Perangkat duplikat</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Perangkat terputus</value></data>
+  <data name="Test" xml:space="preserve"><value>Tes</value></data>
+  <data name="Added" xml:space="preserve"><value>Ditambahkan</value></data>
+  <data name="Removed" xml:space="preserve"><value>Dihapus</value></data>
+  <data name="Updated" xml:space="preserve"><value>Diperbarui</value></data>
+  <data name="Created" xml:space="preserve"><value>Dibuat</value></data>
+  <data name="Cap" xml:space="preserve"><value>Batas volume</value></data>
+  <data name="Registration" xml:space="preserve"><value>pendaftaran</value></data>
+  <data name="Listening" xml:space="preserve"><value>menunggu koneksi</value></data>
+  <data name="Elevated" xml:space="preserve"><value>hak administrator</value></data>
+  <data name="Pin" xml:space="preserve"><value>status sematan</value></data>
+  <data name="Connections" xml:space="preserve"><value>koneksi</value></data>
+  <data name="Shared" xml:space="preserve"><value>dokumen yang dibagikan</value></data>
+  <data name="Limit" xml:space="preserve"><value>batas dokumen per koneksi</value></data>
+  <data name="Full" xml:space="preserve"><value>koneksi yang mencapai batas</value></data>
+  <data name="Controls" xml:space="preserve"><value>kontrol pemutar tersemat</value></data>
+  <data name="Title" xml:space="preserve"><value>judul</value></data>
+  <data name="Artist" xml:space="preserve"><value>artis</value></data>
+  <data name="Album" xml:space="preserve"><value>album</value></data>
+  <data name="Source" xml:space="preserve"><value>sumber</value></data>
+  <data name="Position" xml:space="preserve"><value>posisi (detik)</value></data>
+  <data name="Seek" xml:space="preserve"><value>Geser posisi</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>Permintaan sebelumnya masih tertunda</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>Menunggu posisi pemutar</value></data>
+  <data name="Start" xml:space="preserve"><value>Awal rentang pemutaran</value></data>
+  <data name="End" xml:space="preserve"><value>Akhir rentang pemutaran</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Waktu habis</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Dibatalkan</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>Akhir rentang saat ini (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>Akhir rentang berikutnya (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>Jadwal berikutnya</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Pengingat (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>Rutinitas otomatis dilanjutkan.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Rutinitas otomatis dijeda hingga dilanjutkan.</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>Belum ada rutinitas.</value></data>
+  <data name="Checked" xml:space="preserve"><value>Rutinitas yang diperiksa</value></data>
+  <data name="Readiness" xml:space="preserve"><value>Hanya memeriksa kesiapan saat ini untuk menjalankan secara manual. Tidak ada tindakan audio atau upaya menyambung ulang. Eksekusi masih dapat gagal jika keadaan berubah atau perangkat menolak tindakan.</value></data>
+  <data name="Run" xml:space="preserve"><value>Rutinitas dijalankan</value></data>
+  <data name="Imported" xml:space="preserve"><value>Diimpor</value></data>
+  <data name="Exported" xml:space="preserve"><value>Diekspor</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>setidaknya satu diterapkan</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>tidak ada yang diterapkan</value></data>
+  <data name="Triggers" xml:space="preserve"><value>Pemicu (salah satu)</value></data>
+  <data name="Permission" xml:space="preserve"><value>Perlu izin lokal.</value></data>
+  <data name="Fixed" xml:space="preserve"><value>tetap</value></data>
+  <data name="Or" xml:space="preserve"><value>atau</value></data>
+  <data name="Target" xml:space="preserve"><value>target</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>Tidak ada referensi perangkat atau aplikasi yang hilang.</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>Beberapa referensi tidak dapat diverifikasi.</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>Periksa referensi yang tidak tersedia atau ambigu di Diagnostik.</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>Aplikasi desktop ditutup. Hanya kebijakan cadangan tersimpan.</value></data>
+  <data name="Settled" xml:space="preserve"><value>status perangkat stabil terakhir</value></data>
+  <data name="Eligible" xml:space="preserve"><value>Memenuhi syarat (prioritas dahulu)</value></data>
+  <data name="Owned" xml:space="preserve"><value>Dipilih oleh AudioPilot</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Upaya terakhir</value></data>
+  <data name="Window" xml:space="preserve"><value>Jendela</value></data>
+  <data name="Visible" xml:space="preserve"><value>terlihat</value></data>
+  <data name="Saved" xml:space="preserve"><value>disimpan</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Tidak ada riwayat eksekusi untuk sesi ini.</value></data>
+  <data name="Log" xml:space="preserve"><value>file log</value></data>
+  <data name="Backups" xml:space="preserve"><value>Cadangan</value></data>
+  <data name="Retention" xml:space="preserve"><value>Retensi</value></data>
+  <data name="Redacted" xml:space="preserve"><value>jalur disamarkan</value></data>
+  <data name="Process" xml:space="preserve"><value>proses</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>lanjut otomatis (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>Berisi data sensitif</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>Isi log dipotong atau cadangan diabaikan. Lihat --detail manifest.</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>Sebagian entri hilang atau terpotong. Lihat manifest.json.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Penetapan audio per aplikasi diatur ulang.</value></data>
+  <data name="NoReset" xml:space="preserve"><value>Tidak ada penetapan audio aplikasi yang tersimpan.</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>Gagal mengatur ulang penetapan audio per aplikasi.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows menolak akses WMI. AudioPilot dapat menggunakan pemeriksaan berkala.</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>Disamarkan</value></data>
+  <data name="Reason" xml:space="preserve"><value>alasan</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Rilis terbaru</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>Pembaruan bawaan</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>Terakhir diperiksa</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>Proses pembaruan aktif</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>Proses pembaruan terakhir</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>byte</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>Perintah update {0} diterima. Tahap: {1}. Jalankan update status untuk memeriksa hasilnya.</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>Perintah update {0} tidak diterima ({1}).</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Status pembaruan tidak tersedia. Jalankan update status sebelum membuat perubahan lain.</value></data>
+</root>

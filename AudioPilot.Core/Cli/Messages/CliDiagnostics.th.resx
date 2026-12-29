@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>วิธีใช้</value></data>
+  <data name="More" xml:space="preserve"><value>ความช่วยเหลือเพิ่มเติม</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>ไม่รู้จักคำสั่ง</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>ไม่รู้จักตัวเลือก</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>ไม่รู้จักคีย์</value></data>
+  <data name="Suggest" xml:space="preserve"><value>คุณหมายถึง</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>ตัวเลือกซ้ำ</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>ยังไม่ได้ระบุคำสั่ง</value></data>
+  <data name="Missing" xml:space="preserve"><value>ยังไม่ได้ระบุอาร์กิวเมนต์</value></data>
+  <data name="Extra" xml:space="preserve"><value>อาร์กิวเมนต์มากเกินไป</value></data>
+  <data name="Invalid" xml:space="preserve"><value>ค่าไม่ถูกต้อง</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>คำสั่งไม่ถูกต้อง</value></data>
+  <data name="Allowed" xml:space="preserve"><value>ค่าที่ใช้ได้</value></data>
+  <data name="Integer" xml:space="preserve"><value>จำนวนเต็ม</value></data>
+  <data name="Positive" xml:space="preserve"><value>จำนวนเต็มบวก</value></data>
+  <data name="One" xml:space="preserve"><value>เลือกเพียงตัวเลือกเดียว</value></data>
+  <data name="Requires" xml:space="preserve"><value>จำเป็นต้องระบุ</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>ไม่รองรับตัวเลือก</value></data>
+  <data name="Failed" xml:space="preserve"><value>เรียกใช้คำสั่งไม่สำเร็จ</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>เกิดข้อผิดพลาดที่ไม่คาดคิดใน CLI ของ AudioPilot</value></data>
+  <data name="Start" xml:space="preserve"><value>เปิดแอป AudioPilot บนเดสก์ท็อปก่อน</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>การเชื่อมต่อขาดหาย</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot ไม่ตอบสนอง</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>ไม่ทราบผล โปรดตรวจสอบสถานะปัจจุบันก่อนลองอีกครั้ง</value></data>
+  <data name="NotSent" xml:space="preserve"><value>ไม่ได้ส่งคำสั่ง</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot ยังไม่พร้อม</value></data>
+  <data name="Protocol" xml:space="preserve"><value>โปรโตคอล CLI ไม่เข้ากัน</value></data>
+  <data name="BadReply" xml:space="preserve"><value>คำตอบจาก AudioPilot ไม่ถูกต้อง</value></data>
+  <data name="Session" xml:space="preserve"><value>ตรวจสอบเซสชัน Windows ไม่ได้</value></data>
+  <data name="Denied" xml:space="preserve"><value>การเข้าถึงถูกปฏิเสธ</value></data>
+  <data name="File" xml:space="preserve"><value>อ่านหรือเขียนไฟล์ไม่ได้</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>แยกวิเคราะห์การตั้งค่าไม่ได้</value></data>
+  <data name="Platform" xml:space="preserve"><value>บริการ Windows ไม่พร้อมใช้งาน</value></data>
+  <data name="Blocked" xml:space="preserve"><value>ไม่อนุญาตให้ใช้เส้นทางนี้</value></data>
+  <data name="NotFound" xml:space="preserve"><value>ไม่พบ</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>พบหลายรายการ</value></data>
+  <data name="Changed" xml:space="preserve"><value>เปลี่ยนแปลง</value></data>
+  <data name="Updated" xml:space="preserve"><value>อัปเดตแล้ว</value></data>
+  <data name="Reset" xml:space="preserve"><value>รีเซ็ตการตั้งค่าแล้ว</value></data>
+  <data name="Opened" xml:space="preserve"><value>เปิดการตั้งค่าการเริ่มต้นแล้ว</value></data>
+  <data name="Imported" xml:space="preserve"><value>นำเข้าการตั้งค่าแล้ว</value></data>
+  <data name="Exported" xml:space="preserve"><value>ส่งออกการตั้งค่าแล้ว</value></data>
+  <data name="Preview" xml:space="preserve"><value>ตัวอย่างการนำเข้า ยังไม่ได้บันทึกการตั้งค่า</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>ไม่มีการเปลี่ยนแปลง</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>เฉพาะที่ใช้งานอยู่</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>ที่ใช้งานอยู่และไม่ได้ใช้งาน</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>ใช้งานอยู่บน</value></data>
+  <data name="Shared" xml:space="preserve"><value>อินพุตที่ใช้ร่วมกัน</value></data>
+  <data name="Sessions" xml:space="preserve"><value>เซสชัน</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>เซสชันอินพุต</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>ไม่พบเซสชันที่ตรงกัน</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>ผลลัพธ์อาจไม่ครบถ้วน</value></data>
+  <data name="Partial" xml:space="preserve"><value>การเปลี่ยนแปลงบางอย่างอาจมีผลแล้ว</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>กระบวนการที่ใช้งานอยู่</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>บันทึกแล้ว บางแอปต้องเริ่มระบบเสียงใหม่</value></data>
+  <data name="Rejected" xml:space="preserve"><value>คำขอถูกปฏิเสธ</value></data>
+  <data name="Accepted" xml:space="preserve"><value>รับคำขอแล้ว</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>ยืนยันการเล่นแล้ว</value></data>
+  <data name="Playing" xml:space="preserve"><value>กำลังเล่น</value></data>
+  <data name="Already" xml:space="preserve"><value>อยู่ในสถานะที่ขอแล้ว</value></data>
+  <data name="Busy" xml:space="preserve"><value>มีคำขออื่นรอดำเนินการอยู่</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>ส่งผลลัพธ์ไม่สำเร็จ โปรดตรวจสอบสถานะก่อนลองอีกครั้ง รหัสออก</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>คำสั่งมีขนาดเกิน 64 KiB</value></data>
+  <data name="Bundle" xml:space="preserve"><value>ข้อมูลที่ละเอียดอ่อนจะถูกซ่อนโดยค่าเริ่มต้น ใช้ --include-sensitive เพื่อตรวจสอบปัญหาเป็นการส่วนตัวบนเครื่องนี้เท่านั้น</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>อุปกรณ์อาจถูกตัดการเชื่อมต่อหรือกำลังสลับอุปกรณ์อื่นอยู่</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>ใช้ชื่อกระบวนการที่ตรงกันทุกตัวโดยไม่ใส่เส้นทางหรืออักขระตัวแทน</value></data>
+</root>

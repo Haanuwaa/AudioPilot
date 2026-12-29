@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="usage" xml:space="preserve"><value>उपयोग:</value></data>
+  <data name="topics" xml:space="preserve"><value>विषय:</value></data>
+  <data name="examples" xml:space="preserve"><value>उदाहरण:</value></data>
+  <data name="notes" xml:space="preserve"><value>नोट:</value></data>
+  <data name="help" xml:space="preserve"><value>सभी कमांड का प्रारूप देखने के लिए help all और उदाहरणों के लिए help &lt;topic&gt; चलाएँ। PowerShell में प्रोग्राम के फ़ोल्डर से .\AudioPilot.Cli.exe चलाएँ या फ़ोल्डर को PATH में जोड़ें।</value></data>
+  <data name="running" xml:space="preserve"><value>इन कमांड से पहले AudioPilot शुरू करें।</value></data>
+  <data name="privacy" xml:space="preserve"><value>--json आउटपुट को व्यवस्थित करता है। संवेदनशील जानकारी छिपाने के लिए जहाँ उपलब्ध हो, --redact इस्तेमाल करें।</value></data>
+  <data name="exit" xml:space="preserve"><value>निकास कोड: 0 सफलता, 1 प्लेबैक, 2 उपयोग, 3 कार्रवाई, 4 अग्रेषण, 5 पूर्वशर्त, 6 प्रोटोकॉल, 7 रनटाइम, 8 आउटपुट भेजना, 70 आंतरिक त्रुटि, 71/73/74/75 लॉन्चर। दोबारा लिखने से पहले स्थिति जाँचें।</value></data>
+  <data name="language" xml:space="preserve"><value>भाषा चुनने के लिए अंत में --lang &lt;code&gt; जोड़ें। रीडायरेक्ट किए गए टेक्स्ट की डिफ़ॉल्ट भाषा अंग्रेज़ी है। JSON नहीं बदलता।</value></data>
+  <data name="requires" xml:space="preserve"><value>AudioPilot चल रहा होना चाहिए।</value></data>
+  <data name="summary.core" xml:space="preserve"><value>ऐप दिखाएँ, बंद करें या स्थिति जाँचें</value></data>
+  <data name="notes.core" xml:space="preserve"><value>show, hide और exit के लिए ऐप चलना चाहिए। status बंद ऐप के साथ भी काम करता है। exit में 0 का अर्थ है कि अनुरोध स्वीकार हुआ।</value></data>
+  <data name="summary.update" xml:space="preserve"><value>अपडेट जाँचें और प्रबंधित करें</value></data>
+  <data name="notes.update" xml:space="preserve"><value>check पैकेज डाउनलोड नहीं करता। apply और resume के लिए सही संस्करण, --approve और चलता हुआ AudioPilot चाहिए। कोड 0 का मतलब है कि अनुरोध स्वीकार हो गया। इंस्टॉलेशन पूरा हुआ या नहीं, यह जानने के लिए update status चलाएँ।</value></data>
+  <data name="summary.window" xml:space="preserve"><value>विंडो खिसकाएँ, आकार बदलें या रीसेट करें</value></data>
+  <data name="notes.window" xml:space="preserve"><value>भौतिक पिक्सेल में फ़्रेम शामिल है। set अधिकतम की गई विंडो को सामान्य करता है। ऐप बंद होने पर सहेजी गई स्थिति बदलती है।</value></data>
+  <data name="summary.completion" xml:space="preserve"><value>PowerShell या Bash के लिए स्वतः पूर्णता बनाएँ</value></data>
+  <data name="notes.completion" xml:space="preserve"><value>स्क्रिप्ट इंस्टॉल किए बिना दिखाता है।</value></data>
+  <data name="summary.diagnostics" xml:space="preserve"><value>इतिहास देखें और निदान निर्यात करें</value></data>
+  <data name="notes.diagnostics" xml:space="preserve"><value>export-bundle संवेदनशील डेटा छिपाता है। --include-sensitive सिर्फ़ निजी स्थानीय जाँच के लिए इस्तेमाल करें। --detail manifest फ़ाइल का विवरण दिखाता है।</value></data>
+  <data name="summary.browser" xml:space="preserve"><value>ब्राउज़र कनेक्शन जाँचें</value></data>
+  <data name="notes.browser" xml:space="preserve"><value>साइट के नाम, शीर्षक या टैब आईडी के बिना कनेक्शन और पिन की स्थिति दिखाता है। दस्तावेज़ों की सीमा हर कनेक्शन पर अलग लागू होती है।</value></data>
+  <data name="summary.media" xml:space="preserve"><value>प्लेबैक और आगे-पीछे जाना नियंत्रित करें</value></data>
+  <data name="notes.media" xml:space="preserve"><value>media status से प्लेयर जाँचें और media cycle से अगला पिन करें। play और pause की पुष्टि से पहले अनुरोध स्वीकार हो सकता है। seek में 1.5s या 1:30 दें। --require-running के लिए ऐप चलना चाहिए।</value></data>
+  <data name="summary.mute" xml:space="preserve"><value>आउटपुट, इनपुट या दोनों म्यूट करें</value></data>
+  <data name="notes.mute" xml:space="preserve"><value>मोड न देने पर स्थिति पलट जाती है। --json परिणाम दिखाता है। डिफ़ॉल्ट रूप से mute output चुनी गई आउटपुट भूमिकाओं पर और mute input सभी डिफ़ॉल्ट इनपुट पर लागू होता है। अलग-अलग स्थितियाँ होने पर पहला टॉगल सबको म्यूट करता है। mute deafen के लिए डेस्कटॉप ऐप चालू होना चाहिए। यह सभी डिफ़ॉल्ट डिवाइस म्यूट करता है और केवल अपने बदलाव वापस लेता है।</value></data>
+  <data name="requireRunning" xml:space="preserve"><value>कमांड केवल तभी चलाने के लिए जब डेस्कटॉप ऐप चल रहा हो, अंत में --require-running जोड़ें।</value></data>
+  <data name="summary.listen" xml:space="preserve"><value>इनपुट मॉनिटरिंग नियंत्रित करें</value></data>
+  <data name="notes.listen" xml:space="preserve"><value>on, off या toggle चुनें। इनपुट मॉनिटरिंग की स्थिति बिना बदले जाँचने के लिए status का उपयोग करें।</value></data>
+  <data name="summary.volume" xml:space="preserve"><value>वॉल्यूम जाँचें या बदलें</value></data>
+  <data name="notes.volume" xml:space="preserve"><value>output मुख्य आउटपुट और input मुख्य इनपुट चुनता है। दूसरा डिवाइस चुनने के लिए --device या --device-id का इस्तेमाल करें। set के लिए 0 से 100 और adjust के लिए -100 से 100 प्रतिशत अंक दें। डिवाइस की सीमा लागू होती है। set 0 म्यूट करता है, adjust 0 कुछ नहीं बदलता।</value></data>
+  <data name="summary.audio" xml:space="preserve"><value>ऑडियो की स्थिति समझें</value></data>
+  <data name="notes.audio" xml:space="preserve"><value>ऑडियो बदले बिना सुरक्षा उपाय और सक्रिय रूटीन दिखाता है।</value></data>
+  <data name="summary.mix" xml:space="preserve"><value>मिक्स संतुलन बदलें</value></data>
+  <data name="notes.mix" xml:space="preserve"><value>-100 (बाएँ) से 100 (दाएँ) तक पूर्णांक दें। reset बीच में वापस लाता है।</value></data>
+  <data name="summary.target" xml:space="preserve"><value>आउटपुट, इनपुट या ऐप की आवाज़ नियंत्रित करें</value></data>
+  <data name="notes.target" xml:space="preserve"><value>मुख्य आउटपुट के लिए output और मुख्य इनपुट के लिए input चुनें। अन्य विकल्प हैं foreground, एक्ज़ीक्यूटेबल का पूरा पथ या पैकेज किए गए ऐप की आईडी। output और input के साथ adjust से स्तर ±0.1 से ±100 प्रतिशत अंक तक बदलता है (दशमलव के बाद अधिकतम एक अंक)। म्यूट की स्थिति नहीं बदलती। target mute output सिर्फ़ मुख्य आउटपुट और target mute input सिर्फ़ मुख्य इनपुट पर लागू होता है। तय किए गए दायरे के लिए mute output या mute input का इस्तेमाल करें।</value></data>
+  <data name="summary.open" xml:space="preserve"><value>AudioPilot पैनल खोलें</value></data>
+  <data name="summary.app" xml:space="preserve"><value>ऐप सत्र और ऑडियो रूट जाँचें</value></data>
+  <data name="notes.app" xml:space="preserve"><value>कई मिलान हों तो --pid दें। list --input सिर्फ़ पढ़ता है। group के लिए ऐप चलना चाहिए। route clear उस ऐप के लिए Windows का डिफ़ॉल्ट डिवाइस बहाल करता है। सहेजा रूट तुरंत लागू न भी हो। कोड 3 पर दोबारा कोशिश से पहले स्थिति जाँचें।</value></data>
+  <data name="summary.routine" xml:space="preserve"><value>रूटीन जाँचें, चलाएँ या रोकें</value></data>
+  <data name="notes.routine" xml:space="preserve"><value>pause मौजूदा सत्र में ऑटोमेशन को 1–1440 मिनट या resume तक रोकता है। check --all ऑडियो नहीं बदलता। कोड: 0 तैयार, 3 अधूरी जाँच, 5 अवरुद्ध। --replace के बिना import रूटीन मिलाता है।</value></data>
+  <data name="summary.config" xml:space="preserve"><value>सेटिंग जाँचें या सहेजें</value></data>
+  <data name="notes.config" xml:space="preserve"><value>import डिफ़ॉल्ट रूप से सेटिंग मिलाता है। --replace से पहले --dry-run आज़माएँ। validate --file जुड़े डिवाइस नहीं जाँचता। --redact सिर्फ़ get या set से मिला मान छिपाता है।</value></data>
+  <data name="summary.runtime" xml:space="preserve"><value>अस्थायी सेटिंग प्रबंधित करें</value></data>
+  <data name="notes.runtime" xml:space="preserve"><value>set और reset के लिए ऐप चलना चाहिए। बदलाव ऐप बंद करने तक रहते हैं। सहेजने के लिए config set चलाएँ।</value></data>
+  <data name="summary.network" xml:space="preserve"><value>रूटीन के लिए नेटवर्क खोजें</value></data>
+  <data name="notes.network" xml:space="preserve"><value>नाम से स्थान पता चल सकता है। साझा करने से पहले --redact लगाएँ।</value></data>
+  <data name="summary.devices" xml:space="preserve"><value>इनपुट, आउटपुट और MIDI डिवाइस खोजें</value></data>
+  <data name="notes.devices" xml:space="preserve"><value>find नाम या आईडी के अंश में बड़े और छोटे अक्षरों का भेद किए बिना खोजता है। list midi पोर्ट नहीं खोलता।</value></data>
+  <data name="summary.references" xml:space="preserve"><value>गायब डिवाइस और ऐप के संदर्भ खोजें</value></data>
+  <data name="notes.references" xml:space="preserve"><value>सेटिंग नहीं बदलती। कोड 5 का अर्थ है समीक्षा ज़रूरी है, 3 का अर्थ है स्कैन अधूरा है।</value></data>
+  <data name="summary.fallback" xml:space="preserve"><value>वैकल्पिक डिवाइस पर अपने आप स्विच होना जाँचें</value></data>
+  <data name="notes.fallback" xml:space="preserve"><value>ऐप बंद हो तो केवल सहेजा गया नियम दिखता है।</value></data>
+  <data name="summary.cycle" xml:space="preserve"><value>स्विच करने का क्रम देखें या बदलें</value></data>
+  <data name="notes.cycle" xml:space="preserve"><value>reorder में हर आईडी एक ही बार दें। सीमा और संतुलन सक्रिय आउटपुट पर तुरंत लागू होते हैं।</value></data>
+  <data name="summary.switch" xml:space="preserve"><value>आउटपुट या इनपुट बदलें</value></data>
+  <data name="notes.switch" xml:space="preserve"><value>डिवाइस न चुनने पर तय क्रम लागू होता है। एक जैसे नामों के लिए --device-id दें। --reverse के साथ डिवाइस नहीं चुन सकते। --dry-run से पूर्वावलोकन देखें। म्यूट विकल्प सिर्फ़ आउटपुट बदलने पर लागू होते हैं।</value></data>
+  <data name="summary.watch" xml:space="preserve"><value>ऑडियो, रूटीन, आगे-पीछे जाने के अंतराल और मिक्स संतुलन में बदलाव देखें</value></data>
+  <data name="notes.watch" xml:space="preserve"><value>पहली पंक्ति में पूरी स्थिति (snapshot) दिखती है। --events से चुनें कि किन बदलावों पर पूरी स्थिति फिर से दिखाई जाए। --redact डिवाइस के नाम और रूटीन आईडी छिपाता है। रोकने के लिए Ctrl+C दबाएँ।</value></data>
+  <data name="summary.wait" xml:space="preserve"><value>डिवाइस उपलब्ध होने तक प्रतीक्षा करें</value></data>
+  <data name="notes.wait" xml:space="preserve"><value>--input या --output चुनें। कोई विकल्प न देने पर दोनों प्रकार मान्य हैं।</value></data>
+  <data name="summary.startup" xml:space="preserve"><value>Windows के साथ शुरू होना सेट करें</value></data>
+  <data name="notes.startup" xml:space="preserve"><value>startup open के लिए ऐप चलना चाहिए।</value></data>
+  <data name="key.language" xml:space="preserve"><value>ऐप और इंटरैक्टिव CLI की भाषा। System से Windows की भाषा अपनाएँ।</value></data>
+  <data name="key.midi-included-ports" xml:space="preserve"><value>मेल खाने वाले MIDI इनपुट पोर्ट खोलें। खाली छोड़ने पर बाहर रखे गए पोर्ट छोड़कर सभी खुलेंगे।</value></data>
+  <data name="key.midi-excluded-ports" xml:space="preserve"><value>सूची में शामिल होने पर भी इन MIDI पोर्ट को अनदेखा करें।</value></data>
+  <data name="key.midi-volume-controls" xml:space="preserve"><value>MIDI वॉल्यूम मैपिंग। हटाने के लिए [] का उपयोग करें।</value></data>
+  <data name="key.listen-monitor-output-device-stable-id" xml:space="preserve"><value>मॉनिटरिंग आउटपुट की स्थायी ID। अक्षरों का केस और स्पेस बनाए रखें।</value></data>
+  <data name="key.process-monitor-fallback-interval-ms" xml:space="preserve"><value>इवेंट न मिलने पर जाँच का अंतराल। छोटे प्रोसेस छूट सकते हैं।</value></data>
+  <data name="key.auto-save-debounce-ms" xml:space="preserve"><value>आखिरी बदलाव के बाद सेव करने से पहले का समय।</value></data>
+  <data name="key.output-switch-debounce-ms" xml:space="preserve"><value>आउटपुट बदलने के अनुरोधों को मिलाने का समय।</value></data>
+  <data name="key.input-switch-debounce-ms" xml:space="preserve"><value>इनपुट बदलने के अनुरोधों को मिलाने का समय।</value></data>
+  <data name="key.switch-retry-delay-ms" xml:space="preserve"><value>बदलाव की पुष्टि न होने पर दोबारा कोशिश करने से पहले का समय।</value></data>
+  <data name="key.switch-retry-max-delay-ms" xml:space="preserve"><value>बदलाव में COM त्रुटि के बाद का प्रतीक्षा समय।</value></data>
+  <data name="key.switch-max-retries" xml:space="preserve"><value>पहली कोशिश सहित बदलाव के प्रयासों की संख्या।</value></data>
+  <data name="key.bluetooth-reconnect-max-attempts" xml:space="preserve"><value>हर Bluetooth डिवाइस के लिए प्रयासों की संख्या।</value></data>
+  <data name="key.bluetooth-reconnect-attempt-timeout-ms" xml:space="preserve"><value>ऑडियो डिवाइस की प्रतीक्षा के अलावा हर प्रयास का समय।</value></data>
+  <data name="key.bluetooth-reconnect-cooldown-ms" xml:space="preserve"><value>एक ही डिवाइस पर प्रयासों के बीच न्यूनतम समय।</value></data>
+  <data name="key.bluetooth-reconnect-only-likely" xml:space="preserve"><value>सिर्फ़ संभावित Bluetooth डिवाइस से फिर कनेक्ट करें।</value></data>
+  <data name="key.bluetooth-reconnect-success-stabilize-window-ms" xml:space="preserve"><value>फिर से जुड़ने पर ऑडियो डिवाइस की प्रतीक्षा की अधिकतम अवधि।</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-recheck-delay-ms" xml:space="preserve"><value>प्रयास के बाद जाँच में देरी।</value></data>
+  <data name="key.bluetooth-reconnect-post-attempt-quick-recheck-delay-ms" xml:space="preserve"><value>तेज़ जाँच से पहले का समय।</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-initial-interval-ms" xml:space="preserve"><value>शुरुआती जाँच का अंतराल।</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-mid-interval-ms" xml:space="preserve"><value>बीच की जाँच का अंतराल।</value></data>
+  <data name="key.bluetooth-reconnect-success-recheck-interval-ms" xml:space="preserve"><value>बाद की या टाली गई जाँच का अंतराल।</value></data>
+  <data name="key.bluetooth-reconnect-success-observed-recheck-interval-ms" xml:space="preserve"><value>कनेक्शन मिलने के बाद जाँच का अंतराल।</value></data>
+  <data name="key.bluetooth-reconnect-success-active-stable-ms" xml:space="preserve"><value>लगातार सक्रिय रहने की ज़रूरी अवधि।</value></data>
+  <data name="key.bluetooth-reconnect-success-timeout-grace-ms" xml:space="preserve"><value>समय सीमा पूरी होने पर अतिरिक्त समय।</value></data>
+  <data name="key.bluetooth-reconnect-deferred-auto-switch-window-ms" xml:space="preserve"><value>देर से बदलाव के लिए निगरानी की अवधि।</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-threshold" xml:space="preserve"><value>प्रयास रोकने से पहले टाइम आउट की संख्या।</value></data>
+  <data name="key.bluetooth-reconnect-timeout-circuit-open-ms" xml:space="preserve"><value>प्रयास रोकने की अवधि।</value></data>
+  <data name="key.hotplug-refresh-debounce-ms" xml:space="preserve"><value>डिवाइस की सूचनाएँ मिलाने का समय।</value></data>
+  <data name="key.hotplug-refresh-fast-path-debounce-ms" xml:space="preserve"><value>विंडो छिपी होने पर या पहली सूचना पर थोड़ी देरी।</value></data>
+  <data name="key.hotplug-connected-overlay-suppress-ms" xml:space="preserve"><value>बदलाव के बाद कनेक्शन की दोहराई गई सूचनाएँ छिपाएँ। 0 पर वे दिखेंगी।</value></data>
+  <data name="key.mixer-session-refresh-debounce-ms" xml:space="preserve"><value>सेशन के अपडेट मिलाने का समय।</value></data>
+  <data name="key.show-window-mixer-refresh-debounce-ms" xml:space="preserve"><value>विंडो दिखने पर मिक्सर अपडेट में देरी।</value></data>
+  <data name="key.visible-mixer-activation-refresh-debounce-ms" xml:space="preserve"><value>दिख रहे मिक्सर को सक्रिय करने पर अपडेट में देरी।</value></data>
+  <data name="key.mixer-snapshot-cache-interactive-ms" xml:space="preserve"><value>इंटरैक्टिव कैश की अवधि। 0 पर दोबारा उपयोग बंद है।</value></data>
+  <data name="key.mixer-snapshot-cache-background-ms" xml:space="preserve"><value>बैकग्राउंड कैश की अवधि।</value></data>
+  <data name="key.mixer-diagnostics-summary-window-seconds" xml:space="preserve"><value>मिक्सर डायग्नोस्टिक सारांश की अवधि।</value></data>
+  <data name="key.mixer-cache-window-diagnostics-log-every-n-refreshes" xml:space="preserve"><value>कैश लॉग प्रविष्टियों के बीच अपडेट की संख्या।</value></data>
+  <data name="key.resume-hotkey-retry-delay-ms" xml:space="preserve"><value>स्लीप से लौटने पर शॉर्टकट फिर रजिस्टर करने से पहले का समय।</value></data>
+  <data name="key.media-overlay-browser-same-source-playing-near-start-window-seconds" xml:space="preserve"><value>उसी ब्राउज़र में प्लेबैक को नया मानने की समय सीमा।</value></data>
+  <data name="key.media-overlay-same-source-paused-candidate-near-start-window-seconds" xml:space="preserve"><value>उसी ऐप के रोके गए सेशन को नया मानने की समय सीमा।</value></data>
+  <data name="key.media-overlay-ambiguous-same-source-near-start-window-seconds" xml:space="preserve"><value>उसी ऐप के अस्पष्ट सेशन को नया मानने की समय सीमा।</value></data>
+  <data name="key.media-overlay-browser-pending-convergence-position-bucket-seconds" xml:space="preserve"><value>ब्राउज़र की अलग-अलग प्लेबैक स्थितियों को समूह में रखने का अंतराल।</value></data>
+  <data name="key.media-overlay-same-source-metadata-fallback-max-position-delta-seconds" xml:space="preserve"><value>मेटाडेटा के दोबारा उपयोग के लिए स्थिति का अधिकतम अंतर।</value></data>
+  <data name="key.media-overlay-preferred-source-single-candidate-trace-throttle-ms" xml:space="preserve"><value>एक पसंदीदा स्रोत होने पर ट्रेस का न्यूनतम अंतराल। 0 पर कोई सीमा नहीं।</value></data>
+  <data name="key.media-overlay-telemetry-flush-every-events" xml:space="preserve"><value>मीडिया सारांशों के बीच इवेंट की संख्या।</value></data>
+  <data name="key.media-overlay-telemetry-flush-interval-seconds" xml:space="preserve"><value>इवेंट पर जाँचा जाने वाला सारांश अंतराल।</value></data>
+  <data name="key.media-overlay-state-trim-command-cadence" xml:space="preserve"><value>पुरानी स्थिति की सफ़ाई के बीच कमांड की संख्या।</value></data>
+  <data name="key.media-overlay-state-trim-interval-seconds" xml:space="preserve"><value>कमांड पर जाँचा जाने वाला सफ़ाई अंतराल।</value></data>
+  <data name="key.steam-big-picture-monitor-debounce-ms" xml:space="preserve"><value>Steam Big Picture इवेंट मिलाने का समय।</value></data>
+  <data name="key.steam-big-picture-confirmation-delay-ms" xml:space="preserve"><value>Big Picture बंद होने की पुष्टि से पहले का समय।</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-attempts" xml:space="preserve"><value>पेयर किए गए डिवाइस के कनेक्शन की जाँच की संख्या।</value></data>
+  <data name="key.bluetooth-reconnect-cached-endpoint-probe-delay-ms" xml:space="preserve"><value>पेयरिंग के बाद जाँच का अंतराल।</value></data>
+  <data name="key.range-ports" xml:space="preserve"><value>नाम के हिस्से कॉमा से अलग करें या खाली छोड़ें</value></data>
+  <data name="key.range-mappings" xml:space="preserve"><value>MidiVolumeMapping की JSON ऐरे या []</value></data>
+  <data name="key.persisted" xml:space="preserve"><value>सहेजा गया</value></data>
+  <data name="key.runtime-only" xml:space="preserve"><value>केवल इस सत्र में</value></data>
+  <data name="key.runtime-override" xml:space="preserve"><value>अस्थायी, सहेजने के लिए config का उपयोग करें</value></data>
+  <data name="key.default" xml:space="preserve"><value>डिफ़ॉल्ट</value></data>
+</root>

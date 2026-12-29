@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "تحكّم في الأجهزة ومستوى الصوت وكتمه والروتينات وتشغيل الوسائط باستخدام زر أو مقبض دوّار مع AudioPilot.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "مستوى صوت الإخراج وكتمه",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ضبط مستوى الصوت",
+        "Push": "كتم الصوت أو إلغاء كتمه"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "مستوى صوت الإدخال وكتمه",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ضبط مستوى الصوت",
+        "Push": "كتم الصوت أو إلغاء كتمه"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "كتم الميكروفون وصوت الإخراج"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "تبديل جهاز الإخراج"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "تبديل جهاز الإدخال"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "تشغيل روتين"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "عناصر التحكم في الوسائط"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "صوت التطبيقات",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ضبط مستوى الصوت",
+        "Push": "كتم الصوت أو إلغاء كتمه"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "توازن المزج",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "ضبط توازن المزج",
+        "Push": "إعادة التوازن إلى الوسط"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "فتح AudioPilot"
+  },
+  "Localization": {
+    "Offline": "غير متصل",
+    "Partial": "جزئي",
+    "Deafened": "الكل مكتوم",
+    "Deafen": "كتم الكل",
+    "Pick routine": "اختر روتينًا",
+    "No output": "لا يوجد إخراج",
+    "No input": "لا يوجد إدخال",
+    "Unavailable": "غير متاح",
+    "Muted": "مكتوم",
+    "Input": "الإدخال",
+    "Output": "الإخراج",
+    "Play/pause": "تشغيل/إيقاف",
+    "Play": "تشغيل",
+    "Pause": "إيقاف مؤقت",
+    "Next": "التالي",
+    "Previous": "السابق",
+    "Forward": "تقديم",
+    "Back": "ترجيع",
+    "Seek step": "مدة التخطي",
+    "Cycle": "تبديل",
+    "Unpin": "فك التثبيت",
+    "Mix balance": "توازن المزج",
+    "Toggle mute": "تبديل الكتم",
+    "Vol +": "رفع الصوت",
+    "Vol −": "خفض الصوت",
+    "Mute": "كتم",
+    "Unmute": "إلغاء الكتم",
+    "Left": "يسار",
+    "Right": "يمين",
+    "Center": "الوسط",
+    "App": "تطبيق",
+    "Group": "مجموعة",
+    "Focused app": "تطبيق نشط",
+    "Quick Mixer": "المازج السريع",
+    "Devices": "الأجهزة",
+    "Now playing": "قيد التشغيل",
+    "Routines": "الروتينات",
+    "Routing": "التوجيه",
+    "Settings": "الإعدادات"
+  }
+}

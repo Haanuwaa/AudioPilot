@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "キーやダイヤルで AudioPilot のデバイス、音量、ミュート、ルーチン、メディアを操作します。",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "出力音量とミュート",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "音量を調整",
+        "Push": "ミュートを切り替え"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "入力音量とミュート",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "音量を調整",
+        "Push": "ミュートを切り替え"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "出力とマイクをミュート"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "出力を切り替え"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "入力を切り替え"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "ルーチンを実行"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "メディア操作"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "アプリの音量",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "音量を調整",
+        "Push": "ミュートを切り替え"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "ミックスバランス",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "バランスを調整",
+        "Push": "バランスをリセット"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "AudioPilot を開く"
+  },
+  "Localization": {
+    "Offline": "オフライン",
+    "Partial": "一部のみ",
+    "Deafened": "両方ミュート",
+    "Deafen": "両方ミュート",
+    "Pick routine": "ルーチン選択",
+    "No output": "出力なし",
+    "No input": "入力なし",
+    "Unavailable": "利用不可",
+    "Muted": "ミュート中",
+    "Input": "入力",
+    "Output": "出力",
+    "Play/pause": "再生/一時停止",
+    "Play": "再生",
+    "Pause": "一時停止",
+    "Next": "次の曲",
+    "Previous": "前の曲",
+    "Forward": "早送り",
+    "Back": "巻き戻し",
+    "Seek step": "シーク幅",
+    "Cycle": "切り替え",
+    "Unpin": "固定解除",
+    "Mix balance": "バランス",
+    "Toggle mute": "ミュート切替",
+    "Vol +": "音量＋",
+    "Vol −": "音量−",
+    "Mute": "ミュート",
+    "Unmute": "ミュート解除",
+    "Left": "左へ",
+    "Right": "右へ",
+    "Center": "中央",
+    "App": "アプリ",
+    "Group": "グループ",
+    "Focused app": "前面のアプリ",
+    "Quick Mixer": "ミキサー",
+    "Devices": "デバイス",
+    "Now playing": "再生中",
+    "Routines": "ルーチン",
+    "Routing": "ルーティング",
+    "Settings": "設定"
+  }
+}

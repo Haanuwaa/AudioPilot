@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="id-ID">
+  <!-- WiX UI 7.0.1 has no id-ID catalog. These strings complete WixUI_InstallDir. -->
+  <String Id="WixUIOK" Value="OK" />
+  <String Id="WixUICancel" Value="Batal" />
+  <String Id="BrowseDlgWixUI_Bmp_Up" Value="WixUI_Bmp_Up" />
+  <String Id="BrowseDlgWixUI_Bmp_UpTooltip" Value="Naik satu tingkat" />
+  <String Id="BrowseDlgNewFolder" Value="WixUI_Bmp_New" />
+  <String Id="BrowseDlgNewFolderTooltip" Value="Buat folder baru" />
+  <String Id="BrowseDlgPathLabel" Value="Nama &amp;folder:" />
+  <String Id="BrowseDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="BrowseDlgDescription" Value="Cari folder tujuan" />
+  <String Id="BrowseDlgTitle" Value="{\WixUI_Font_Title}Ubah folder tujuan" />
+  <String Id="BrowseDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="WixUINext" Value="&amp;Berikutnya" />
+  <String Id="WixUIBack" Value="&amp;Kembali" />
+  <String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}Folder tujuan" />
+  <String Id="InstallDirDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="InstallDirDlgFolderLabel" Value="Instal [ProductName] di:" />
+  <String Id="InstallDirDlgChange" Value="&amp;Ubah..." />
+  <String Id="InstallDirDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="WixUINo" Value="&amp;Tidak" />
+  <String Id="WixUIYes" Value="&amp;Ya" />
+  <String Id="CancelDlgText" Value="Yakin ingin membatalkan instalasi [ProductName]?" />
+  <String Id="CancelDlgIcon" Value="WixUI_Ico_Info" />
+  <String Id="CancelDlgIconTooltip" Value="Ikon informasi" />
+  <String Id="CancelDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="VerifyReadyDlgInstall" Value="&amp;Instal" />
+  <String Id="VerifyReadyDlgChange" Value="&amp;Ubah" />
+  <String Id="VerifyReadyDlgRepair" Value="&amp;Perbaiki" />
+  <String Id="VerifyReadyDlgRemove" Value="&amp;Hapus" />
+  <String Id="VerifyReadyDlgUpdate" Value="&amp;Perbarui" />
+  <String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}Siap menginstal [ProductName]" />
+  <String Id="VerifyReadyDlgInstallText" Value="Klik Instal untuk memulai instalasi. Klik Kembali untuk meninjau atau mengubah pengaturan instalasi, atau Batal untuk keluar." />
+  <String Id="VerifyReadyDlgChangeTitle" Value="{\WixUI_Font_Title}Siap mengubah [ProductName]" />
+  <String Id="VerifyReadyDlgChangeText" Value="Klik Ubah untuk menerapkan perubahan. Klik Kembali untuk meninjau atau mengubah pengaturan instalasi, atau Batal untuk keluar." />
+  <String Id="VerifyReadyDlgRepairTitle" Value="{\WixUI_Font_Title}Siap memperbaiki [ProductName]" />
+  <String Id="VerifyReadyDlgRepairText" Value="Klik Perbaiki untuk memperbaiki instalasi [ProductName]. Klik Kembali untuk meninjau atau mengubah pengaturan instalasi, atau Batal untuk keluar." />
+  <String Id="VerifyReadyDlgRemoveTitle" Value="{\WixUI_Font_Title}Siap menghapus [ProductName]" />
+  <String Id="VerifyReadyDlgRemoveText" Value="Klik Hapus untuk menghapus [ProductName] dari komputer. Klik Kembali untuk meninjau atau mengubah pengaturan instalasi, atau Batal untuk keluar." />
+  <String Id="VerifyReadyDlgUpdateTitle" Value="{\WixUI_Font_Title}Siap memperbarui [ProductName]" />
+  <String Id="VerifyReadyDlgUpdateText" Value="Klik Perbarui untuk memperbarui [ProductName] di komputer. Klik Kembali untuk meninjau atau mengubah pengaturan instalasi, atau Batal untuk keluar." />
+  <String Id="VerifyReadyDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="VerifyReadyDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="OutOfRbDiskDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="OutOfRbDiskDlgText" Value="Ruang di volume yang disorot tidak cukup untuk fitur pilihan Anda. Hapus beberapa file di volume tersebut, kurangi fitur yang akan diinstal, atau pilih drive tujuan lain." />
+  <String Id="OutOfRbDiskDlgText2" Value="Anda juga dapat menonaktifkan pemulihan otomatis. Jika instalasi terhenti, penginstal tidak akan dapat mengembalikan komputer ke kondisi awal. Klik Ya jika Anda bersedia menanggung risiko ini." />
+  <String Id="OutOfRbDiskDlgDescription" Value="Ruang disk yang tersedia tidak cukup untuk instalasi ini." />
+  <String Id="OutOfRbDiskDlgTitle" Value="{\WixUI_Font_Title}Ruang disk tidak cukup" />
+  <String Id="OutOfRbDiskDlgVolumeList" Value="{120}{70}{70}{70}{70}" />
+  <String Id="OutOfRbDiskDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="OutOfDiskDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="OutOfDiskDlgText" Value="Ruang di volume yang disorot tidak cukup untuk fitur pilihan Anda. Hapus beberapa file di volume tersebut, kurangi fitur yang akan diinstal, atau pilih drive tujuan lain." />
+  <String Id="OutOfDiskDlgDescription" Value="Ruang disk yang tersedia tidak cukup untuk instalasi ini." />
+  <String Id="OutOfDiskDlgTitle" Value="{\WixUI_Font_Title}Ruang disk tidak cukup" />
+  <String Id="OutOfDiskDlgVolumeList" Value="{120}{70}{70}{70}{70}" />
+  <String Id="OutOfDiskDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="DiskCostDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="DiskCostDlgText" Value="Ruang di volume yang disorot tidak cukup untuk fitur pilihan Anda. Hapus beberapa file di volume tersebut, kurangi fitur yang akan diinstal, atau pilih drive tujuan lain." />
+  <String Id="DiskCostDlgDescription" Value="Ruang disk yang diperlukan untuk menginstal fitur terpilih." />
+  <String Id="DiskCostDlgTitle" Value="{\WixUI_Font_Title}Kebutuhan ruang disk" />
+  <String Id="DiskCostDlgVolumeList" Value="{120}{70}{70}{70}{70}" />
+  <String Id="DiskCostDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="ErrorDlgErrorText" Value="Teks informasi" />
+  <String Id="ErrorDlgErrorIcon" Value="WixUI_Ico_Info" />
+  <String Id="ErrorDlgErrorIconTooltip" Value="Ikon informasi" />
+  <String Id="WixUIIgnore" Value="&amp;Abaikan" />
+  <String Id="WixUIRetry" Value="&amp;Coba lagi" />
+  <String Id="ErrorDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="WixUIFinish" Value="&amp;Selesai" />
+  <String Id="FatalErrorBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="FatalErrorTitle" Value="{\WixUI_Font_Bigger}Instalasi [ProductName] terhenti" />
+  <String Id="FatalErrorDescription1" Value="Instalasi [ProductName] terhenti karena terjadi kesalahan. Sistem Anda tidak berubah. Jalankan kembali penginstal untuk mencoba lagi." />
+  <String Id="FatalErrorDescription2" Value="Klik Selesai untuk menutup penginstal." />
+  <String Id="FatalError_Title" Value="Instalasi [ProductName]" />
+  <String Id="FilesInUseExit" Value="&amp;Keluar" />
+  <String Id="FilesInUseBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="FilesInUseText" Value="Aplikasi berikut menggunakan file yang perlu diperbarui. Tutup aplikasi tersebut, lalu klik &amp;Coba lagi untuk melanjutkan instalasi atau Keluar untuk menutup penginstal." />
+  <String Id="FilesInUseDescription" Value="Beberapa file yang perlu diperbarui sedang digunakan." />
+  <String Id="FilesInUseTitle" Value="{\WixUI_Font_Title}File sedang digunakan" />
+  <String Id="FilesInUse_Title" Value="Instalasi [ProductName]" />
+  <String Id="MsiRMFilesInUseUseRM" Value="&amp;Tutup aplikasi dan coba jalankan kembali." />
+  <String Id="MsiRMFilesInUseDontUseRM" Value="&amp;Jangan tutup aplikasi. Komputer perlu dimulai ulang." />
+  <String Id="MsiRMFilesInUseBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="MsiRMFilesInUseText" Value="Aplikasi berikut menggunakan file yang perlu diperbarui. Anda dapat mengizinkan penginstal menutup dan mencoba menjalankan kembali aplikasi tersebut, atau memulai ulang komputer nanti." />
+  <String Id="MsiRMFilesInUseDescription" Value="Beberapa file yang perlu diperbarui sedang digunakan." />
+  <String Id="MsiRMFilesInUseTitle" Value="{\WixUI_Font_Title}File sedang digunakan" />
+  <String Id="MsiRMFilesInUse_Title" Value="Instalasi [ProductName]" />
+  <String Id="PrepareDlgBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="PrepareDlgDescription" Value="Tunggu selagi penginstal menyiapkan proses instalasi." />
+  <String Id="PrepareDlgTitle" Value="{\WixUI_Font_Bigger}Selamat datang di penginstal [ProductName]" />
+  <String Id="PrepareDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="ProgressDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="ProgressDlgTextInstalling" Value="Tunggu selagi [ProductName] diinstal." />
+  <String Id="ProgressDlgTitleInstalling" Value="{\WixUI_Font_Title}Menginstal [ProductName]" />
+  <String Id="ProgressDlgTextChanging" Value="Tunggu selagi instalasi [ProductName] diubah." />
+  <String Id="ProgressDlgTitleChanging" Value="{\WixUI_Font_Title}Mengubah [ProductName]" />
+  <String Id="ProgressDlgTextRepairing" Value="Tunggu selagi instalasi [ProductName] diperbaiki." />
+  <String Id="ProgressDlgTitleRepairing" Value="{\WixUI_Font_Title}Memperbaiki [ProductName]" />
+  <String Id="ProgressDlgTextRemoving" Value="Tunggu selagi [ProductName] dihapus." />
+  <String Id="ProgressDlgTitleRemoving" Value="{\WixUI_Font_Title}Menghapus [ProductName]" />
+  <String Id="ProgressDlgTextUpdating" Value="Tunggu selagi [ProductName] diperbarui." />
+  <String Id="ProgressDlgTitleUpdating" Value="{\WixUI_Font_Title}Memperbarui [ProductName]" />
+  <String Id="ProgressDlgProgressBar" Value="Progres instalasi" />
+  <String Id="ProgressDlgStatusLabel" Value="Status:" />
+  <String Id="ProgressDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="ResumeDlgInstall" Value="&amp;Instal" />
+  <String Id="ResumeDlgBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="ResumeDlgDescription" Value="Penginstal akan menyelesaikan instalasi [ProductName] di komputer Anda. Klik Instal untuk melanjutkan atau Batal untuk keluar." />
+  <String Id="ResumeDlgTitle" Value="{\WixUI_Font_Bigger}Melanjutkan instalasi [ProductName]" />
+  <String Id="ResumeDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="WaitForCostingDlgText" Value="Tunggu selagi penginstal menghitung kebutuhan ruang disk." />
+  <String Id="WaitForCostingDlgIcon" Value="WixUI_Ico_Exclam" />
+  <String Id="WaitForCostingDlgIconTooltip" Value="Ikon peringatan" />
+  <String Id="WaitForCostingDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="UserExitBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}Instalasi [ProductName] dibatalkan" />
+  <String Id="UserExitDescription1" Value="Instalasi [ProductName] terhenti. Sistem Anda tidak berubah. Jalankan kembali penginstal untuk mencoba lagi." />
+  <String Id="UserExitDescription2" Value="Klik Selesai untuk menutup penginstal." />
+  <String Id="UserExit_Title" Value="Instalasi [ProductName]" />
+  <String Id="ExitDialogBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="ExitDialogDescription" Value="Klik Selesai untuk menutup penginstal." />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Instalasi [ProductName] selesai" />
+  <String Id="ExitDialog_Title" Value="Instalasi [ProductName]" />
+  <String Id="WelcomeDlgBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="WelcomeDlgDescription" Value="[ProductName] akan diinstal di komputer Anda. Klik Berikutnya untuk melanjutkan atau Batal untuk keluar." />
+  <String Id="WelcomeUpdateDlgDescriptionUpdate" Value="[ProductName] akan diperbarui di komputer Anda. Klik Berikutnya untuk melanjutkan atau Batal untuk keluar." />
+  <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Selamat datang di penginstal [ProductName]" />
+  <String Id="WelcomeDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="LicenseAgreementDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="LicenseAgreementDlgDescription" Value="Baca perjanjian lisensi berikut dengan cermat." />
+  <String Id="LicenseAgreementDlgTitle" Value="{\WixUI_Font_Title}Perjanjian lisensi pengguna akhir" />
+  <String Id="LicenseAgreementDlgLicenseAcceptedCheckBox" Value="Saya &amp;menyetujui ketentuan dalam perjanjian lisensi" />
+  <String Id="WixUIPrint" Value="&amp;Cetak" />
+  <String Id="LicenseAgreementDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="MaintenanceTypeDlgChangeButton" Value="&amp;Ubah" />
+  <String Id="MaintenanceTypeDlgChangeButtonTooltip" Value="Ubah instalasi" />
+  <String Id="MaintenanceTypeDlgChangeText" Value="Ubah cara fitur diinstal." />
+  <String Id="MaintenanceTypeDlgChangeDisabledText" Value="[ProductName] tidak memiliki fitur yang dapat dipilih secara terpisah." />
+  <String Id="MaintenanceTypeDlgRepairButton" Value="&amp;Perbaiki" />
+  <String Id="MaintenanceTypeDlgRepairButtonTooltip" Value="Perbaiki instalasi" />
+  <String Id="MaintenanceTypeDlgRepairText" Value="Perbaiki instalasi terakhir dengan memulihkan file, pintasan, dan entri registri yang hilang atau rusak." />
+  <String Id="MaintenanceTypeDlgRepairDisabledText" Value="[ProductName] tidak dapat diperbaiki." />
+  <String Id="MaintenanceTypeDlgRemoveButton" Value="&amp;Hapus" />
+  <String Id="MaintenanceTypeDlgRemoveButtonTooltip" Value="Hapus instalasi" />
+  <String Id="MaintenanceTypeDlgRemoveText" Value="Hapus [ProductName] dari komputer Anda." />
+  <String Id="MaintenanceTypeDlgRemoveDisabledText" Value="[ProductName] tidak dapat dihapus." />
+  <String Id="MaintenanceTypeDlgBannerBitmap" Value="WixUI_Bmp_Banner" />
+  <String Id="MaintenanceTypeDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="MaintenanceWelcomeDlgBitmap" Value="WixUI_Bmp_Dialog" />
+  <String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Pemeliharaan [ProductName]" />
+  <String Id="MaintenanceWelcomeDlg_Title" Value="Instalasi [ProductName]" />
+  <String Id="UITextbytes" Value="bita" />
+  <String Id="UITextGB" Value="GB" />
+  <String Id="UITextKB" Value="KB" />
+  <String Id="UITextMB" Value="MB" />
+  <String Id="UITextMenuAbsent" Value="Seluruh fitur tidak akan tersedia" />
+  <String Id="UITextMenuAdvertise" Value="Fitur akan diinstal saat diperlukan" />
+  <String Id="UITextMenuAllCD" Value="Seluruh fitur akan dijalankan dari CD" />
+  <String Id="UITextMenuAllLocal" Value="Seluruh fitur akan diinstal di disk lokal" />
+  <String Id="UITextMenuAllNetwork" Value="Seluruh fitur akan dijalankan dari jaringan" />
+  <String Id="UITextMenuCD" Value="Akan dijalankan dari CD" />
+  <String Id="UITextMenuLocal" Value="Akan diinstal di disk lokal" />
+  <String Id="UITextMenuNetwork" Value="Akan dijalankan dari jaringan" />
+  <String Id="UITextNewFolder" Value="Folder|Folder Baru" />
+  <String Id="UITextScriptInProgress" Value="Mengumpulkan informasi yang diperlukan..." />
+  <String Id="UITextSelAbsentAbsent" Value="Fitur ini tetap tidak diinstal" />
+  <String Id="UITextSelAbsentAdvertise" Value="Fitur ini akan diinstal saat diperlukan" />
+  <String Id="UITextSelAbsentCD" Value="Fitur ini akan dijalankan dari CD" />
+  <String Id="UITextSelAbsentLocal" Value="Fitur ini akan diinstal di disk lokal" />
+  <String Id="UITextSelAbsentNetwork" Value="Fitur ini akan dijalankan dari jaringan" />
+  <String Id="UITextSelAdvertiseAbsent" Value="Fitur ini tidak akan tersedia lagi" />
+  <String Id="UITextSelAdvertiseAdvertise" Value="Akan diinstal saat diperlukan" />
+  <String Id="UITextSelAdvertiseCD" Value="Fitur ini akan dijalankan dari CD" />
+  <String Id="UITextSelAdvertiseLocal" Value="Fitur ini akan diinstal di disk lokal" />
+  <String Id="UITextSelAdvertiseNetwork" Value="Fitur ini akan dijalankan dari jaringan" />
+  <String Id="UITextSelCDAbsent" Value="Fitur ini akan dihapus sepenuhnya dan tidak dapat dijalankan lagi dari CD" />
+  <String Id="UITextSelCDAdvertise" Value="Fitur ini akan diinstal saat diperlukan dan tidak lagi dijalankan dari CD" />
+  <String Id="UITextSelCDCD" Value="Fitur ini tetap dijalankan dari CD" />
+  <String Id="UITextSelCDLocal" Value="Fitur ini akan diinstal di disk lokal dan tidak lagi dijalankan dari CD" />
+  <String Id="UITextSelChildCostNeg" Value="Fitur ini mengosongkan ruang disk sebesar [1]." />
+  <String Id="UITextSelChildCostPos" Value="Fitur ini memerlukan ruang disk sebesar [1]." />
+  <String Id="UITextSelCostPending" Value="Menghitung kebutuhan ruang untuk fitur ini..." />
+  <String Id="UITextSelLocalAbsent" Value="Fitur ini akan dihapus sepenuhnya" />
+  <String Id="UITextSelLocalAdvertise" Value="Fitur ini akan dihapus dari disk lokal dan diinstal saat diperlukan" />
+  <String Id="UITextSelLocalCD" Value="Fitur ini akan dihapus dari disk lokal tetapi tetap dapat dijalankan dari CD" />
+  <String Id="UITextSelLocalLocal" Value="Fitur ini tetap terinstal di disk lokal" />
+  <String Id="UITextSelLocalNetwork" Value="Fitur ini akan dihapus dari disk lokal tetapi tetap dapat dijalankan dari jaringan" />
+  <String Id="UITextSelNetworkAbsent" Value="Fitur ini akan dihapus sepenuhnya dan tidak dapat dijalankan lagi dari jaringan" />
+  <String Id="UITextSelNetworkAdvertise" Value="Fitur ini akan diinstal saat diperlukan dan tidak lagi dijalankan dari jaringan" />
+  <String Id="UITextSelNetworkLocal" Value="Fitur ini akan diinstal di disk lokal dan tidak lagi dijalankan dari jaringan" />
+  <String Id="UITextSelNetworkNetwork" Value="Fitur ini tetap dijalankan dari jaringan" />
+  <String Id="UITextSelParentCostNegNeg" Value="Fitur ini mengosongkan ruang disk sebesar [1]. Dari [3] subfitur, [2] dipilih. Subfitur ini mengosongkan ruang disk sebesar [4]." />
+  <String Id="UITextSelParentCostNegPos" Value="Fitur ini mengosongkan ruang disk sebesar [1]. Dari [3] subfitur, [2] dipilih. Subfitur ini memerlukan ruang disk sebesar [4]." />
+  <String Id="UITextSelParentCostPosNeg" Value="Fitur ini memerlukan ruang disk sebesar [1]. Dari [3] subfitur, [2] dipilih. Subfitur ini mengosongkan ruang disk sebesar [4]." />
+  <String Id="UITextSelParentCostPosPos" Value="Fitur ini memerlukan ruang disk sebesar [1]. Dari [3] subfitur, [2] dipilih. Subfitur ini memerlukan ruang disk sebesar [4]." />
+  <String Id="UITextTimeRemaining" Value="Sisa waktu:{ [1] menit}{ [2] detik}" />
+  <String Id="UITextVolumeCostAvailable" Value="Tersedia" />
+  <String Id="UITextVolumeCostDifference" Value="Selisih" />
+  <String Id="UITextVolumeCostRequired" Value="Diperlukan" />
+  <String Id="UITextVolumeCostSize" Value="Ukuran disk" />
+  <String Id="UITextVolumeCostVolume" Value="Volume" />
+</WixLocalization>

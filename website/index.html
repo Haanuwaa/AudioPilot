@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="@@LOCALE@@" dir="@@DIR@@">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="@@t.shortSummary@@"
+    />
+    <meta name="theme-color" content="#121315" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AudioPilot" />
+    <meta
+      property="og:title"
+      content="@@t.audiopilotForWindows@@"
+    />
+    <meta
+      property="og:description"
+      content="@@t.shortSummary@@"
+    />
+    <meta property="og:url" content="@@CANONICAL@@" />
+    <meta
+      property="og:image"
+      content="https://haanuwaa.github.io/AudioPilot/assets/@@GALLERY_PREFIX@@og-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="@@t.socialAlt@@"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="@@t.audiopilotForWindows@@"
+    />
+    <meta
+      name="twitter:description"
+      content="@@t.shortSummary@@"
+    />
+    <meta
+      name="twitter:image"
+      content="https://haanuwaa.github.io/AudioPilot/assets/@@GALLERY_PREFIX@@og-card.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="@@t.socialAlt@@"
+    />
+    @@ALTERNATES@@
+    <link rel="canonical" href="@@CANONICAL@@" />
+    <link rel="icon" href="@@ROOT@@assets/audiopilot.svg" type="image/svg+xml" />
+    <link rel="icon" href="@@ROOT@@assets/audiopilot.png" type="image/png" sizes="1024x1024" />
+    <link rel="apple-touch-icon" href="@@ROOT@@assets/audiopilot.png" />
+    <link rel="stylesheet" href="@@ROOT@@styles.css?v=@@STYLE_VERSION@@" />
+    <title>@@t.audiopilotForWindows@@</title>
+    <script id="site-copy" type="application/json">@@CLIENT_JSON@@</script>
+    <script id="release-data" type="application/json">
+      @@DOWNLOADS_JSON@@
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AudioPilot",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10 (build 19041+), Windows 11",
+        "softwareVersion": "@@VERSION@@",
+        "license": "https://github.com/Haanuwaa/AudioPilot/blob/main/LICENSE",
+        "url": "@@CANONICAL@@",
+        "downloadUrl": "@@INSTALLER_URL@@",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "inLanguage": @@LANGUAGES_JSON@@,
+        "description": @@SUMMARY_JSON@@
+      }
+    </script>
+    <script src="@@ROOT@@site.js?v=@@SCRIPT_VERSION@@" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">@@t.skipToContent@@</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#" aria-label="@@t.audiopilotHome@@">
+          <img src="@@ROOT@@assets/audiopilot.svg" width="32" height="32" alt="" />
+          <span class="brand-name">AudioPilot</span>
+        </a>
+        <nav class="site-nav" aria-label="@@t.mainNavigation@@">
+          <a href="#features">@@t.features@@</a>
+          <a href="#cli">CLI</a>
+          <a href="#download">@@t.download@@</a>
+          <a href="#faq">@@t.faq@@</a>
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+            class="nav-external"
+          >
+            @@t.userGuide@@
+            <svg
+              class="icon-xs"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a href="https://github.com/Haanuwaa/AudioPilot" class="nav-external">
+            GitHub
+            <svg
+              class="icon-xs"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </nav>
+        <div class="header-actions">
+          @@LANGUAGE_MENU@@
+          <button
+            type="button"
+            class="theme-toggle"
+            id="site-theme-toggle"
+            aria-label="@@t.switchToLightTheme@@"
+            title="@@t.switchToLightTheme@@"
+            data-enhanced
+            hidden
+          >
+            <svg
+              class="icon-theme icon-sun"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="10"
+                cy="10"
+                r="3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M10 2.5V4.2M10 15.8V17.5M2.5 10H4.2M15.8 10H17.5M4.7 4.7L5.9 5.9M14.1 14.1L15.3 15.3M15.3 4.7L14.1 5.9M5.9 14.1L4.7 15.3"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="icon-theme icon-moon"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M16.5 11.9A6.75 6.75 0 0 1 8.1 3.5a6.75 6.75 0 1 0 8.4 8.4Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <a class="button primary button-sm" href="#download">@@t.download@@</a>
+          <details class="mobile-nav" name="navigation">
+            <summary aria-label="@@t.navigationMenu@@">
+              <svg
+                class="icon-sm"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 4.25H13.5M2.5 8H13.5M2.5 11.75H13.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>@@t.menu@@</span>
+            </summary>
+            <nav class="mobile-nav-panel" aria-label="@@t.mobileNavigation@@">
+              <a href="#features">@@t.features@@</a>
+              <a href="#cli">CLI</a>
+              <a href="#download">@@t.download@@</a>
+              <a href="#faq">@@t.faq@@</a>
+              <a
+                href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+              >
+                @@t.userGuide@@
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="https://github.com/Haanuwaa/AudioPilot">
+                GitHub
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-wave" aria-hidden="true">
+          <svg viewBox="0 0 1140 260" fill="none" preserveAspectRatio="none">
+            <path
+              class="wave-primary"
+              d="M0 130 C 95 55, 190 55, 285 130 C 380 205, 475 205, 570 130 C 665 55, 760 55, 855 130 C 950 205, 1045 205, 1140 130"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              class="wave-harmonic"
+              d="M0 130 C 72 82, 144 82, 216 130 C 288 178, 360 178, 432 130 C 504 82, 576 82, 648 130 C 720 178, 792 178, 864 130 C 936 82, 1008 82, 1080 130 L 1140 152"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <div class="meta-pill">
+            <span class="signal-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+            <span dir="ltr">v@@VERSION@@</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>Windows 10 &amp; 11</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>@@t.languageCount@@</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>MIT</span>
+          </div>
+          <h1 id="hero-title">@@t.heroTitle@@</h1>
+          <p class="hero-lead">@@t.intro@@</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#download">
+              @@t.downloadForWindows@@
+              <svg
+                class="icon-sm"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 3V11M8 11L4.75 7.75M8 11L11.25 7.75M3 13.5H13"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a
+              class="button secondary"
+              href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#start-here"
+            >
+              @@t.setupGuide@@
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+          <div class="shortcut-strip">
+            <div
+              id="hero-shortcut-keys" dir="ltr"
+              class="shortcut-keys"
+              role="group"
+              aria-label="@@t.exampleOutput@@"
+            >
+              <kbd>@@t.ctrlKey@@</kbd><span class="key-plus" aria-hidden="true">+</span
+              ><kbd>Alt</kbd><span class="key-plus" aria-hidden="true">+</span
+              ><kbd id="hero-shortcut-letter">O</kbd>
+            </div>
+            <p id="hero-shortcut-caption">@@t.cycleOutput@@</p>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="window-shell" data-preview-theme="dark">
+            <div class="window-bar">
+              <div class="window-identity">
+                <img src="@@ROOT@@assets/audiopilot.svg" width="16" height="16" alt="" />
+                <span id="hero-window-title">@@t.audiopilotOutput@@</span>
+              </div>
+              <div
+                class="segmented"
+                role="group"
+                aria-label="@@t.previewAppViewAndTheme@@"
+                data-enhanced
+                hidden
+              >
+                <button type="button" data-theme="dark" aria-pressed="true">
+                  @@t.outputDark@@
+                </button>
+                <button type="button" data-theme="light" aria-pressed="false">
+                  @@t.inputLight@@
+                </button>
+              </div>
+            </div>
+            <div class="window-viewport">
+              <picture>
+                <source
+                  id="hero-preference"
+                  media="(prefers-color-scheme: light) and (scripting: enabled)"
+                  srcset="@@ROOT@@assets/@@PREVIEW_PREFIX@@light.png"
+                />
+                <img
+                  id="hero-screenshot"
+                  class="app-screenshot"
+                  src="@@ROOT@@assets/@@PREVIEW_PREFIX@@dark.png"
+                  alt="@@t.outputAlt@@"
+                  width="968"
+                  height="1050"
+                  fetchpriority="high"
+                />
+              </picture>
+            </div>
+          </div>
+          <div class="stage-meta">
+            <span>@@t.previewCaption@@</span>
+            <a
+              id="hero-fullsize"
+              class="inline-link"
+              href="@@ROOT@@assets/@@PREVIEW_PREFIX@@dark.png"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-lightbox="true"
+              data-lightbox-title="@@t.audiopilotOutputDark@@"
+              data-lightbox-alt="@@t.outputAlt@@"
+              aria-label="@@t.outputPreview@@"
+            >
+              @@t.openFullSize@@
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillars wrap" aria-label="@@t.coreCapabilities@@">
+        <article class="pillar">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 7H15M15 7L12 4M15 7L12 10M16 13H5M5 13L8 10M5 13L8 16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="channel-index" aria-hidden="true">@@t.ch01ROUTE@@</span>
+          </div>
+          <h2>@@t.fastDeviceSwitchingCaps@@</h2>
+          <p>@@t.devices@@</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 5.5H16M4 10H16M4 14.5H16"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="8"
+                  cy="5.5"
+                  r="2"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="13"
+                  cy="10"
+                  r="2"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="6.5"
+                  cy="14.5"
+                  r="2"
+                  fill="var(--surface)"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <span class="channel-index" aria-hidden="true">@@t.ch02MIX@@</span>
+          </div>
+          <h2>@@t.perAppVolumeRouting@@</h2>
+          <p>@@t.apps@@</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-top">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M11 2.5L4.5 11H10L9 17.5L15.5 9H10L11 2.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="channel-index" aria-hidden="true">@@t.ch03AUTO@@</span>
+          </div>
+          <h2>@@t.ruleBasedRoutines@@</h2>
+          <p>@@t.rules@@</p>
+        </article>
+      </section>
+
+      <section
+        id="features"
+        class="section wrap"
+        aria-labelledby="features-title"
+      >
+        <div class="audio-ruler" dir="ltr" aria-hidden="true">
+          <span>-∞</span><span>-36</span><span>-24</span><span>-12</span
+          ><span>-6</span><span>0 dB</span>
+        </div>
+        <div class="section-header">
+          <p class="section-kicker">@@t.inside@@</p>
+          <h2 id="features-title">@@t.builtForEverydayDesktopAudio@@</h2>
+          <p class="section-lead">@@t.insideLead@@</p>
+        </div>
+
+        <div class="showcase">
+          <div class="showcase-copy">
+            <div
+              class="view-switch"
+              role="tablist"
+              aria-label="@@t.exploreAudioPilotViews@@"
+              data-enhanced
+              hidden
+            >
+              <button
+                id="tab-mixer"
+                type="button"
+                role="tab"
+                data-view="mixer"
+                aria-selected="true"
+                aria-controls="panel-mixer"
+                tabindex="0"
+              >
+                @@t.mixers@@
+              </button>
+              <button
+                id="tab-routines"
+                type="button"
+                role="tab"
+                data-view="routines"
+                aria-selected="false"
+                aria-controls="panel-routines"
+                tabindex="-1"
+              >
+                @@t.routines@@
+              </button>
+              <button
+                id="tab-input"
+                type="button"
+                role="tab"
+                data-view="input"
+                aria-selected="false"
+                aria-controls="panel-input"
+                tabindex="-1"
+              >
+                @@t.microphone@@
+              </button>
+              <button
+                id="tab-picker"
+                type="button"
+                role="tab"
+                data-view="picker"
+                aria-selected="false"
+                aria-controls="panel-picker"
+                tabindex="-1"
+              >
+                @@t.devicePicker@@
+              </button>
+              <button
+                id="tab-balance"
+                type="button"
+                role="tab"
+                data-view="balance"
+                aria-selected="false"
+                aria-controls="panel-balance"
+                tabindex="-1"
+              >
+                @@t.balanceName@@
+              </button>
+              <button
+                id="tab-player"
+                type="button"
+                role="tab"
+                data-view="player"
+                aria-selected="false"
+                aria-controls="panel-player"
+                tabindex="-1"
+              >
+                @@t.playerName@@
+              </button>
+              <button
+                id="tab-diagnostics"
+                type="button"
+                role="tab"
+                data-view="diagnostics"
+                aria-selected="false"
+                aria-controls="panel-diagnostics"
+                tabindex="-1"
+              >
+                @@t.diagnostics@@
+              </button>
+              <button
+                id="tab-settings"
+                type="button"
+                role="tab"
+                data-view="settings"
+                aria-selected="false"
+                aria-controls="panel-settings"
+                tabindex="-1"
+              >
+                @@t.settings@@
+              </button>
+            </div>
+
+            <div id="view-copy" class="view-copy-stack">
+              <div
+                id="panel-mixer"
+                class="view-panel is-active"
+                role="tabpanel"
+                aria-labelledby="tab-mixer"
+                data-view-panel="mixer"
+                tabindex="0"
+              >
+                <h3>@@t.perAppVolumeRouting@@</h3>
+                <p>@@t.mixHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#mixer-view"
+                  >
+                    @@t.exploreTheMixers@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="@@ROOT@@assets/@@GALLERY_PREFIX@@volume_mixer.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-lightbox="true"
+                    data-lightbox-title="@@t.audiopilotVolumeMixer@@"
+                    data-lightbox-alt="@@t.mixerAlt@@"
+                    aria-label="@@t.mixerPreview@@"
+                  >
+                    @@t.mixerName@@ · @@t.screenshot@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-routines"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-routines"
+                data-view-panel="routines"
+                tabindex="-1"
+              >
+                <h3>@@t.routinesTitle@@</h3>
+                <p>@@t.routinesHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#routines"
+                  >
+                    @@t.buildYourFirstRoutine@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    class="inline-link"
+                    href="@@ROOT@@assets/@@GALLERY_PREFIX@@routine_editor.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-lightbox="true"
+                    data-lightbox-title="@@t.audiopilotRoutineEditor@@"
+                    data-lightbox-alt="@@t.editorAlt@@"
+                    aria-label="@@t.editorPreview@@"
+                  >
+                    @@t.viewRoutineEditorScreenshot@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-input"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-input"
+                data-view-panel="input"
+                tabindex="-1"
+              >
+                <h3>@@t.micTitle@@</h3>
+                <p>@@t.micHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#set-up-push-to-talk-or-hold-to-mute"
+                  >
+                    @@t.setUpMicrophoneControls@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-picker"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-picker"
+                data-view-panel="picker"
+                tabindex="-1"
+              >
+                <h3>@@t.pickerTitle@@</h3>
+                <p>@@t.pickerHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#device-picker"
+                  >
+                    @@t.exploreTheDevicePicker@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-balance"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-balance"
+                data-view-panel="balance"
+                tabindex="-1"
+              >
+                <h3>@@t.balanceTitle@@</h3>
+                <p>@@t.balanceHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#mix-balance"
+                  >
+                    @@t.userGuide@@ · @@t.balanceName@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-player"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-player"
+                data-view-panel="player"
+                tabindex="-1"
+              >
+                <h3>@@t.playerTitle@@</h3>
+                <p>@@t.playerHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#now-playing"
+                  >
+                    @@t.userGuide@@ · @@t.playerName@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-diagnostics"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-diagnostics"
+                data-view-panel="diagnostics"
+                tabindex="-1"
+              >
+                <h3>@@t.diagnosticsTitle@@</h3>
+                <p>@@t.diagnosticsHelp@@</p>
+                <p>@@t.routingHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#understanding-and-repairing-audio-settings"
+                  >
+                    @@t.learnAboutDiagnostics@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div
+                id="panel-settings"
+                class="view-panel"
+                role="tabpanel"
+                aria-labelledby="tab-settings"
+                data-view-panel="settings"
+                tabindex="-1"
+              >
+                <h3>@@t.optionsTitle@@</h3>
+                <p>@@t.optionsHelp@@</p>
+                <div class="panel-links">
+                  <a
+                    class="inline-link"
+                    href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#settings-tab"
+                  >
+                    @@t.exploreSettings@@
+                    <svg
+                      class="icon-xs"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="detail-stage">
+            <div class="window-shell">
+              <div class="window-bar">
+                <div class="window-identity">
+                  <img
+                    src="@@ROOT@@assets/audiopilot.svg"
+                    width="16"
+                    height="16"
+                    alt=""
+                  />
+                  <span id="detail-window-title"
+                    >AudioPilot · @@t.quickName@@</span
+                  >
+                </div>
+                <a
+                  id="detail-fullsize"
+                  class="bar-link"
+                  href="@@ROOT@@assets/@@GALLERY_PREFIX@@quick_mixer.png"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-lightbox="true"
+                  data-lightbox-title="AudioPilot · @@t.quickName@@"
+                  aria-label="@@QUICK_PREVIEW@@"
+                >
+                  @@t.fullSize@@
+                  <svg
+                    class="icon-xs"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+              <div class="detail-viewport">
+                <img
+                  id="detail-screenshot"
+                  src="@@ROOT@@assets/@@GALLERY_PREFIX@@quick_mixer.png"
+                  alt="@@t.quickAlt@@"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <figcaption class="detail-caption">
+              <span class="is-active" data-view-caption="mixer"
+                >@@t.mixerCaption@@</span
+              >
+              <span data-view-caption="routines"
+                >@@t.routinesCaption@@</span
+              >
+              <span data-view-caption="input"
+                >@@t.inputCaption@@</span
+              >
+              <span data-view-caption="picker"
+                >@@t.pickerCaption@@</span
+              >
+              <span data-view-caption="balance"
+                >@@t.balanceCaption@@</span
+              >
+              <span data-view-caption="player"
+                >@@t.playerCaption@@</span
+              >
+              <span data-view-caption="diagnostics"
+                >@@t.diagnosticsCaption@@</span
+              >
+              <span data-view-caption="settings"
+                >@@t.settingsCaption@@</span
+              >
+            </figcaption>
+          </figure>
+
+          <ul class="control-list">
+            <li>
+              <span class="control-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <rect
+                    x="2.5"
+                    y="5"
+                    width="15"
+                    height="10"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M6 8.5H7.5M10 8.5H11.5M14 8.5H14.5M6.5 11.5H13.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>@@t.shortcutsTitle@@</strong>
+                <p>@@t.shortcutsHelp@@</p>
+              </div>
+            </li>
+            <li>
+              <span class="control-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <rect
+                    x="3"
+                    y="4"
+                    width="14"
+                    height="12"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path
+                    d="M3 12.5H17M13 14.25H14.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>@@t.trayTitle@@</strong>
+                <p>@@t.trayHelp@@</p>
+              </div>
+            </li>
+            <li>
+              <span class="control-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 3L16 5.5V10C16 13.7 13.4 16.4 10 17.5C6.6 16.4 4 13.7 4 10V5.5L10 3Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M7.5 10.2L9.2 11.9L12.8 8.3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <div>
+                <strong>@@t.privacyTitle@@</strong>
+                <p>@@t.privacyHelp@@</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="power-controls" role="group" aria-labelledby="power-controls-title">
+          <div class="power-header">
+            <h3 id="power-controls-title">@@t.moreBuiltInControls@@</h3>
+            <p>@@t.moreLead@@</p>
+          </div>
+          <div class="power-grid">
+            <article class="power-item">
+              <h4>@@t.outputVolumeCapLRBalance@@</h4>
+              <p>@@t.limitsHelp@@</p>
+            </article>
+            <article class="power-item">
+              <h4>@@t.gamepadsMIDIControllers@@</h4>
+              <p>@@t.hardwareHelp@@</p>
+            </article>
+            <article class="power-item">
+              <h4>@@t.lowerMusicDuringConversations@@</h4>
+              <p>@@t.speechHelp@@</p>
+            </article>
+            <article class="power-item">
+              <h4>@@t.speakerChimesLiveMicTesting@@</h4>
+              <p>@@t.testHelp@@</p>
+            </article>
+            <article class="power-item">
+              <h4>@@t.deafenStatePreservation@@</h4>
+              <p>@@t.deafenHelp@@</p>
+            </article>
+            <article class="power-item">
+              <h4>@@t.languagesBackups@@</h4>
+              <p>@@t.languageHelp@@</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="cli" class="section wrap" aria-labelledby="cli-title">
+        <div class="cli-card">
+          <div class="cli-copy">
+            <p class="section-kicker">@@t.cli@@</p>
+            <h2 id="cli-title">@@t.controlAudioFromAScript@@</h2>
+            <p>@@t.cliLead@@</p>
+            <a
+              class="inline-link"
+              href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/CLI.md"
+            >
+              @@t.readTheCLIReference@@
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="terminal">
+            <div class="terminal-bar">
+              <div
+                class="cli-tabs"
+                role="tablist"
+                aria-label="@@t.cliCommandExamples@@"
+                data-enhanced
+                hidden
+              >
+                <button
+                  id="cli-tab-status"
+                  type="button"
+                  role="tab"
+                  data-cli-example="status"
+                  aria-selected="true"
+                  aria-controls="cli-panel"
+                  tabindex="0"
+                >
+                  @@t.status@@
+                </button>
+                <button
+                  id="cli-tab-watch"
+                  type="button"
+                  role="tab"
+                  data-cli-example="watch"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  @@t.watch@@
+                </button>
+                <button
+                  id="cli-tab-app"
+                  type="button"
+                  role="tab"
+                  data-cli-example="app"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  @@t.appAudio@@
+                </button>
+                <button
+                  id="cli-tab-switch"
+                  type="button"
+                  role="tab"
+                  data-cli-example="switch"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  @@t.switch@@
+                </button>
+                <button
+                  id="cli-tab-routine"
+                  type="button"
+                  role="tab"
+                  data-cli-example="routine"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  @@t.routines@@
+                </button>
+                <button
+                  id="cli-tab-diagnostics"
+                  type="button"
+                  role="tab"
+                  data-cli-example="diagnostics"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  @@t.diagnostics@@
+                </button>
+                <button
+                  id="cli-tab-completion"
+                  type="button"
+                  role="tab"
+                  data-cli-example="completion"
+                  aria-selected="false"
+                  aria-controls="cli-panel"
+                  tabindex="-1"
+                >
+                  @@t.completions@@
+                </button>
+              </div>
+              <div class="terminal-actions">
+                <span class="terminal-title"
+                  ><span class="led-pip" aria-hidden="true"></span
+                  >PowerShell</span
+                >
+                <button
+                  type="button"
+                  class="copy-button"
+                  id="copy-cli-button"
+                  data-enhanced
+                  hidden
+                >
+                  @@t.copyCommand@@
+                </button>
+                <span
+                  id="copy-cli-status"
+                  class="sr-only"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+            <pre
+              id="cli-panel"
+              tabindex="0"
+              role="tabpanel"
+              aria-labelledby="cli-tab-status"
+            ><code id="cli-snippet"><span id="cli-comment" class="code-comment" dir="auto">@@t.commentStatus@@</span>
+<span id="cli-command">.\AudioPilot.Cli.exe status --json</span></code></pre>
+            <noscript>
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="@@t.additionalPowerShellCLIExamples@@"
+              ><code><span class="code-comment" dir="auto">@@t.commentApp@@</span>
+.\AudioPilot.Cli.exe app volume adjust -5 --process game
+
+<span class="code-comment" dir="auto">@@t.commentDevice@@</span>
+.\AudioPilot.Cli.exe switch output --device "Headset"</code></pre>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="download"
+        class="section wrap"
+        aria-labelledby="download-title"
+      >
+        <div class="audio-ruler" dir="ltr" aria-hidden="true">
+          <span>-∞</span><span>-36</span><span>-24</span><span>-12</span
+          ><span>-6</span><span>0 dB</span>
+        </div>
+        <div class="download-header">
+          <div>
+            <p class="section-kicker">@@t.download@@</p>
+            <h2 id="download-title">@@t.chooseYourPackage@@</h2>
+          </div>
+          <div class="download-controls">
+            <span class="version-tag">@@t.stableVersion@@</span>
+            <div class="arch-control" data-arch-enhanced hidden>
+              <div
+                class="segmented arch-segmented"
+                role="group"
+                aria-label="@@t.windowsArchitecture@@"
+              >
+                <button type="button" data-arch="x64" aria-pressed="true">
+                  x64
+                </button>
+                <button type="button" data-arch="arm64" aria-pressed="false">
+                  ARM64
+                </button>
+                <button type="button" data-arch="x86" aria-pressed="false">
+                  x86
+                </button>
+              </div>
+              <span class="arch-hint" id="arch-hint">@@t.mostWindowsPCs@@</span>
+              <span
+                id="arch-status"
+                class="sr-only"
+                aria-live="polite"
+              ></span>
+              <select
+                id="architecture"
+                hidden
+                tabindex="-1"
+                aria-label="@@t.selectedWindowsArchitecture@@"
+              >
+                <option value="x64">x64 · @@t.mostWindowsPCs@@</option>
+                <option value="arm64">ARM64 · @@t.armHint@@</option>
+                <option value="x86">x86 · @@t.x86Hint@@</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="packages">
+          <article class="package recommended">
+            <div class="package-top">
+              <span class="package-badge recommended-badge">@@t.recommended@@</span>
+              <h3>@@t.windowsInstaller@@</h3>
+              <p>@@t.installerHelp@@</p>
+            </div>
+            <div class="package-footer">
+              <a
+                class="button primary package-cta"
+                id="installer-download"
+                href="@@INSTALLER_URL@@"
+              >
+                @@t.downloadInstaller@@
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span dir="ltr" class="package-size" id="installer-size"
+                >x64 · @@INSTALLER_SIZE@@ · MSI</span
+              >
+              <a
+                class="small-link"
+                href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#msi-installation-and-command-line-options"
+              >
+                @@t.msiSilentInstallOptions@@
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="package">
+            <div class="package-top">
+              <span class="package-badge">@@t.smallerDownload@@</span>
+              <h3>@@t.portableSharedRuntime@@</h3>
+              <p>@@t.frameworkHelp@@</p>
+            </div>
+            <div class="package-footer">
+              <a
+                class="button secondary package-cta"
+                id="framework-download"
+                href="@@FRAMEWORK_URL@@"
+              >
+                @@t.downloadFramework@@
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span dir="ltr" class="package-size" id="framework-size"
+                >x64 · @@FRAMEWORK_SIZE@@ · ZIP</span
+              >
+              <a
+                class="small-link"
+                href="https://dotnet.microsoft.com/en-us/download/dotnet/11.0"
+              >
+                @@t.getTheNET11DesktopRuntime@@
+                <svg
+                  class="icon-xs"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="package">
+            <div class="package-top">
+              <span class="package-badge">@@t.runtimeIncluded@@</span>
+              <h3>@@t.portableSelfContained@@</h3>
+              <p>@@t.portableHelp@@</p>
+            </div>
+            <div class="package-footer">
+              <a
+                class="button secondary package-cta"
+                id="portable-download"
+                href="@@PORTABLE_URL@@"
+              >
+                @@t.downloadPortable@@
+                <span aria-hidden="true">↓</span>
+              </a>
+              <span dir="ltr" class="package-size" id="portable-size"
+                >x64 · @@PORTABLE_SIZE@@ · ZIP</span
+              >
+              <a class="small-link" href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md#start-here">
+                @@t.portableSetupGuide@@
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-strip" role="group" aria-labelledby="verify-heading">
+          <div class="trust-summary">
+            <h3 id="verify-heading">@@t.verifyTrust@@</h3>
+            <ul class="trust-badges">
+              <li>@@t.zeroTelemetryNoAccounts@@</li>
+              <li>@@t.updateChecksOffByDefault@@</li>
+              <li>@@t.signedTUFUpdatesWithAutoRollback@@</li>
+              <li>@@t.spdx301SBOMProvenance@@</li>
+            </ul>
+            <p>@@t.verifyHelp@@</p>
+          </div>
+          <div class="verify-box">
+            <div class="verify-bar">
+              <span>PowerShell</span>
+              <select id="verify-package" aria-label="@@t.packageToVerifyWithSHA256@@" data-arch-enhanced hidden>
+                <option value="installer">@@t.installerMSI@@</option>
+                <option value="framework">@@t.sharedRuntimeZIP@@</option>
+                <option value="portable">@@t.selfContainedZIP@@</option>
+              </select>
+              <button
+                type="button"
+                class="copy-button"
+                id="copy-verify-button"
+                data-enhanced
+                hidden
+              >
+                @@t.copy@@
+              </button>
+              <span
+                id="copy-verify-status"
+                class="sr-only"
+                aria-live="polite"
+              ></span>
+            </div>
+            <pre
+              tabindex="0"
+              role="region"
+              aria-label="@@t.powershellSHA256VerificationCommand@@"
+            ><code id="verify-snippet" data-version="@@VERSION@@">(Get-FileHash -LiteralPath '.\AudioPilot-@@VERSION@@-x64.msi' -Algorithm SHA256 -ErrorAction Stop).Hash -eq '@@INSTALLER_HASH@@'</code></pre>
+          </div>
+        </div>
+
+        <p class="download-footnote">
+          @@t.freeUnderTheMITLicenseReleases@@
+          <a
+            class="inline-link inline-link-sm"
+            href="https://github.com/Haanuwaa/AudioPilot/releases/latest"
+          >
+            @@t.releaseNotesChecksumsAllAssets@@
+            <svg
+              class="icon-xs"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </p>
+        <noscript>
+          <p class="download-footnote">@@t.noScript@@</p>
+        </noscript>
+      </section>
+
+      <section id="faq" class="section wrap" aria-labelledby="questions-title">
+        <div class="questions">
+          <div class="questions-intro">
+            <p class="section-kicker">@@t.faq@@</p>
+            <h2 id="questions-title">@@t.commonQuestions@@</h2>
+            <p>@@t.faqLead@@</p>
+            <a
+              class="inline-link"
+              href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+            >
+              @@t.openTheFullUserGuide@@
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="answers">
+            <details>
+              <summary>
+                <span>@@t.systemsQuestion@@</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.systemsHelp@@</p>
+            </details>
+            <details>
+              <summary>
+                <span
+                  >@@t.networkQuestion@@</span
+                >
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.networkHelp@@</p>
+            </details>
+            <details>
+              <summary>
+                <span>@@t.windowsQuestion@@</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.windowsHelp@@</p>
+            </details>
+            <details>
+              <summary>
+                <span>@@t.startQuestion@@</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.startHelp@@</p>
+            </details>
+            <details>
+              <summary>
+                <span>@@t.updatesQuestion@@</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.updatesHelp@@</p>
+            </details>
+            <details>
+              <summary>
+                <span>@@t.languagesQuestion@@</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.languagesHelp@@</p>
+            </details>
+            <details>
+              <summary>
+                <span>@@t.contactQuestion@@</span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6L8 10L12 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </summary>
+              <p>@@t.contactHelp@@</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#">
+            <img src="@@ROOT@@assets/audiopilot.svg" width="24" height="24" alt="" />
+            <span class="brand-name">AudioPilot</span>
+          </a>
+          <p>@@t.footer@@</p>
+        </div>
+        <nav class="footer-links" aria-label="@@t.footerNavigation@@">
+          <a href="privacy.html">@@t.desktopPrivacy@@</a>
+          <a href="browser.html">@@t.browserExtensionSetup@@</a>
+          <a href="browser-privacy.html">@@t.browserExtensionPrivacy@@</a>
+          <a href="https://github.com/Haanuwaa/AudioPilot">GitHub</a>
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/USER_GUIDE.md"
+            >@@t.userGuide@@</a
+          >
+          <a href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/CLI.md"
+            >@@t.cliReference@@</a
+          >
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/PERFORMANCE.md"
+            >@@t.performance@@</a
+          >
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/CHANGELOG.md"
+            >@@t.changelog@@</a
+          >
+          <a href="https://github.com/Haanuwaa/AudioPilot/blob/main/LICENSE"
+            >@@t.license@@</a
+          >
+          <a
+            href="https://github.com/Haanuwaa/AudioPilot/blob/main/docs/SECURITY.md"
+            >@@t.security@@</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <dialog
+      id="screenshot-lightbox"
+      class="lightbox-dialog"
+      aria-labelledby="lightbox-title"
+    >
+      <div class="lightbox-frame">
+        <div class="lightbox-bar">
+          <span id="lightbox-title" class="lightbox-title">@@t.screenshot@@</span>
+          <div class="lightbox-actions">
+            <a
+              id="lightbox-original"
+              class="bar-link"
+              href="@@ROOT@@assets/@@PREVIEW_PREFIX@@dark.png"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @@t.openOriginalPNG@@
+              <svg
+                class="icon-xs"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 11L11 5M11 5H6.5M11 5V9.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="lightbox-close"
+              class="copy-button"
+              aria-label="@@t.closeScreenshotPreview@@"
+            >
+              @@t.close@@
+            </button>
+          </div>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightbox-image" loading="lazy" src="@@ROOT@@assets/@@PREVIEW_PREFIX@@dark.png" alt="" />
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

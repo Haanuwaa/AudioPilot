@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>Zażądano zamknięcia. Zakończenie procesu nie zostało jeszcze potwierdzone.</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>Nie wykryto sieci.</value></data>
+  <data name="Valid" xml:space="preserve"><value>poprawna</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>z ostrzeżeniami</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>Weryfikacja importu zastępującego w trybie offline używa wartości domyślnych i normalizacji. Nie sprawdzono dostępności urządzeń ani nie zmieniono ustawień.</value></data>
+  <data name="Keys" xml:space="preserve"><value>Obsługiwane klucze {0}</value></data>
+  <data name="Range" xml:space="preserve"><value>zakres</value></data>
+  <data name="Current" xml:space="preserve"><value>aktualnie</value></data>
+  <data name="Preview" xml:space="preserve"><value>Podgląd przełączenia</value></data>
+  <data name="Timeout" xml:space="preserve"><value>Upłynął limit oczekiwania na urządzenie</value></data>
+  <data name="Matches" xml:space="preserve"><value>Dopasowania</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>Powielone urządzenia</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Odłączone urządzenia</value></data>
+  <data name="Test" xml:space="preserve"><value>Test</value></data>
+  <data name="Added" xml:space="preserve"><value>Dodano</value></data>
+  <data name="Removed" xml:space="preserve"><value>Usunięto</value></data>
+  <data name="Updated" xml:space="preserve"><value>Zaktualizowano</value></data>
+  <data name="Created" xml:space="preserve"><value>Utworzono</value></data>
+  <data name="Cap" xml:space="preserve"><value>Limit głośności</value></data>
+  <data name="Registration" xml:space="preserve"><value>rejestracja</value></data>
+  <data name="Listening" xml:space="preserve"><value>nasłuchiwanie</value></data>
+  <data name="Elevated" xml:space="preserve"><value>podwyższone uprawnienia</value></data>
+  <data name="Pin" xml:space="preserve"><value>stan przypięcia</value></data>
+  <data name="Connections" xml:space="preserve"><value>połączenia</value></data>
+  <data name="Shared" xml:space="preserve"><value>udostępnione dokumenty</value></data>
+  <data name="Limit" xml:space="preserve"><value>limit dokumentów na połączenie</value></data>
+  <data name="Full" xml:space="preserve"><value>połączenia z osiągniętym limitem</value></data>
+  <data name="Controls" xml:space="preserve"><value>sterowanie przypiętym odtwarzaczem</value></data>
+  <data name="Title" xml:space="preserve"><value>tytuł</value></data>
+  <data name="Artist" xml:space="preserve"><value>wykonawca</value></data>
+  <data name="Album" xml:space="preserve"><value>album</value></data>
+  <data name="Source" xml:space="preserve"><value>źródło</value></data>
+  <data name="Position" xml:space="preserve"><value>pozycja (sekundy)</value></data>
+  <data name="Seek" xml:space="preserve"><value>Przewijanie</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>Poprzednie przewijanie nadal trwa</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>Oczekiwanie na pozycję odtwarzacza</value></data>
+  <data name="Start" xml:space="preserve"><value>Początek zakresu przewijania</value></data>
+  <data name="End" xml:space="preserve"><value>Koniec zakresu przewijania</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Upłynął limit czasu</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Anulowano</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>Koniec bieżącego przedziału (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>Koniec następnego przedziału (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>Następne zaplanowane uruchomienie</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Przypomnienie (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>Wznowiono procedury automatyczne.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Wstrzymano procedury automatyczne do wznowienia.</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>Brak skonfigurowanych procedur.</value></data>
+  <data name="Checked" xml:space="preserve"><value>Sprawdzone procedury</value></data>
+  <data name="Readiness" xml:space="preserve"><value>Sprawdzono tylko bieżącą gotowość do ręcznego uruchomienia. Nie próbowano zmieniać dźwięku ani ponawiać połączeń. Zmiana stanu lub odmowa urządzenia może uniemożliwić wykonanie.</value></data>
+  <data name="Run" xml:space="preserve"><value>Uruchomiono procedurę</value></data>
+  <data name="Imported" xml:space="preserve"><value>Zaimportowano</value></data>
+  <data name="Exported" xml:space="preserve"><value>Wyeksportowano</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>zastosowano co najmniej jedną</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>nie zastosowano żadnej</value></data>
+  <data name="Triggers" xml:space="preserve"><value>Wyzwalacze (dowolny)</value></data>
+  <data name="Permission" xml:space="preserve"><value>Wymaga uprawnienia lokalnego.</value></data>
+  <data name="Fixed" xml:space="preserve"><value>stały</value></data>
+  <data name="Or" xml:space="preserve"><value>lub</value></data>
+  <data name="Target" xml:space="preserve"><value>cel</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>Wszystkie odwołania do urządzeń i aplikacji są dostępne.</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>Nie udało się sprawdzić niektórych odwołań.</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>Sprawdź niedostępne lub niejednoznaczne odwołania w diagnostyce.</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>Aplikacja zamknięta. Tylko zapisane reguły awaryjne.</value></data>
+  <data name="Settled" xml:space="preserve"><value>ostatni stabilny stan urządzeń</value></data>
+  <data name="Eligible" xml:space="preserve"><value>Dostępne (według priorytetu)</value></data>
+  <data name="Owned" xml:space="preserve"><value>Wybrane przez AudioPilot</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Ostatnia próba</value></data>
+  <data name="Window" xml:space="preserve"><value>Okno</value></data>
+  <data name="Visible" xml:space="preserve"><value>widoczne</value></data>
+  <data name="Saved" xml:space="preserve"><value>zapisano</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>Brak historii wykonania dla tej sesji.</value></data>
+  <data name="Log" xml:space="preserve"><value>plik dziennika</value></data>
+  <data name="Backups" xml:space="preserve"><value>Kopie zapasowe</value></data>
+  <data name="Retention" xml:space="preserve"><value>Przechowywanie</value></data>
+  <data name="Redacted" xml:space="preserve"><value>ukryte ścieżki</value></data>
+  <data name="Process" xml:space="preserve"><value>proces</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>automatyczne wznowienie (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>Zawiera dane poufne</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>Skrócono dziennik lub pominięto kopie. Zobacz --detail manifest.</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>Brakuje wpisów lub zostały skrócone. Zobacz manifest.json.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Zresetowano przypisania dźwięku dla aplikacji.</value></data>
+  <data name="NoReset" xml:space="preserve"><value>Brak zapisanych przypisań dźwięku dla aplikacji.</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>Nie udało się zresetować przypisań dźwięku dla aplikacji.</value></data>
+  <data name="Denied" xml:space="preserve"><value>System Windows odmówił dostępu do WMI. AudioPilot może użyć odpytywania.</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>Dane ukryte</value></data>
+  <data name="Reason" xml:space="preserve"><value>powód</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Najnowsza wersja</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>Wbudowane aktualizacje</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>Ostatnie sprawdzenie</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>Aktywne zadanie aktualizacji</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>Ostatnie zadanie aktualizacji</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>bajty</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>Przyjęto polecenie „update {0}”. Etap: {1}. Sprawdź wynik poleceniem „update status”.</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>Nie przyjęto polecenia „update {0}” ({1}).</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Stan aktualizacji jest niedostępny. Przed kolejną zmianą użyj polecenia „update status”.</value></data>
+</root>

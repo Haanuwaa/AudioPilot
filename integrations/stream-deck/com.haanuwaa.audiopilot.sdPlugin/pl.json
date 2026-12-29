@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Steruj urządzeniami, głośnością, wyciszeniem, procedurami i multimediami w AudioPilot za pomocą klawisza lub pokrętła.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Głośność i wyciszenie wyjścia",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Reguluj głośność",
+        "Push": "Przełącz wyciszenie"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Głośność i wyciszenie wejścia",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Reguluj głośność",
+        "Push": "Przełącz wyciszenie"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Wycisz wszystko"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Przełącz wyjście"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Przełącz wejście"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Uruchom procedurę"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Sterowanie multimediami"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Dźwięk aplikacji",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Reguluj głośność",
+        "Push": "Przełącz wyciszenie"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Balans miksu",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Reguluj balans",
+        "Push": "Resetuj balans"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Otwórz AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Rozłączono",
+    "Partial": "Częściowo",
+    "Deafened": "Wyciszono",
+    "Deafen": "Wycisz oba",
+    "Pick routine": "Procedura…",
+    "No output": "Brak wyjścia",
+    "No input": "Brak wejścia",
+    "Unavailable": "Niedostępne",
+    "Muted": "Wyciszono",
+    "Input": "Wejście",
+    "Output": "Wyjście",
+    "Play/pause": "Graj/pauza",
+    "Play": "Odtwórz",
+    "Pause": "Wstrzymaj",
+    "Next": "Następny",
+    "Previous": "Poprzedni",
+    "Forward": "Do przodu",
+    "Back": "Do tyłu",
+    "Seek step": "Krok",
+    "Cycle": "Przełącz",
+    "Unpin": "Odepnij",
+    "Mix balance": "Balans miksu",
+    "Toggle mute": "Wycisz/włącz",
+    "Vol +": "Głośność +",
+    "Vol −": "Głośność −",
+    "Mute": "Wycisz",
+    "Unmute": "Włącz dźwięk",
+    "Left": "W lewo",
+    "Right": "W prawo",
+    "Center": "Środek",
+    "App": "Aplikacja",
+    "Group": "Grupa",
+    "Focused app": "Aktywna apl.",
+    "Quick Mixer": "Mikser",
+    "Devices": "Urządzenia",
+    "Now playing": "Odtwarzanie",
+    "Routines": "Procedury",
+    "Routing": "Przypisania",
+    "Settings": "Ustawienia"
+  }
+}

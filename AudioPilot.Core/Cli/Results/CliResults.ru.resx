@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Shutdown" xml:space="preserve"><value>Запрошено завершение. Выход из процесса ещё не подтверждён.</value></data>
+  <data name="NoNetworks" xml:space="preserve"><value>Сети не обнаружены.</value></data>
+  <data name="Valid" xml:space="preserve"><value>допустима</value></data>
+  <data name="HasWarnings" xml:space="preserve"><value>есть предупреждения</value></data>
+  <data name="ImportCheck" xml:space="preserve"><value>Автономная проверка импорта с заменой использует значения по умолчанию и нормализацию. Доступность устройств не проверялась. Настройки не изменены.</value></data>
+  <data name="Keys" xml:space="preserve"><value>Поддерживаемые ключи {0}</value></data>
+  <data name="Range" xml:space="preserve"><value>диапазон</value></data>
+  <data name="Current" xml:space="preserve"><value>сейчас</value></data>
+  <data name="Preview" xml:space="preserve"><value>Предпросмотр переключения</value></data>
+  <data name="Timeout" xml:space="preserve"><value>Время ожидания устройства истекло</value></data>
+  <data name="Matches" xml:space="preserve"><value>Совпадения</value></data>
+  <data name="Duplicates" xml:space="preserve"><value>Повторяющиеся устройства</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Отключённые устройства</value></data>
+  <data name="Test" xml:space="preserve"><value>Проверка</value></data>
+  <data name="Added" xml:space="preserve"><value>Добавлено</value></data>
+  <data name="Removed" xml:space="preserve"><value>Удалено</value></data>
+  <data name="Updated" xml:space="preserve"><value>Обновлено</value></data>
+  <data name="Created" xml:space="preserve"><value>Создано</value></data>
+  <data name="Cap" xml:space="preserve"><value>Ограничение громкости</value></data>
+  <data name="Registration" xml:space="preserve"><value>регистрация</value></data>
+  <data name="Listening" xml:space="preserve"><value>ожидание подключений</value></data>
+  <data name="Elevated" xml:space="preserve"><value>повышенные права</value></data>
+  <data name="Pin" xml:space="preserve"><value>состояние закрепления</value></data>
+  <data name="Connections" xml:space="preserve"><value>подключения</value></data>
+  <data name="Shared" xml:space="preserve"><value>открытые для доступа документы</value></data>
+  <data name="Limit" xml:space="preserve"><value>лимит документов на подключение</value></data>
+  <data name="Full" xml:space="preserve"><value>подключения на пределе</value></data>
+  <data name="Controls" xml:space="preserve"><value>управление закреплённым плеером</value></data>
+  <data name="Title" xml:space="preserve"><value>название</value></data>
+  <data name="Artist" xml:space="preserve"><value>исполнитель</value></data>
+  <data name="Album" xml:space="preserve"><value>альбом</value></data>
+  <data name="Source" xml:space="preserve"><value>источник</value></data>
+  <data name="Position" xml:space="preserve"><value>позиция (с)</value></data>
+  <data name="Seek" xml:space="preserve"><value>Перемотка</value></data>
+  <data name="SeekBusy" xml:space="preserve"><value>Предыдущая перемотка ещё не завершена</value></data>
+  <data name="SeekWaiting" xml:space="preserve"><value>Ожидание позиции плеера</value></data>
+  <data name="Start" xml:space="preserve"><value>Начало диапазона перемотки</value></data>
+  <data name="End" xml:space="preserve"><value>Конец диапазона перемотки</value></data>
+  <data name="TimedOut" xml:space="preserve"><value>Время ожидания истекло</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="CurrentRange" xml:space="preserve"><value>Конец текущего интервала (UTC)</value></data>
+  <data name="NextRange" xml:space="preserve"><value>Конец следующего интервала (UTC)</value></data>
+  <data name="Next" xml:space="preserve"><value>Следующий запуск по расписанию</value></data>
+  <data name="Reminder" xml:space="preserve"><value>Напоминание (UTC)</value></data>
+  <data name="Resume" xml:space="preserve"><value>Автоматические сценарии возобновлены.</value></data>
+  <data name="Paused" xml:space="preserve"><value>Автоматические сценарии приостановлены до возобновления.</value></data>
+  <data name="NoRoutines" xml:space="preserve"><value>Сценарии не настроены.</value></data>
+  <data name="Checked" xml:space="preserve"><value>Проверено сценариев</value></data>
+  <data name="Readiness" xml:space="preserve"><value>Проверена только текущая готовность к ручному запуску. Действия со звуком и переподключения не выполнялись. При изменении состояния или отказе устройства возможен сбой.</value></data>
+  <data name="Run" xml:space="preserve"><value>Сценарий выполнен</value></data>
+  <data name="Imported" xml:space="preserve"><value>Импортировано</value></data>
+  <data name="Exported" xml:space="preserve"><value>Экспортировано</value></data>
+  <data name="AnyApplied" xml:space="preserve"><value>применено хотя бы одно</value></data>
+  <data name="NoneApplied" xml:space="preserve"><value>не применено ни одного</value></data>
+  <data name="Triggers" xml:space="preserve"><value>Триггеры (любой)</value></data>
+  <data name="Permission" xml:space="preserve"><value>Нужно локальное разрешение.</value></data>
+  <data name="Fixed" xml:space="preserve"><value>фиксированный</value></data>
+  <data name="Or" xml:space="preserve"><value>или</value></data>
+  <data name="Target" xml:space="preserve"><value>цель</value></data>
+  <data name="NoReferences" xml:space="preserve"><value>Нет отсутствующих ссылок на устройства или приложения.</value></data>
+  <data name="BadReferences" xml:space="preserve"><value>Некоторые ссылки проверить не удалось.</value></data>
+  <data name="ReviewReferences" xml:space="preserve"><value>Проверьте недоступные или неоднозначные ссылки в диагностике.</value></data>
+  <data name="FallbackClosed" xml:space="preserve"><value>Приложение закрыто. Показаны только сохранённые правила замены.</value></data>
+  <data name="Settled" xml:space="preserve"><value>последнее стабильное состояние устройств</value></data>
+  <data name="Eligible" xml:space="preserve"><value>Подходящие (по приоритету)</value></data>
+  <data name="Owned" xml:space="preserve"><value>Выбрано AudioPilot</value></data>
+  <data name="LastAttempt" xml:space="preserve"><value>Последняя попытка</value></data>
+  <data name="Window" xml:space="preserve"><value>Окно</value></data>
+  <data name="Visible" xml:space="preserve"><value>видимость</value></data>
+  <data name="Saved" xml:space="preserve"><value>сохранено</value></data>
+  <data name="NoHistory" xml:space="preserve"><value>В текущем сеансе нет истории выполнения.</value></data>
+  <data name="Log" xml:space="preserve"><value>файл журнала</value></data>
+  <data name="Backups" xml:space="preserve"><value>Резервные копии</value></data>
+  <data name="Retention" xml:space="preserve"><value>Хранение</value></data>
+  <data name="Redacted" xml:space="preserve"><value>пути скрыты</value></data>
+  <data name="Process" xml:space="preserve"><value>процесс</value></data>
+  <data name="ResumeUtc" xml:space="preserve"><value>автоматическое возобновление (UTC)</value></data>
+  <data name="Sensitive" xml:space="preserve"><value>Содержит конфиденциальные данные</value></data>
+  <data name="PartialLog" xml:space="preserve"><value>Журнал усечён или пропущены резервные копии. См. --detail manifest.</value></data>
+  <data name="PartialBundle" xml:space="preserve"><value>Некоторые записи отсутствуют или усечены. См. manifest.json.</value></data>
+  <data name="Reset" xml:space="preserve"><value>Назначения звука для приложений сброшены.</value></data>
+  <data name="NoReset" xml:space="preserve"><value>Сохранённых назначений звука для приложений нет.</value></data>
+  <data name="ResetFailed" xml:space="preserve"><value>Не удалось сбросить назначения звука для приложений.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Windows запретила доступ к WMI. AudioPilot может использовать опрос.</value></data>
+  <data name="Sanitized" xml:space="preserve"><value>Данные скрыты</value></data>
+  <data name="Reason" xml:space="preserve"><value>причина</value></data>
+  <data name="UpdateLatest" xml:space="preserve"><value>Последняя версия</value></data>
+  <data name="UpdateIntegrated" xml:space="preserve"><value>Встроенные обновления</value></data>
+  <data name="UpdateLastCheck" xml:space="preserve"><value>Последняя проверка</value></data>
+  <data name="UpdateActiveJob" xml:space="preserve"><value>Текущая задача обновления</value></data>
+  <data name="UpdateLastJob" xml:space="preserve"><value>Последняя задача обновления</value></data>
+  <data name="UpdateBytes" xml:space="preserve"><value>байт</value></data>
+  <data name="UpdateAccepted" xml:space="preserve"><value>Команда «update {0}» принята. Этап: {1}. Проверьте результат командой «update status».</value></data>
+  <data name="UpdateRejected" xml:space="preserve"><value>Команда «update {0}» не принята ({1}).</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Статус обновления недоступен. Перед следующим изменением выполните «update status».</value></data>
+</root>

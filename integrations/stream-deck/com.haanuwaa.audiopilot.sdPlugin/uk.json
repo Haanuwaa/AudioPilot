@@ -1,0 +1,99 @@
+{
+  "Name": "AudioPilot",
+  "Description": "Керуйте пристроями, гучністю, вимкненням звуку, сценаріями та медіа в AudioPilot за допомогою клавіші або регулятора.",
+  "com.haanuwaa.audiopilot.output": {
+    "Name": "Гучність і вимкнення звуку виведення",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Змінити гучність",
+        "Push": "Увімкнути або вимкнути звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.input": {
+    "Name": "Гучність і вимкнення звуку введення",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Змінити гучність",
+        "Push": "Увімкнути або вимкнути звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.deafen": {
+    "Name": "Вимкнути звук обох"
+  },
+  "com.haanuwaa.audiopilot.switch": {
+    "Name": "Змінити вихід"
+  },
+  "com.haanuwaa.audiopilot.switchinput": {
+    "Name": "Змінити вхід"
+  },
+  "com.haanuwaa.audiopilot.routine": {
+    "Name": "Запустити сценарій"
+  },
+  "com.haanuwaa.audiopilot.media": {
+    "Name": "Керування медіа"
+  },
+  "com.haanuwaa.audiopilot.application": {
+    "Name": "Звук програми",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Змінити гучність",
+        "Push": "Увімкнути або вимкнути звук"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.mix": {
+    "Name": "Баланс міксу",
+    "Encoder": {
+      "TriggerDescription": {
+        "Rotate": "Змінити баланс",
+        "Push": "Скинути баланс"
+      }
+    }
+  },
+  "com.haanuwaa.audiopilot.open": {
+    "Name": "Відкрити AudioPilot"
+  },
+  "Localization": {
+    "Offline": "Офлайн",
+    "Partial": "Частково",
+    "Deafened": "Усе вимк.",
+    "Deafen": "Вимк. усе",
+    "Pick routine": "Сценарій…",
+    "No output": "Без виходу",
+    "No input": "Немає входу",
+    "Unavailable": "Недоступно",
+    "Muted": "Без звуку",
+    "Input": "Введення",
+    "Output": "Виведення",
+    "Play/pause": "Пуск/пауза",
+    "Play": "Відтворити",
+    "Pause": "Пауза",
+    "Next": "Наступний",
+    "Previous": "Попередній",
+    "Forward": "Уперед",
+    "Back": "Назад",
+    "Seek step": "Крок",
+    "Cycle": "Змінити",
+    "Unpin": "Відкріпити",
+    "Mix balance": "Баланс",
+    "Toggle mute": "Увімк./вимк.",
+    "Vol +": "Гучність +",
+    "Vol −": "Гучність −",
+    "Mute": "Вимк. звук",
+    "Unmute": "Увімк. звук",
+    "Left": "Ліворуч",
+    "Right": "Праворуч",
+    "Center": "По центру",
+    "App": "Програма",
+    "Group": "Група",
+    "Focused app": "У фокусі",
+    "Quick Mixer": "Мікшер",
+    "Devices": "Пристрої",
+    "Now playing": "Зараз грає",
+    "Routines": "Сценарії",
+    "Routing": "Маршрути",
+    "Settings": "Параметри"
+  }
+}

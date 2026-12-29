@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>Cara pakai</value></data>
+  <data name="More" xml:space="preserve"><value>Bantuan lainnya</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>Perintah tidak dikenal</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>Opsi tidak dikenal</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>Kunci tidak dikenal</value></data>
+  <data name="Suggest" xml:space="preserve"><value>Mungkin maksud Anda</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Opsi berulang</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>Perintah belum diberikan.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Argumen belum diberikan</value></data>
+  <data name="Extra" xml:space="preserve"><value>Terlalu banyak argumen</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Nilai tidak valid</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>Perintah tidak valid</value></data>
+  <data name="Allowed" xml:space="preserve"><value>Nilai yang diizinkan</value></data>
+  <data name="Integer" xml:space="preserve"><value>Bilangan bulat</value></data>
+  <data name="Positive" xml:space="preserve"><value>Bilangan bulat positif</value></data>
+  <data name="One" xml:space="preserve"><value>Pilih satu opsi</value></data>
+  <data name="Requires" xml:space="preserve"><value>Wajib</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>Opsi tidak didukung</value></data>
+  <data name="Failed" xml:space="preserve"><value>Perintah gagal</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>CLI AudioPilot mengalami kesalahan tak terduga.</value></data>
+  <data name="Start" xml:space="preserve"><value>Jalankan aplikasi desktop AudioPilot terlebih dahulu.</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Koneksi terputus.</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot tidak merespons.</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>Hasil belum diketahui. Periksa status saat ini sebelum mencoba lagi.</value></data>
+  <data name="NotSent" xml:space="preserve"><value>Tidak ada perintah yang dikirim.</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot belum siap.</value></data>
+  <data name="Protocol" xml:space="preserve"><value>Protokol CLI tidak kompatibel.</value></data>
+  <data name="BadReply" xml:space="preserve"><value>Respons AudioPilot tidak valid.</value></data>
+  <data name="Session" xml:space="preserve"><value>Sesi Windows tidak dapat diverifikasi.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Akses ditolak.</value></data>
+  <data name="File" xml:space="preserve"><value>Berkas tidak dapat dibaca atau ditulis.</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>Pengaturan tidak dapat diuraikan.</value></data>
+  <data name="Platform" xml:space="preserve"><value>Layanan Windows tidak tersedia.</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Jalur tidak diizinkan</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Tidak ditemukan</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>Beberapa hasil cocok</value></data>
+  <data name="Changed" xml:space="preserve"><value>Diubah</value></data>
+  <data name="Updated" xml:space="preserve"><value>Diperbarui</value></data>
+  <data name="Reset" xml:space="preserve"><value>Pengaturan diatur ulang</value></data>
+  <data name="Opened" xml:space="preserve"><value>Pengaturan mulai otomatis dibuka.</value></data>
+  <data name="Imported" xml:space="preserve"><value>Pengaturan diimpor</value></data>
+  <data name="Exported" xml:space="preserve"><value>Pengaturan diekspor</value></data>
+  <data name="Preview" xml:space="preserve"><value>Pratinjau impor. Tidak ada pengaturan yang disimpan.</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>Tidak ada perubahan</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>Hanya yang aktif</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>Aktif dan tidak aktif</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>Aktif di</value></data>
+  <data name="Shared" xml:space="preserve"><value>Input bersama</value></data>
+  <data name="Sessions" xml:space="preserve"><value>Sesi</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>Sesi input</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>Tidak ditemukan sesi yang cocok.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>Hasil mungkin tidak lengkap.</value></data>
+  <data name="Partial" xml:space="preserve"><value>Sebagian perubahan mungkin sudah diterapkan.</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>Proses aktif</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>Disimpan. Beberapa aplikasi perlu memulai ulang audio.</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Permintaan ditolak</value></data>
+  <data name="Accepted" xml:space="preserve"><value>Permintaan diterima</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Pemutaran dikonfirmasi.</value></data>
+  <data name="Playing" xml:space="preserve"><value>Sedang diputar</value></data>
+  <data name="Already" xml:space="preserve"><value>Sudah dalam status yang diminta</value></data>
+  <data name="Busy" xml:space="preserve"><value>Permintaan lain masih diproses.</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>Hasil gagal dikirim. Periksa status sebelum mencoba lagi. Kode keluar</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>Perintah melebihi 64 KiB.</value></data>
+  <data name="Bundle" xml:space="preserve"><value>Data sensitif disembunyikan secara default. Gunakan --include-sensitive hanya untuk pemecahan masalah lokal dan pribadi.</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>Perangkat mungkin terputus atau peralihan lain sedang berlangsung.</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>Gunakan nama proses yang tepat tanpa jalur atau karakter pengganti.</value></data>
+</root>

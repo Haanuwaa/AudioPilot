@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>Uso</value></data>
+  <data name="More" xml:space="preserve"><value>Altre informazioni</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>Comando sconosciuto</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>Opzione sconosciuta</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>Chiave sconosciuta</value></data>
+  <data name="Suggest" xml:space="preserve"><value>Forse intendevi</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Opzione ripetuta</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>Comando mancante.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Argomento mancante</value></data>
+  <data name="Extra" xml:space="preserve"><value>Troppi argomenti</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Valore non valido</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>Comando non valido</value></data>
+  <data name="Allowed" xml:space="preserve"><value>Valori consentiti</value></data>
+  <data name="Integer" xml:space="preserve"><value>Numero intero</value></data>
+  <data name="Positive" xml:space="preserve"><value>Numero intero positivo</value></data>
+  <data name="One" xml:space="preserve"><value>Scegli un’opzione</value></data>
+  <data name="Requires" xml:space="preserve"><value>Obbligatorio</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>Opzione non supportata</value></data>
+  <data name="Failed" xml:space="preserve"><value>Comando non riuscito</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Errore imprevisto nella CLI di AudioPilot.</value></data>
+  <data name="Start" xml:space="preserve"><value>Avvia prima l’app desktop AudioPilot.</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Connessione interrotta.</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot non risponde.</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>Esito sconosciuto. Verifica lo stato attuale prima di riprovare.</value></data>
+  <data name="NotSent" xml:space="preserve"><value>Nessun comando inviato.</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot non è ancora pronto.</value></data>
+  <data name="Protocol" xml:space="preserve"><value>Protocollo CLI incompatibile.</value></data>
+  <data name="BadReply" xml:space="preserve"><value>Risposta di AudioPilot non valida.</value></data>
+  <data name="Session" xml:space="preserve"><value>Impossibile verificare la sessione di Windows.</value></data>
+  <data name="Denied" xml:space="preserve"><value>Accesso negato.</value></data>
+  <data name="File" xml:space="preserve"><value>Impossibile leggere o scrivere il file.</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>Impossibile interpretare le impostazioni.</value></data>
+  <data name="Platform" xml:space="preserve"><value>Servizi di Windows non disponibili.</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Percorso non consentito</value></data>
+  <data name="NotFound" xml:space="preserve"><value>Non trovato</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>Più corrispondenze</value></data>
+  <data name="Changed" xml:space="preserve"><value>Modifiche</value></data>
+  <data name="Updated" xml:space="preserve"><value>Aggiornato</value></data>
+  <data name="Reset" xml:space="preserve"><value>Impostazioni ripristinate</value></data>
+  <data name="Opened" xml:space="preserve"><value>Impostazioni di avvio aperte.</value></data>
+  <data name="Imported" xml:space="preserve"><value>Impostazioni importate</value></data>
+  <data name="Exported" xml:space="preserve"><value>Impostazioni esportate</value></data>
+  <data name="Preview" xml:space="preserve"><value>Anteprima dell’importazione. Nessuna impostazione salvata.</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>Nessuna modifica</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>Solo attive</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>Attive e inattive</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>Attivo su</value></data>
+  <data name="Shared" xml:space="preserve"><value>Ingresso condiviso</value></data>
+  <data name="Sessions" xml:space="preserve"><value>Sessioni</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>Sessioni di ingresso</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>Nessuna sessione corrispondente.</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>I risultati potrebbero essere incompleti.</value></data>
+  <data name="Partial" xml:space="preserve"><value>Alcune modifiche potrebbero essere già state applicate.</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>Processi attivi</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>Salvato. Alcune app devono riavviare l’audio.</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Richiesta rifiutata</value></data>
+  <data name="Accepted" xml:space="preserve"><value>Richiesta accettata</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Riproduzione confermata.</value></data>
+  <data name="Playing" xml:space="preserve"><value>In riproduzione</value></data>
+  <data name="Already" xml:space="preserve"><value>Stato richiesto già attivo</value></data>
+  <data name="Busy" xml:space="preserve"><value>Un’altra richiesta è in sospeso.</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>Invio del risultato non riuscito. Verifica lo stato prima di riprovare. Codice di uscita</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>Il comando supera 64 KiB.</value></data>
+  <data name="Bundle" xml:space="preserve"><value>I dati sensibili sono nascosti per impostazione predefinita. Usa --include-sensitive solo per la diagnostica privata su questo PC.</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>Il dispositivo potrebbe essersi disconnesso o potrebbe essere in corso un altro cambio.</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>Usa il nome esatto del processo senza percorso né caratteri jolly.</value></data>
+</root>

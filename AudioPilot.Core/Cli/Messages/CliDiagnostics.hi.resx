@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve"><value>इस्तेमाल</value></data>
+  <data name="More" xml:space="preserve"><value>और मदद के लिए</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>अज्ञात कमांड</value></data>
+  <data name="UnknownOption" xml:space="preserve"><value>अज्ञात विकल्प</value></data>
+  <data name="UnknownKey" xml:space="preserve"><value>अज्ञात कुंजी</value></data>
+  <data name="Suggest" xml:space="preserve"><value>क्या आपका मतलब यह था</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>विकल्प दोहराया गया</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>कमांड नहीं दी गई।</value></data>
+  <data name="Missing" xml:space="preserve"><value>आर्ग्युमेंट नहीं दिया गया</value></data>
+  <data name="Extra" xml:space="preserve"><value>ज़रूरत से ज़्यादा आर्ग्युमेंट</value></data>
+  <data name="Invalid" xml:space="preserve"><value>अमान्य मान</value></data>
+  <data name="BadCommand" xml:space="preserve"><value>अमान्य कमांड</value></data>
+  <data name="Allowed" xml:space="preserve"><value>मान्य मान</value></data>
+  <data name="Integer" xml:space="preserve"><value>पूर्णांक</value></data>
+  <data name="Positive" xml:space="preserve"><value>धनात्मक पूर्णांक</value></data>
+  <data name="One" xml:space="preserve"><value>एक विकल्प चुनें</value></data>
+  <data name="Requires" xml:space="preserve"><value>ज़रूरी</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>विकल्प उपलब्ध नहीं है</value></data>
+  <data name="Failed" xml:space="preserve"><value>कमांड विफल हुई</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>AudioPilot CLI में अनपेक्षित गड़बड़ी हुई।</value></data>
+  <data name="Start" xml:space="preserve"><value>पहले AudioPilot डेस्कटॉप ऐप शुरू करें।</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>कनेक्शन टूट गया।</value></data>
+  <data name="Unresponsive" xml:space="preserve"><value>AudioPilot जवाब नहीं दे रहा है।</value></data>
+  <data name="Uncertain" xml:space="preserve"><value>नतीजा अज्ञात है। फिर से कोशिश करने से पहले मौजूदा स्थिति जाँचें।</value></data>
+  <data name="NotSent" xml:space="preserve"><value>कोई कमांड नहीं भेजी गई।</value></data>
+  <data name="NotReady" xml:space="preserve"><value>AudioPilot अभी तैयार नहीं है।</value></data>
+  <data name="Protocol" xml:space="preserve"><value>CLI प्रोटोकॉल संगत नहीं है।</value></data>
+  <data name="BadReply" xml:space="preserve"><value>AudioPilot से अमान्य जवाब मिला।</value></data>
+  <data name="Session" xml:space="preserve"><value>Windows सत्र की पुष्टि नहीं हो सकी।</value></data>
+  <data name="Denied" xml:space="preserve"><value>ऐक्सेस अस्वीकार की गई।</value></data>
+  <data name="File" xml:space="preserve"><value>फ़ाइल पढ़ या लिख नहीं सके।</value></data>
+  <data name="InvalidConfig" xml:space="preserve"><value>सेटिंग समझी नहीं जा सकीं।</value></data>
+  <data name="Platform" xml:space="preserve"><value>Windows सेवाएँ उपलब्ध नहीं हैं।</value></data>
+  <data name="Blocked" xml:space="preserve"><value>पाथ की अनुमति नहीं है</value></data>
+  <data name="NotFound" xml:space="preserve"><value>नहीं मिला</value></data>
+  <data name="Ambiguous" xml:space="preserve"><value>एक से ज़्यादा मिलान</value></data>
+  <data name="Changed" xml:space="preserve"><value>बदलाव</value></data>
+  <data name="Updated" xml:space="preserve"><value>अपडेट किया गया</value></data>
+  <data name="Reset" xml:space="preserve"><value>सेटिंग रीसेट हुईं</value></data>
+  <data name="Opened" xml:space="preserve"><value>स्टार्टअप सेटिंग खोली गईं।</value></data>
+  <data name="Imported" xml:space="preserve"><value>सेटिंग इंपोर्ट की गईं</value></data>
+  <data name="Exported" xml:space="preserve"><value>सेटिंग एक्सपोर्ट की गईं</value></data>
+  <data name="Preview" xml:space="preserve"><value>इंपोर्ट का पूर्वावलोकन। कोई सेटिंग नहीं सहेजी गई।</value></data>
+  <data name="NoChanges" xml:space="preserve"><value>कोई बदलाव नहीं</value></data>
+  <data name="ActiveOnly" xml:space="preserve"><value>सिर्फ़ सक्रिय</value></data>
+  <data name="IncludeIdle" xml:space="preserve"><value>सक्रिय और निष्क्रिय</value></data>
+  <data name="ActiveOn" xml:space="preserve"><value>यहाँ सक्रिय</value></data>
+  <data name="Shared" xml:space="preserve"><value>शेयर किया गया इनपुट</value></data>
+  <data name="Sessions" xml:space="preserve"><value>सत्र</value></data>
+  <data name="RecordingSessions" xml:space="preserve"><value>इनपुट सत्र</value></data>
+  <data name="NoSessions" xml:space="preserve"><value>मेल खाने वाला कोई सत्र नहीं मिला।</value></data>
+  <data name="Incomplete" xml:space="preserve"><value>नतीजे अधूरे हो सकते हैं।</value></data>
+  <data name="Partial" xml:space="preserve"><value>कुछ बदलाव पहले ही लागू हो चुके होंगे।</value></data>
+  <data name="ActiveProcesses" xml:space="preserve"><value>सक्रिय प्रक्रियाएँ</value></data>
+  <data name="SavedAudio" xml:space="preserve"><value>सहेजा गया। कुछ ऐप में ऑडियो फिर से शुरू करना होगा।</value></data>
+  <data name="Rejected" xml:space="preserve"><value>अनुरोध अस्वीकार हुआ</value></data>
+  <data name="Accepted" xml:space="preserve"><value>अनुरोध स्वीकार हुआ</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>प्लेबैक की पुष्टि हुई।</value></data>
+  <data name="Playing" xml:space="preserve"><value>चल रहा है</value></data>
+  <data name="Already" xml:space="preserve"><value>पहले से अनुरोधित स्थिति में है</value></data>
+  <data name="Busy" xml:space="preserve"><value>एक और अनुरोध लंबित है।</value></data>
+  <data name="OutputLost" xml:space="preserve"><value>आउटपुट नहीं भेज सके। फिर कोशिश करने से पहले स्थिति जाँचें। एग्ज़िट कोड</value></data>
+  <data name="TooLarge" xml:space="preserve"><value>कमांड 64 KiB से बड़ी है।</value></data>
+  <data name="Bundle" xml:space="preserve"><value>संवेदनशील जानकारी डिफ़ॉल्ट रूप से छिपी रहती है। --include-sensitive सिर्फ़ इसी कंप्यूटर पर निजी तौर पर समस्या जाँचने के लिए इस्तेमाल करें।</value></data>
+  <data name="SwitchFailure" xml:space="preserve"><value>शायद डिवाइस डिसकनेक्ट हो गया है या दूसरा बदलाव चल रहा है।</value></data>
+  <data name="ProcessName" xml:space="preserve"><value>बिना पाथ या वाइल्डकार्ड के प्रोसेस का सटीक नाम दें।</value></data>
+</root>
